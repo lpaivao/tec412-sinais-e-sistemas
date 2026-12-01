@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia da Apresentação — Soma do cosseno e Resposta em frequência</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.3pt; color: #1a1a1a; margin: 0; line-height: 1.42; }
+  h1 { font-size: 17pt; margin: 0 0 1mm; }
+  .sub { color: #555; font-size: 9.2pt; margin-bottom: 4mm; }
+  h2 { font-size: 13.5pt; margin: 0 0 2.5mm; padding: 1.4mm 3mm; color: #fff; border-radius: 1.5mm; }
+  .q1 h2 { background: #1f5fbf; }
+  .q2 h2 { background: #b2392b; }
+  h3 { font-size: 11pt; margin: 4.5mm 0 1.5mm; padding-bottom: 0.6mm; border-bottom: 1.5px solid #ddd; }
+  .q1 h3 { color: #1f5fbf; }
+  .q2 h3 { color: #b2392b; }
+  p { margin: 1.2mm 0; }
+  .m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 11pt; }
+  .eq { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 11.5pt; background: #f5f7fa; border-left: 3px solid #9aa9bd; padding: 1.5mm 3mm; margin: 1.5mm 0; }
+  .key { font-family: "Cambria Math", Cambria, serif; font-size: 12.5pt; text-align: center; background: #fff8e1; border: 1.5px solid #e0b84a; border-radius: 1.5mm; padding: 2.2mm; margin: 2.5mm 0; }
+  ol, ul { margin: 1mm 0 1mm 5.5mm; padding: 0; }
+  li { margin: 0.9mm 0; }
+  .box { border-radius: 1.5mm; padding: 2mm 3.2mm; margin: 2.5mm 0; break-inside: avoid; }
+  .fala { background: #eef6ee; border: 1px solid #9cc79c; }
+  .fala b.t { color: #2e7d32; }
+  .warn { background: #fdecea; border: 1px solid #e3a49c; }
+  .warn b.t { color: #b2392b; }
+  .info { background: #eef3fb; border: 1px solid #a9bfe3; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #1e1e1e; color: #e8e8e8; padding: 2.2mm 3mm; border-radius: 1.5mm; margin: 1.5mm 0; white-space: pre; line-height: 1.32; break-inside: avoid; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #eef0f3; padding: 0 1mm; border-radius: 0.8mm; }
+  figure { margin: 2mm 0; text-align: center; break-inside: avoid; }
+  figure img { width: 90%; border: 1px solid #ddd; }
+  figcaption { font-size: 8.8pt; color: #555; margin-top: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 1.5mm 0; font-size: 9.6pt; break-inside: avoid; }
+  th, td { border: 1px solid #c8c8c8; padding: 1mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; }
+  .pb { break-before: page; }
+  .resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 3mm 0; }
+  .resumo > div { border-radius: 1.5mm; padding: 2.5mm 3.2mm; }
+  .r1 { background: #eaf1fc; border: 1px solid #9db8e6; }
+  .r2 { background: #fbecea; border: 1px solid #e2a79f; }
+  .resumo h4 { margin: 0 0 1mm; font-size: 10.5pt; }
+  sup, sub { font-size: 72%; line-height: 0; }
+  .qa dt { font-weight: 700; margin-top: 1.8mm; }
+  .qa dd { margin: 0.4mm 0 0 4mm; }
+</style>
+</head>
+<body>
+
+<h1>Guia da apresentação — TEC 412 Sinais e Sistemas</h1>
+<div class="sub">Material só para eu me orientar. Duas questões: (1) soma do cosseno discreto em um período · (2) resposta em frequência do pulso retangular. Scripts em <code>Unidade_2\Resolucoes_e_Pratica\Octave_Apresentacao\</code></div>
+
+<div class="resumo">
+  <div class="r1">
+    <h4>Questão 1 em 30 segundos</h4>
+    x[n] = A·cos(ω<sub>0</sub>n + φ), com ω<sub>0</sub> = 2π/N. Somando um período (n = 0 … N−1), dá <b>zero</b> para qualquer A e φ, desde que N ≥ 2.
+    Motivo: as N amostras são as projeções de N vetores igualmente espaçados no círculo, que se cancelam. Conta: Euler + soma geométrica, em que o numerador 1 − e<sup>j2π</sup> = 0.
+  </div>
+  <div class="r2">
+    <h4>Questão 2 em 30 segundos</h4>
+    h[n] = 1 para 0 ≤ n ≤ N−1. Então H(e<sup>jΩ</sup>) = e<sup>−jΩ(N−1)/2</sup>·sen(ΩN/2)/sen(Ω/2).
+    Módulo: pico N em Ω = 0, zeros em 2πk/N. Fase linear com saltos de π. <b>Repete a cada 2π</b>, por isso o eixo vai de −4π a 4π.
+  </div>
+</div>
+
+<div class="box info">
+<b>Antes de começar:</b> abrir o Octave → <code>cd</code> até a pasta <code>Octave_Apresentacao</code> → rodar <code>soma_cosseno</code> e <code>resposta_frequencia</code> uma vez para testar.
+A fase pode ser digitada como expressão (<code>pi/9</code>), porque o <code>input</code> do Octave avalia o que você digita.
+</div>
+
+<!-- ======================================================= QUESTÃO 1 -->
+<div class="q1">
+<h2>Questão 1 — Soma do cosseno discreto em um período</h2>
+
+<h3>1.1 O que o professor pediu</h3>
+<p>Mostrar que o somatório de <span class="m">x[n] = A·cos(ω<sub>0</sub>n + φ)</span> é zero e plotar o gráfico. Aqui ω<sub>0</sub> é a frequência em rad/amostra e φ é a fase em rad.</p>
+<ul>
+  <li><b>Entradas digitadas na hora:</b> A (amplitude), N (número de amostras) e φ (fase). <span style="color:#b2392b">Não fixar A = 2 no código: foi isso que ele reclamou na apresentação do colega.</span></li>
+  <li><b>ω<sub>0</sub> não é digitado:</b> é calculado por <span class="m">ω<sub>0</sub> = 2π/N</span>, a fórmula que ele cobrou em sala.</li>
+  <li>"Somatório" quer dizer <b>soma em um período</b>: <span class="m">n = 0, 1, …, N−1</span>.</li>
+</ul>
+
+<h3>1.2 Por que ω<sub>0</sub> = 2π/N deixa o sinal periódico com período N</h3>
+<div class="eq">x[n+N] = A·cos(2π(n+N)/N + φ) = A·cos(2πn/N + φ + 2π) = A·cos(2πn/N + φ) = x[n]</div>
+<p>Somar 2π no argumento não muda o cosseno. Então N amostras cobrem <b>exatamente um ciclo completo</b>.</p>
+
+<h3>1.3 Prova passo a passo (é isso que eu escrevo no quadro)</h3>
+<ol>
+  <li><b>Escrever a soma:</b>
+    <div class="eq">S = Σ<sub>n=0</sub><sup>N−1</sup> A·cos(2πn/N + φ)</div></li>
+  <li><b>Euler:</b> cos θ = (e<sup>jθ</sup> + e<sup>−jθ</sup>)/2. Separando o que depende de n:
+    <div class="eq">S = (A/2)·e<sup>jφ</sup>·Σ<sub>n=0</sub><sup>N−1</sup> (e<sup>j2π/N</sup>)<sup>n</sup> + (A/2)·e<sup>−jφ</sup>·Σ<sub>n=0</sub><sup>N−1</sup> (e<sup>−j2π/N</sup>)<sup>n</sup></div></li>
+  <li><b>Soma geométrica finita</b>, válida para r ≠ 1:
+    <div class="eq">Σ<sub>n=0</sub><sup>N−1</sup> r<sup>n</sup> = (1 − r<sup>N</sup>) / (1 − r)</div></li>
+  <li><b>Primeira soma</b>, com r = e<sup>j2π/N</sup>:
+    <ul>
+      <li>Numerador: r<sup>N</sup> = e<sup>j2π</sup> = cos 2π + j·sen 2π = 1 + 0 = 1, então <b>1 − r<sup>N</sup> = 0</b>.</li>
+      <li>Denominador: 1 − e<sup>j2π/N</sup> ≠ 0, porque 2π/N não é múltiplo de 2π quando N ≥ 2. Logo r ≠ 1 e a fórmula vale.</li>
+      <li>Resultado: 0 / (número ≠ 0) = <b>0</b>.</li>
+    </ul></li>
+  <li><b>Segunda soma</b>, com r = e<sup>−j2π/N</sup>: r<sup>N</sup> = e<sup>−j2π</sup> = cos 2π − j·sen 2π = 1. Mesmo raciocínio, também dá <b>0</b>.</li>
+  <li><b>Conclusão:</b>
+    <div class="key">S = (A/2)·e<sup>jφ</sup>·0 + (A/2)·e<sup>−jφ</sup>·0 = 0 &nbsp;&nbsp;para qualquer A e qualquer φ (N inteiro, N ≥ 2)</div></li>
+</ol>
+
+<h3>1.4 Exemplos à mão (para mostrar que não é mágica do computador)</h3>
+<table>
+<tr><th>Caso</th><th>Amostras x[0], x[1], …</th><th>Soma</th></tr>
+<tr><td>N = 3, φ = 0</td><td class="m">A·cos 0, A·cos(2π/3), A·cos(4π/3) = A·1, A·(−1/2), A·(−1/2)</td><td class="m">A(1 − 1/2 − 1/2) = 0</td></tr>
+<tr><td>N = 4, φ qualquer</td><td class="m">A·cos φ, A·cos(π/2+φ), A·cos(π+φ), A·cos(3π/2+φ)<br>= A·cos φ, −A·sen φ, −A·cos φ, A·sen φ</td><td class="m">cos φ − sen φ − cos φ + sen φ = 0</td></tr>
+</table>
+<p>O caso N = 4 é bom porque mostra que <b>a fase não importa</b>: os termos se cancelam aos pares.</p>
+
+<div class="box info"><b>Interpretação geométrica (frase de efeito):</b> e<sup>j(2πn/N + φ)</sup>, para n = 0 … N−1, são N vetores de módulo 1 igualmente espaçados no círculo, como os vértices de um polígono regular. A soma vetorial deles é zero porque "o polígono fecha". O cosseno é a parte real dessa soma, então também é zero. A fase φ só gira o polígono inteiro, e um polígono girado continua fechando.</div>
+
+<div class="box warn"><b class="t">Cuidados que o professor pode cobrar</b>
+<ul>
+  <li><b>N = 1 é contraexemplo.</b> ω<sub>0</sub> = 2π, então r = e<sup>j2π</sup> = 1 e a fórmula geométrica não vale. A soma vira x[0] = A·cos φ ≠ 0. O código recusa N &lt; 2.</li>
+  <li><b>"É periódico, logo soma zero" está ERRADO como justificativa.</b> 1 + cos(2πn/N) é periódico e a soma dá N. O que zera a soma é a média do cosseno ser nula num período completo, ou seja, as raízes da unidade se cancelando. A periodicidade só garante que <i>qualquer</i> janela de N amostras seguidas dá o mesmo resultado.</li>
+  <li><b>Soma de −∞ a +∞ não existe</b> (não converge). Sempre dizer "soma em um período".</li>
+</ul></div>
+
+<h3>1.5 Rodando no Octave</h3>
+<p>Digitar <code>soma_cosseno</code> e responder às perguntas. Exemplo usado: A = 2, N = 6, φ = pi/9.</p>
+<pre>Amplitude A: 2
+Numero de amostras N (inteiro, N >= 2): 6
+Fase phi em radianos (pode digitar pi/9, -pi/4, ...): pi/9
+
+A = 2 | N = 6 | phi = 0.3491 rad | w0 = 2*pi/6 = 1.0472 rad/amostra
+
+  n |     x[n]     | soma acumulada
+----+--------------+---------------
+  0 |     1.879385 |     1.879385
+  1 |     0.347296 |     2.226682
+  2 |    -1.532089 |     0.694593
+  3 |    -1.879385 |    -1.184793
+  4 |    -0.347296 |    -1.532089
+  5 |     1.532089 |    -0.000000
+
+SOMATORIO  sum_{n=0}^{N-1} x[n] = -2.665e-15
+=> soma = 0  (o valor ~1e-16 e so arredondamento de ponto flutuante)</pre>
+<p><b>Outros valores testados</b>, caso ele peça para trocar: A = 5, N = 10, φ = −π/4 → −6,7·10<sup>−16</sup> · A = 3,7, N = 7, φ = 1 → −4,4·10<sup>−16</sup> · A = 1, N = 3, φ = 0 → −2,2·10<sup>−16</sup>. Todos são zero.</p>
+
+<div class="box fala"><b class="t">Como explicar o "−2,665e−15" no lugar de 0 exato:</b> o computador guarda números com cerca de 16 dígitos significativos (precisão dupla, eps ≈ 2,2·10<sup>−16</sup>). π, cosseno etc. são arredondados em cada amostra, e a soma desses arredondamentos dá algo na ordem de 10<sup>−15</sup>. Matematicamente é zero. Por isso o código testa <code>abs(soma) &lt; 1e-10</code> em vez de <code>soma == 0</code>.</div>
+
+<h3>1.6 O gráfico e como explicar</h3>
+<figure><img src="soma_cosseno.png" alt="Gráfico da soma do cosseno"><figcaption>Saída de <code>soma_cosseno</code> com A = 2, N = 6, φ = π/9.</figcaption></figure>
+
+<div class="box fala"><b class="t">Gráfico de cima: o sinal x[n]</b>
+<ul>
+  <li>Os <b>pontos (stem)</b> são o sinal discreto. A linha pontilhada é o cosseno contínuo, desenhada só como guia visual: o sinal só existe nos inteiros n.</li>
+  <li>Mostrei <b>3 períodos</b> (n = −6 a 11) para ver a repetição: o padrão se repete a cada 6 amostras, como esperado com N = 6.</li>
+  <li>Os pontos <b>azuis</b> (n = 0 … 5) são o período que foi somado.</li>
+  <li>Positivas: x[0] + x[1] + x[5] = 1,879 + 0,347 + 1,532 = <b>3,759</b>. Negativas: x[2] + x[3] + x[4] = −1,532 − 1,879 − 0,347 = <b>−3,759</b>. <b>O que está acima do eixo cancela o que está abaixo.</b></li>
+</ul></div>
+<div class="box fala"><b class="t">Gráfico de baixo: soma acumulada S[k] = x[0] + … + x[k]</b>
+<ul>
+  <li>Mostra a soma sendo construída amostra por amostra: sobe até 2,23, desce até −1,53 e <b>volta exatamente para 0 em k = N−1 = 5</b>.</li>
+  <li>O último ponto é o somatório pedido. Ele cai em cima do eixo, que é a prova visual de que a soma é zero.</li>
+</ul></div>
+
+<h3>1.7 Trechos do código que vale mostrar</h3>
+<pre>A   = input('Amplitude A: ');            % entradas digitadas (nada fixo)
+N   = input('Numero de amostras N ...');
+phi = input('Fase phi em radianos ...');
+if N &lt; 2 || N ~= fix(N), error(...); end  % N = 1 e contraexemplo
+w0   = 2*pi/N;                            % 1 periodo em N amostras
+n    = 0:N-1;
+x    = A*cos(w0*n + phi);
+soma = sum(x);                            % ~1e-16 -> zero</pre>
+
+<h3>1.8 Perguntas prováveis</h3>
+<dl class="qa">
+  <dt>E se ω<sub>0</sub> = 2πk/N, com k inteiro?</dt>
+  <dd>Continua dando zero se k não for múltiplo de N: r<sup>N</sup> = e<sup>j2πk</sup> = 1 e r ≠ 1. Se k for múltiplo de N, x[n] = A·cos φ é constante e a soma dá N·A·cos φ.</dd>
+  <dt>E se ω<sub>0</sub> = 1 rad/amostra?</dt>
+  <dd>2π/ω<sub>0</sub> = 2π não é racional, então o sinal discreto <b>não é periódico</b>. Não existe "um período" para somar e N amostras quaisquer não dão zero em geral.</dd>
+  <dt>Por que o A e o φ não importam?</dt>
+  <dd>A multiplica tudo (A·0 = 0). φ só gira o "polígono" de vetores, que continua fechando.</dd>
+</dl>
+</div>
+
+<!-- ======================================================= QUESTÃO 2 -->
+<div class="q2 pb">
+<h2>Questão 2 — Resposta em frequência do pulso retangular</h2>
+
+<h3>2.1 O que o professor pediu (foto do caderno)</h3>
+<p><i>"Calcular a resposta em frequência do sistema cuja resposta impulsiva é dada por <span class="m">h[n] = 1, 0 ≤ n ≤ N−1; 0 caso contrário</span>"</i> e plotar.</p>
+<div class="box warn"><b class="t">O que ele reclamou com a Fernanda:</b> o eixo x estava errado. Ele quer ver de <b>−kπ a kπ</b> (usei −4π a 4π, que é o que estava no TODO do código), com o eixo <b>em Ω (rad)</b>, porque a resposta em frequência <b>tem que se repetir</b> a cada 2π, e de −π a π isso não aparece.</div>
+
+<h3>2.2 Conta passo a passo</h3>
+<ol>
+  <li><b>Definição da DTFT</b> (resposta em frequência):
+    <div class="eq">H(e<sup>jΩ</sup>) = Σ<sub>n=−∞</sub><sup>+∞</sup> h[n]·e<sup>−jΩn</sup></div></li>
+  <li><b>h[n] só vale 1 entre 0 e N−1</b> e é zero fora, então os limites da soma ficam:
+    <div class="eq">H(e<sup>jΩ</sup>) = Σ<sub>n=0</sub><sup>N−1</sup> 1·e<sup>−jΩn</sup> = Σ<sub>n=0</sub><sup>N−1</sup> (e<sup>−jΩ</sup>)<sup>n</sup></div></li>
+  <li><b>Soma geométrica</b> com r = e<sup>−jΩ</sup>, válida para Ω ≠ 2πm:
+    <div class="eq">H(e<sup>jΩ</sup>) = (1 − e<sup>−jΩN</sup>) / (1 − e<sup>−jΩ</sup>)</div></li>
+  <li><b>Colocar a meia exponencial em evidência</b> (truque para virar seno):
+    <div class="eq">1 − e<sup>−jΩN</sup> = e<sup>−jΩN/2</sup>·(e<sup>jΩN/2</sup> − e<sup>−jΩN/2</sup>) = e<sup>−jΩN/2</sup>·2j·sen(ΩN/2)<br>
+    1 − e<sup>−jΩ</sup> = e<sup>−jΩ/2</sup>·(e<sup>jΩ/2</sup> − e<sup>−jΩ/2</sup>) = e<sup>−jΩ/2</sup>·2j·sen(Ω/2)</div>
+    Usei e<sup>jθ</sup> − e<sup>−jθ</sup> = 2j·sen θ.</li>
+  <li><b>Dividir:</b> o 2j cancela, e e<sup>−jΩN/2</sup> / e<sup>−jΩ/2</sup> = e<sup>−jΩ(N−1)/2</sup>:
+    <div class="key">H(e<sup>jΩ</sup>) = e<sup>−jΩ(N−1)/2</sup> · sen(ΩN/2) / sen(Ω/2)</div></li>
+  <li><b>Em Ω = 2πm</b> a fórmula dá 0/0, então volto à definição: e<sup>−j2πmn</sup> = 1 para todo n, logo H = Σ<sub>n=0</sub><sup>N−1</sup> 1 = <b>N</b>.</li>
+</ol>
+
+<h3>2.3 O que tirar da fórmula (é o que aparece no gráfico)</h3>
+<table>
+<tr><th>Item</th><th>Resultado</th><th>De onde sai</th></tr>
+<tr><td>Módulo</td><td class="m">|H| = |sen(ΩN/2) / sen(Ω/2)|</td><td>|e<sup>−jΩ(N−1)/2</sup>| = 1</td></tr>
+<tr><td>Valor em Ω = 0</td><td class="m">|H(e<sup>j0</sup>)| = N</td><td>H(e<sup>j0</sup>) = Σ h[n] = soma das amostras (ganho DC)</td></tr>
+<tr><td>Zeros</td><td class="m">Ω = 2πk/N, k ≠ 0, ±N, ±2N, …</td><td>sen(ΩN/2) = 0 com sen(Ω/2) ≠ 0</td></tr>
+<tr><td>Lóbulo principal</td><td class="m">de −2π/N a 2π/N (largura 4π/N)</td><td>primeiros zeros</td></tr>
+<tr><td>Fase</td><td class="m">∠H = −Ω(N−1)/2 (+π onde o quociente &lt; 0)</td><td>fase linear = atraso de (N−1)/2 amostras</td></tr>
+<tr><td>Período</td><td class="m">H(e<sup>j(Ω+2π)</sup>) = H(e<sup>jΩ</sup>)</td><td>e<sup>−j2πn</sup> = 1 para n inteiro</td></tr>
+</table>
+<div class="eq">Prova da periodicidade: H(e<sup>j(Ω+2π)</sup>) = Σ h[n]·e<sup>−jΩn</sup>·e<sup>−j2πn</sup> = Σ h[n]·e<sup>−jΩn</sup>·1 = H(e<sup>jΩ</sup>)</div>
+
+<div class="box info"><b>Ligação com a Questão 1 (vale ouro):</b> nos zeros Ω = 2πk/N,
+H = Σ<sub>n=0</sub><sup>N−1</sup> e<sup>−j2πkn/N</sup>, que é <b>exatamente a mesma soma de raízes da unidade da Questão 1</b>. Por isso dá zero. Os zeros do gráfico da Questão 2 são a Questão 1 acontecendo.</div>
+
+<h3>2.4 Rodando no Octave</h3>
+<p>Digitar <code>resposta_frequencia</code> e responder N = 8.</p>
+<pre>Comprimento do pulso N (h[n] = 1 para 0 &lt;= n &lt;= N-1): 8
+
+=== Resposta em frequencia do pulso retangular (N = 8) ===
+|H(e^{j0})| = 8.0000   (deve ser N = 8)
+Primeiro zero em W = 2*pi/N = 0.7854 rad
+max |H_soma - H_fechada|         = 2.177e-14  (definicao = formula fechada)
+max |H(W + 2*pi) - H(W)|         = 6.191e-14  (H e periodica com periodo 2*pi)</pre>
+<div class="box fala"><b class="t">Como explicar a saída:</b> o código calcula H de dois jeitos, pelo somatório direto da definição e pela fórmula fechada, e mostra que a diferença é ~10<sup>−14</sup> (arredondamento). Ou seja, a conta do quadro está certa. A última linha compara H(Ω + 2π) com H(Ω) em todos os pontos e confirma numericamente que H é periódica com período 2π.</div>
+
+<h3>2.5 O gráfico e como explicar</h3>
+<figure><img src="resposta_frequencia.png" alt="Resposta impulsiva, módulo e fase"><figcaption>Saída de <code>resposta_frequencia</code> com N = 8. Eixo em Ω (rad/amostra) de −4π a 4π. Faixa azul: período principal [−π, π].</figcaption></figure>
+
+<div class="box fala"><b class="t">Gráfico 1: h[n]</b> — oito amostras iguais a 1, de n = 0 a 7. As amostras zeradas em n = −3…−1 e 8…10 estão lá só para mostrar que h[n] = 0 fora do pulso. É um sistema de <b>média móvel</b> (soma das últimas N entradas).</div>
+
+<div class="box fala"><b class="t">Gráfico 2: módulo |H(e<sup>jΩ</sup>)|</b>
+<ul>
+  <li><b>Picos de altura 8 = N</b> (triângulos pretos) em Ω = 0, ±2π, ±4π. Em Ω = 0 o valor é a soma das amostras de h[n].</li>
+  <li><b>Zeros</b> (bolinhas brancas) em múltiplos de 2π/8 = π/4, menos os múltiplos de 2π. São N − 1 = 7 zeros entre dois picos seguidos.</li>
+  <li><b>Lóbulo principal</b> de −π/4 a π/4 (largura 4π/N = π/2). Os lóbulos laterais são bem menores (o primeiro tem ≈ 1,8).</li>
+  <li><b>É um passa-baixas:</b> deixa passar frequências perto de 0 e atenua as altas (perto de ±π). Faz sentido, porque média móvel suaviza o sinal.</li>
+  <li>A linha azul (somatório) e a tracejada vermelha (fórmula fechada) estão <b>uma em cima da outra</b>: as duas contas concordam.</li>
+  <li><b>Repetição:</b> o desenho dentro da faixa azul [−π, π] se repete igual em [π, 3π], [−3π, −π] etc. É isso que o professor queria ver.</li>
+</ul></div>
+
+<div class="box fala"><b class="t">Gráfico 3: fase ∠H(e<sup>jΩ</sup>)</b>
+<ul>
+  <li>Dentro de cada lóbulo a fase é uma <b>reta de inclinação −(N−1)/2 = −3,5</b>: fase linear, que equivale a um <b>atraso de 3,5 amostras</b> (o "centro" do pulso, entre n = 3 e n = 4).</li>
+  <li><b>Saltos de +π nos zeros:</b> o quociente sen(ΩN/2)/sen(Ω/2) troca de sinal, e −1 = e<sup>jπ</sup> soma π na fase.</li>
+  <li>O formato de "dente de serra" vem de o Octave mostrar o ângulo sempre entre −π e π (ângulo principal).</li>
+  <li>Também se repete a cada 2π (compare a faixa azul com o resto).</li>
+</ul></div>
+
+<h3>2.6 Por que repetir a cada 2π (a reclamação do eixo)</h3>
+<p>Em tempo discreto, as frequências Ω e Ω + 2π produzem <b>o mesmo sinal</b>: e<sup>j(Ω+2π)n</sup> = e<sup>jΩn</sup>·e<sup>j2πn</sup> = e<sup>jΩn</sup>, porque n é inteiro. Então o sistema não tem como responder diferente a elas. Basta um intervalo de 2π (normalmente [−π, π]) para descrever tudo, mas plotando de −4π a 4π <b>a periodicidade fica visível</b>. Isso é diferente do tempo contínuo, em que H(jω) não se repete.</p>
+
+<h3>2.7 Trechos do código que vale mostrar</h3>
+<pre>N = input('Comprimento do pulso N ...');
+Omega = linspace(-4*pi, 4*pi, 8001);         % eixo em rad, -4pi a 4pi (passo pi/1000)
+
+H_soma = zeros(size(Omega));                 % definicao: soma de e^{-jWn}
+for n = 0:N-1
+  H_soma = H_soma + exp(-1j*Omega*n);
+end
+
+A_real(regular)  = sin(Omega(regular)*N/2) ./ sin_meio(regular);   % formula fechada
+A_real(~regular) = N*cos((N-1)*Omega(~regular)/2);                % limite em W = 2*pi*m
+H_fechada = A_real .* exp(-1j*Omega*(N-1)/2);
+
+set(gca, 'XTick', (-4:4)*pi, 'XTickLabel', {'-4\pi',...,'4\pi'});  % marcas em multiplos de pi</pre>
+
+<h3>2.8 Perguntas prováveis</h3>
+<dl class="qa">
+  <dt>Por que |H(0)| = N?</dt>
+  <dd>Com Ω = 0, e<sup>0</sup> = 1 e H(e<sup>j0</sup>) = Σ h[n] = 1 + 1 + … + 1 (N vezes) = N.</dd>
+  <dt>O que acontece se aumentar N?</dt>
+  <dd>O pico sobe (= N) e o lóbulo principal estreita (4π/N): o filtro fica mais seletivo, mais "passa-baixas". Dá para mostrar ao vivo rodando com N = 4 e N = 16.</dd>
+  <dt>Por que a fórmula fechada dá 0/0 em Ω = 2πm e como o código trata isso?</dt>
+  <dd>sen(Ω/2) = 0 ali. Matematicamente o valor certo vem da definição (= N). No código usei o limite por L'Hôpital, N·cos((N−1)Ω/2), só nesses pontos. Multiplicado pela exponencial de fase, o resultado também dá N.</dd>
+  <dt>Por que a fase é "linear"?</dt>
+  <dd>h[n] é simétrico em torno de n = (N−1)/2. Todo sistema com resposta impulsiva simétrica tem fase linear, o que corresponde a um atraso puro de (N−1)/2 amostras.</dd>
+</dl>
+</div>
+
+</body>
+</html>
