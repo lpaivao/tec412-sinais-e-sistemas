@@ -1,0 +1,762 @@
+---
+title: "Unidade 3 — Lista de Treino Mecânico (25 Questões de Livro + Gráficos)"
+disciplina: "TEC 412 - Sinais e Sistemas"
+professor: "Prof. Dr. Edgar Silva Júnior"
+unidade: 3
+referencia: "Oppenheim & Willsky (2ª ed.) e Haykin & Van Veen (2ª ed.)"
+tags:
+  - sinais-e-sistemas
+  - tec412
+  - unidade-3
+  - fourier
+  - lista-treino
+  - exercicios
+status: em-pratica
+---
+
+# Lista de Treino Mecânico — Unidade 3 (TEC 412)
+
+> [!info] Como usar esta nota no Obsidian (sem olhar o gabarito!)
+> Todas as 25 questões abaixo são **curtas, diretas e tiradas dos livros-texto** (*Oppenheim 2ª ed.* e *Haykin 2ª ed.*), pensadas para você ganhar **automatismo mecânico** nas fórmulas e no **esboço de gráficos de Magnitude e Fase** antes de encarar a 3ª Lista e a 3ª Prova Antiga.
+>
+> - Embaixo de cada questão há **duas caixas recolhidas** (`-`):
+>   1. **`Conferir Apenas o Gabarito Final`**: clique primeiro **só nela** depois de terminar sua conta no papel.
+>   2. **`Ver Resolução Passo a Passo`**: abra **apenas se travar** ou se o gabarito não bater.
+> - Vá marcando os checkboxes (`- [ ]`) à medida que acertar cada questão sem consulta!
+> - Guia teórico de apoio: [[Aula_Preparacao_Unidade3_Fourier_Obsidian|Aula Completa e Guia de Sobrevivência — Unidade 3]].
+
+---
+
+## Mapa de Destravamento (Treino $\longrightarrow$ Lista 3 e Prova)
+
+| Bloco | Foco Mecânico | Destrava sem olhar gabarito |
+| :--- | :--- | :--- |
+| [[#Bloco 1 — Achar Frequência Fundamental e Coeficientes via Euler (Sem Integral!)\|Bloco 1 (Q1–Q4)]] | Abrir $\operatorname{sen}$/$\cos$ por Euler + achar $\omega_0$ pelo MDC | **Lista 3 — Q5** (*Oppenheim Ex. 3.3*) |
+| [[#Bloco 2 — Converter Coeficientes em Soma de Cossenos\|Bloco 2 (Q5–Q7)]] | Forma polar + $A_k = 2\lvert a_k\rvert$ e $\phi_k = \measuredangle a_k$ | **Lista 3 — Q5** (*Oppenheim Exs. 3.1 e 3.21*) |
+| [[#Bloco 3 — Simetria Conjugada e Peças da Demonstração\|Bloco 3 (Q8–Q10)]] | Provar $a_{-k}=a_k^*$ + fechar par conjugado em cosseno | **Prova Antiga — Q1 (4,5 pts)** e **Lista 3 — Q4** |
+| [[#Bloco 4 — Integrais Diretas de Transformada e Série de Fourier\|Bloco 4 (Q11–Q14)]] | Integrar $e^{-j\alpha t}$, tratar $\alpha = 0$, pulso e onda quadrada | **Prova Antiga — Q2 (5,5 pts)**, **Lista 3 — Q3** e **Ex. 3.4** |
+| [[#Bloco 5 — Resposta em Frequência Discreta (Poucas Amostras e PG)\|Bloco 5 (Q15–Q17)]] | Abrir soma em $\cos$/$\operatorname{sen}$ + PG finita e metade do expoente | **Lista 3 — Q2** e **Lista 3 — Q6** (*Ex. 3.38*) |
+| [[#Bloco 6 — Sistemas LIT com Entrada Senoidal e Periódica\|Bloco 6 (Q18–Q20)]] | Autofunção, ganho $A = \lvert H\rvert$ e atraso $t_0 = -\measuredangle H/\omega_0$ | **Lista 3 — Q7** (*Oppenheim Ex. 6.1*) |
+| [[#Bloco 7 — Esboço Mecânico de Gráficos de Magnitude e Fase\|Bloco 7 (Q21–Q25)]] | **Desenhar Magnitude e Fase** (hastes, rebatimento e saltos de $\pi$) | **Prova Antiga — Q2 / Lista 3 — Q3** e **Lista 3 — Q2** |
+
+---
+
+# Bloco 1 — Achar Frequência Fundamental e Coeficientes via Euler (Sem Integral!)
+
+> [!tip] Caixa de Ferramentas Mecânicas (Bloco 1)
+> - $\omega_0 = \dfrac{2\pi}{T_0}$ $\quad$ (para várias frequências no mesmo denominador: $\omega_0 = \dfrac{\text{MDC}(\text{numeradores})}{\text{denominador comum}}\pi$).
+> - $\cos\theta = \dfrac{1}{2}e^{j\theta} + \dfrac{1}{2}e^{-j\theta}$
+> - $\operatorname{sen}\theta = \dfrac{1}{2j}e^{j\theta} - \dfrac{1}{2j}e^{-j\theta} = \left(-\dfrac{j}{2}\right)e^{j\theta} + \left(+\dfrac{j}{2}\right)e^{-j\theta}$ $\quad$ *(lembre sempre: $\frac{1}{j} = -j$!)*
+> - Compare direto com $\displaystyle\sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$.
+
+---
+
+- [x] **Questão 1** *(Oppenheim 2ª ed., Cap. 3, Exemplo 3.3, pág. 113)*  
+Considere o sinal periódico contínuo $x(t) = \operatorname{sen}(\omega_0 t)$, cuja frequência fundamental é $\omega_0$. Sem calcular nenhuma integral, expanda $x(t)$ usando Euler e determine todos os coeficientes da Série de Fourier $a_k$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q1)
+> $$a_1 = \frac{1}{2j} = -\frac{j}{2}, \qquad a_{-1} = -\frac{1}{2j} = +\frac{j}{2}, \qquad a_k = 0 \text{ para } k \ne \pm 1$$
+
+> [!example]- Ver Resolução Passo a Passo Detalhada (Q1 — Ordem 1 → 2 → 3)
+> *Nota:* A Série de Fourier tem duas equações: a de **Síntese** ($x(t) = \sum a_k e^{jk\omega_0 t}$) e a de **Análise** (integral). Quando o sinal já vem com $\operatorname{sen}$ ou $\cos$, usamos a **Equação de Síntese** igualada com **Euler** (pela unicidade da série, isso dá o mesmo resultado da integral em 2 linhas!):
+>
+> **1º Passo — Escreva a Equação de Síntese da Série de Fourier aberta (onde queremos chegar):**
+> $$x(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t} = \dots + a_{-2}e^{-j2\omega_0 t} + a_{-1}e^{-j\omega_0 t} + a_0 + a_1 e^{j\omega_0 t} + a_2 e^{j2\omega_0 t} + \dots \quad (1)$$
+>
+> **2º Passo — Traduza o $x(t)$ do enunciado para exponenciais via Euler ($\operatorname{sen}\theta = \frac{e^{j\theta}-e^{-j\theta}}{2j}$ e $\frac{1}{2j} = -\frac{j}{2}$):**
+> $$x(t) = \operatorname{sen}(\omega_0 t) = \frac{e^{j\omega_0 t} - e^{-j\omega_0 t}}{2j} = \left(+\frac{j}{2}\right)e^{-j\omega_0 t} + \left(-\frac{j}{2}\right)e^{j\omega_0 t} \quad (2)$$
+>
+> **3º Passo — Coloque (1) em cima de (2) e iguale termo a termo:**
+> $$\begin{aligned}
+> x(t) &= \dots + 0 + \mathbf{a_{-1}}\,e^{-j\omega_0 t} + \mathbf{a_0} + \;\mathbf{a_1}\,e^{j\omega_0 t} + 0 + \dots &&\longleftarrow \text{Série de Fourier (1)} \\
+> x(t) &= \dots + 0 + \left(\mathbf{+\frac{j}{2}}\right)e^{-j\omega_0 t} + \,\mathbf{0}\; + \left(\mathbf{-\frac{j}{2}}\right)e^{j\omega_0 t} + 0 + \dots &&\longleftarrow \text{Nosso sinal via Euler (2)}
+> \end{aligned}$$
+> Lendo verticalmente: $\mathbf{a_1 = -\dfrac{j}{2}}$ *(ou $\frac{1}{2j}$)*, $\;\mathbf{a_{-1} = +\dfrac{j}{2}}$ *(ou $-\frac{1}{2j}$)*, e $\mathbf{a_k = 0}$ para todo $k \ne \pm 1$.
+
+---
+
+- [x] **Questão 2** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.25(a,b), pág. 152)*  
+Considere os sinais contínuos abaixo, ambos com período fundamental $T_0 = \dfrac{1}{2}$:
+- **(a)** $x(t) = \cos(4\pi t)$
+- **(b)** $y(t) = \operatorname{sen}(4\pi t)$
+
+Determine $\omega_0$ e os coeficientes da Série de Fourier de $x(t)$ e de $y(t)$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q2)
+> $\omega_0 = 4\pi\text{ rad/s}$.
+> - **(a)** $a_1 = a_{-1} = \dfrac{1}{2}$ (e $a_k = 0$ para $k \ne \pm 1$).
+> - **(b)** $b_1 = -\dfrac{j}{2}$, $b_{-1} = +\dfrac{j}{2}$ (e $b_k = 0$ para $k \ne \pm 1$).
+
+> [!example]- Ver Resolução Passo a Passo (Q2)
+> 1. Frequência fundamental: $\omega_0 = \dfrac{2\pi}{T_0} = \dfrac{2\pi}{1/2} = 4\pi\text{ rad/s}$.
+> 2. **(a)** $x(t) = \cos(\omega_0 t) = \frac{1}{2}e^{j\omega_0 t} + \frac{1}{2}e^{-j\omega_0 t} \implies a_1 = a_{-1} = \frac{1}{2}$ (demais $0$).
+> 3. **(b)** $y(t) = \operatorname{sen}(\omega_0 t) = -\frac{j}{2}e^{j\omega_0 t} + \frac{j}{2}e^{-j\omega_0 t} \implies b_1 = -\frac{j}{2}, \; b_{-1} = +\frac{j}{2}$ (demais $0$).
+
+---
+
+- [x] **Questão 3** *(Oppenheim 2ª ed., Cap. 3, Exemplo 3.4, pág. 113)*  
+Seja o sinal periódico de frequência fundamental $\omega_0$:
+$$x(t) = 1 + \operatorname{sen}(\omega_0 t) + 2\cos(\omega_0 t) + \cos\left(2\omega_0 t + \frac{\pi}{4}\right)$$
+Expanda cada parcela em exponenciais complexas, agrupe os termos de mesma frequência $k\omega_0$ e determine todos os coeficientes $a_k$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q3)
+> $$a_0 = 1, \quad a_1 = 1 - \frac{j}{2}, \quad a_{-1} = 1 + \frac{j}{2}, \quad a_2 = \frac{1}{2}e^{j\pi/4} = \frac{\sqrt{2}}{4}(1+j), \quad a_{-2} = \frac{1}{2}e^{-j\pi/4} = \frac{\sqrt{2}}{4}(1-j)$$
+> (e $a_k = 0$ para $\lvert k\rvert > 2$).
+
+> [!example]- Ver Resolução Passo a Passo (Q3)
+> Abrindo cada parcela com Euler:
+> - $1 = 1\cdot e^{j0\omega_0 t}$
+> - $\operatorname{sen}(\omega_0 t) = -\frac{j}{2}e^{j\omega_0 t} + \frac{j}{2}e^{-j\omega_0 t}$
+> - $2\cos(\omega_0 t) = 2\left(\frac{1}{2}e^{j\omega_0 t} + \frac{1}{2}e^{-j\omega_0 t}\right) = e^{j\omega_0 t} + e^{-j\omega_0 t}$
+> - $\cos\left(2\omega_0 t + \frac{\pi}{4}\right) = \left(\frac{1}{2}e^{j\pi/4}\right)e^{j2\omega_0 t} + \left(\frac{1}{2}e^{-j\pi/4}\right)e^{-j2\omega_0 t}$
+>
+> Agrupando os termos de mesmo índice $k$:
+> $$x(t) = 1 + \left(1 - \frac{j}{2}\right)e^{j\omega_0 t} + \left(1 + \frac{j}{2}\right)e^{-j\omega_0 t} + \left(\frac{1}{2}e^{j\pi/4}\right)e^{j2\omega_0 t} + \left(\frac{1}{2}e^{-j\pi/4}\right)e^{-j2\omega_0 t}$$
+> Basta ler cada coeficiente na frente de $e^{jk\omega_0 t}$!
+
+---
+
+- [ ] **Questão 4** *(Haykin & Van Veen 2ª ed., Cap. 3, Prob. 3.50(a), pág. 253)*  
+Para o sinal contínuo periódico $x(t) = \operatorname{sen}(3\pi t) + \cos(4\pi t)$, determine a frequência fundamental $\omega_0$, o período fundamental $T_0$ e todos os coeficientes da Série de Fourier $a_k$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q4)
+> $\omega_0 = \pi\text{ rad/s}$, $\; T_0 = 2\text{ s}$; $\quad a_3 = -\dfrac{j}{2}, \; a_{-3} = +\dfrac{j}{2}, \; a_4 = a_{-4} = \dfrac{1}{2}$, e $a_k = 0$ para os demais $k$.
+
+> [!example]- Ver Resolução Passo a Passo (Q4)
+> 1. Frequências presentes: $3\pi$ e $4\pi$. Como $\text{MDC}(3, 4) = 1$, temos $\omega_0 = \pi\text{ rad/s}$ e $T_0 = \frac{2\pi}{\pi} = 2\text{ s}$.
+> 2. Abrindo por Euler em função de $\omega_0 = \pi$:
+>    $$x(t) = -\frac{j}{2}e^{j(3)\omega_0 t} + \frac{j}{2}e^{j(-3)\omega_0 t} + \frac{1}{2}e^{j(4)\omega_0 t} + \frac{1}{2}e^{j(-4)\omega_0 t}$$
+> 3. Logo: $a_3 = -\frac{j}{2}$, $a_{-3} = +\frac{j}{2}$, $a_4 = a_{-4} = \frac{1}{2}$ e demais $a_k = 0$.
+
+> [!important] Hora do Teste Sem Consulta!
+> Vá agora resolver o **Ex. 3.3 da 3ª Lista (Questão 5)** numa folha em branco!
+
+---
+
+# Bloco 2 — Converter Coeficientes em Soma de Cossenos
+
+> [!tip] Caixa de Ferramentas Mecânicas (Bloco 2)
+> - Rosa dos Ventos ($A > 0$): $+A = A e^{j0}$, $\;-A = A e^{j\pi}$, $\;+Aj = A e^{j\pi/2}$, $\;-Aj = A e^{-j\pi/2}$.
+> - Para sinal real, olhe só os **$k \ge 1$** não nulos e aplique:
+>   $$x(t) = a_0 + \sum_{k=1}^{\infty} \underbrace{2\lvert a_k\rvert}_{A_k}\cos\big(\underbrace{k\omega_0}_{\omega_k}t + \underbrace{\measuredangle a_k}_{\phi_k}\big)$$
+
+---
+
+- [ ] **Questão 5** *(Oppenheim 2ª ed., Cap. 3, Exemplo 3.2, pág. 110)*  
+Um sinal periódico real $x(t)$ possui frequência fundamental $\omega_0 = 2\pi$ e coeficientes não nulos:
+$$a_0 = 1, \qquad a_1 = a_{-1} = \frac{1}{4}, \qquad a_2 = a_{-2} = \frac{1}{2}, \qquad a_3 = a_{-3} = \frac{1}{3}$$
+Expresse $x(t)$ como soma da componente DC com cossenos harmonicamente relacionados.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q5)
+> $$x(t) = 1 + \frac{1}{2}\cos(2\pi t) + \cos(4\pi t) + \frac{2}{3}\cos(6\pi t)$$
+
+> [!example]- Ver Resolução Passo a Passo (Q5)
+> Como todos os $a_k$ para $k \ge 1$ são reais e positivos ($\phi_k = 0$), basta multiplicar cada módulo por $2$:
+> - $k = 0 \implies a_0 = 1$
+> - $k = 1 \implies 2\left(\frac{1}{4}\right)\cos(2\pi t) = \frac{1}{2}\cos(2\pi t)$
+> - $k = 2 \implies 2\left(\frac{1}{2}\right)\cos(4\pi t) = \cos(4\pi t)$
+> - $k = 3 \implies 2\left(\frac{1}{3}\right)\cos(6\pi t) = \frac{2}{3}\cos(6\pi t)$
+
+---
+
+- [ ] **Questão 6** *(Haykin & Van Veen 2ª ed., Cap. 3, Prob. 3.51(a), pág. 253)*  
+Um sinal periódico real $x(t)$ tem frequência fundamental $\omega_0 = 2\pi$ e coeficientes não nulos:
+$$a_1 = j, \qquad a_{-1} = -j, \qquad a_3 = a_{-3} = 1$$
+Expresse $x(t)$ na forma $\displaystyle\sum_{k=0}^{\infty} A_k \cos(\omega_k t + \phi_k)$ (e escreva também em termos de seno e cosseno).
+
+> [!success]- Conferir Apenas o Gabarito Final (Q6)
+> $$x(t) = 2\cos\left(2\pi t + \frac{\pi}{2}\right) + 2\cos(6\pi t) = -2\operatorname{sen}(2\pi t) + 2\cos(6\pi t)$$
+
+> [!example]- Ver Resolução Passo a Passo (Q6)
+> - **Par $k = 1$:** $a_1 = j = 1\cdot e^{j\pi/2}$ e $a_{-1} = -j = 1\cdot e^{-j\pi/2}$ ($\lvert a_1\rvert = 1$, $\phi_1 = \frac{\pi}{2}$):
+>   $$e^{j(2\pi t + \pi/2)} + e^{-j(2\pi t + \pi/2)} = 2\cos\left(2\pi t + \frac{\pi}{2}\right)$$
+> - **Par $k = 3$:** $a_3 = 1 = 1\cdot e^{j0}$ ($\lvert a_3\rvert = 1$, $\phi_3 = 0$):
+>   $$e^{j6\pi t} + e^{-j6\pi t} = 2\cos(6\pi t)$$
+> Somando: $x(t) = 2\cos\left(2\pi t + \frac{\pi}{2}\right) + 2\cos(6\pi t) = -2\operatorname{sen}(2\pi t) + 2\cos(6\pi t)$.
+
+---
+
+- [ ] **Questão 7** *(Haykin & Van Veen 2ª ed., Cap. 3, Prob. 3.51(d), pág. 254)*  
+Um sinal contínuo periódico real $x(t)$ possui período fundamental $T_0 = 2$ e coeficientes não nulos dados na forma polar:
+$$a_3 = a_{-3}^* = e^{-j\pi/4}, \qquad a_4 = a_{-4}^* = 2e^{j\pi/4}$$
+Determine $\omega_0$ e expresse $x(t)$ na forma $\displaystyle\sum_{k=0}^{\infty} A_k \cos(\omega_k t + \phi_k)$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q7)
+> $$\omega_0 = \pi\text{ rad/s}; \qquad x(t) = 2\cos\left(3\pi t - \frac{\pi}{4}\right) + 4\cos\left(4\pi t + \frac{\pi}{4}\right)$$
+
+> [!example]- Ver Resolução Passo a Passo (Q7)
+> 1. $\omega_0 = \dfrac{2\pi}{2} = \pi\text{ rad/s}$.
+> 2. Lendo módulo e fase direto da forma polar:
+>    - $k = 3$: $\lvert a_3\rvert = 1 \implies A_3 = 2(1) = 2$, $\omega_3 = 3\pi$, $\phi_3 = -\frac{\pi}{4}$.
+>    - $k = 4$: $\lvert a_4\rvert = 2 \implies A_4 = 2(2) = 4$, $\omega_4 = 4\pi$, $\phi_4 = +\frac{\pi}{4}$.
+> 3. Logo: $x(t) = 2\cos\left(3\pi t - \frac{\pi}{4}\right) + 4\cos\left(4\pi t + \frac{\pi}{4}\right)$.
+
+> [!important] Hora do Teste Sem Consulta!
+> Vá agora resolver os **Exs. 3.1 e 3.21 da 3ª Lista (Questão 5)** numa folha em branco!
+
+---
+
+# Bloco 3 — Simetria Conjugada e Peças da Demonstração
+
+> [!tip] Caixa de Ferramentas Mecânicas (Bloco 3)
+> - **Sinal real** ($x = x^*$) $\implies \boxed{a_{-k} = a_k^*}$ e $a_0 \in \mathbb{R}$. Se também for **ímpar**, $a_0 = 0$.
+> - **Sinal discreto de período $N$:** $\boxed{a_{k + mN} = a_k}$ para qualquer inteiro $m$.
+
+---
+
+- [ ] **Questão 8** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.10, pág. 150 — Gabarito Oficial pág. 554)*  
+Seja $x[n]$ um sinal discreto periódico **real e ímpar**, com período fundamental $N = 7$ e coeficientes de Fourier $a_k$. Dado que $a_{15} = j$, $a_{16} = 2j$ e $a_{17} = 3j$, determine $a_0$, $a_{-1}$, $a_{-2}$ e $a_{-3}$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q8)
+> $$a_0 = 0, \qquad a_{-1} = -j, \qquad a_{-2} = -2j, \qquad a_{-3} = -3j$$
+
+> [!example]- Ver Resolução Passo a Passo (Q8)
+> 1. Como $x[n]$ é ímpar, sua média em um período é zero: $a_0 = 0$.
+> 2. Pela periodicidade $a_{k - 2(7)} = a_k$:
+>    - $a_1 = a_{15} = j$
+>    - $a_2 = a_{16} = 2j$
+>    - $a_3 = a_{17} = 3j$
+> 3. Como $x[n]$ é real, $a_{-k} = a_k^*$:
+>    - $a_{-1} = j^* = -j$
+>    - $a_{-2} = (2j)^* = -2j$
+>    - $a_{-3} = (3j)^* = -3j$
+
+---
+
+- [ ] **Questão 9** *(Oppenheim 2ª ed., Cap. 3, Seção 3.3, Eq. 3.29, pág. 110 — 1ª Metade da Q1 da Prova)*  
+Seja $x(t) = \displaystyle\sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$ um sinal contínuo periódico **real**. Partindo de $x(t) = x^*(t)$:
+- **(a)** Aplique o conjugado no somatório e faça a substituição de índice $m = -k$ para provar em 4 linhas que $a_{-k} = a_k^*$.
+- **(b)** Faça $k = 0$ nessa igualdade para explicar por que a componente DC $a_0$ é real.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q9)
+> - **(a)** $x^*(t) = \sum_{k=-\infty}^{\infty} a_k^* e^{-jk\omega_0 t} \xrightarrow{m=-k} \sum_{m=-\infty}^{\infty} a_{-m}^* e^{jm\omega_0 t} = x(t) \implies a_k = a_{-k}^* \iff a_{-k} = a_k^*$.
+> - **(b)** Para $k = 0$, $a_0 = a_0^* \implies \text{Im}\{a_0\} = 0 \implies a_0 \in \mathbb{R}$.
+
+> [!example]- Ver Resolução Passo a Passo (Q9)
+> 1. Tirando o conjugado da série: $x^*(t) = \sum_{k=-\infty}^{+\infty} a_k^* e^{-jk\omega_0 t}$.
+> 2. Trocando $m = -k$ ($k = -m$), os limites continuam de $-\infty$ a $+\infty$: $x^*(t) = \sum_{m=-\infty}^{+\infty} a_{-m}^* e^{jm\omega_0 t}$.
+> 3. Renomeando $m \to k$: $x^*(t) = \sum_{k=-\infty}^{+\infty} a_{-k}^* e^{jk\omega_0 t}$.
+> 4. Como $x(t) = x^*(t)$, igualamos os coeficientes de $e^{jk\omega_0 t}$: $a_k = a_{-k}^* \iff a_{-k} = a_k^*$. Em $k = 0$, $a_0 = a_0^*$, logo $a_0$ é real.
+
+---
+
+- [ ] **Questão 10** *(Oppenheim 2ª ed., Cap. 3, Seção 3.3, Eq. 3.31, pág. 111 — 2ª Metade da Q1 da Prova)*  
+Considere um par harmônico conjugado $p_k(t) = a_k e^{jk\omega_0 t} + a_k^* e^{-jk\omega_0 t}$ ($k \ge 1$).
+- **(a)** Substitua $a_k = \lvert a_k\rvert e^{j\theta_k}$ e mostre por Euler que $p_k(t) = 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$.
+- **(b)** Quebre $\sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$ em $k = 0$, $k \ge 1$ e $k \le -1$ e junte com a Q9 para fechar a demonstração completa da prova!
+
+> [!success]- Conferir Apenas o Gabarito Final (Q10)
+> - **(a)** $p_k(t) = \lvert a_k\rvert\big(e^{j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\big) = 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$.
+> - **(b)** $x(t) = a_0 + \sum_{k=1}^{+\infty} A_k\cos(k\omega_0 t + \phi_k)$, com $A_k = 2\lvert a_k\rvert$ e $\phi_k = \theta_k$.
+
+> [!example]- Ver Resolução Passo a Passo (Q10)
+> - **(a)** $p_k(t) = \lvert a_k\rvert e^{j\theta_k}e^{jk\omega_0 t} + \lvert a_k\rvert e^{-j\theta_k}e^{-jk\omega_0 t} = \lvert a_k\rvert\left(e^{j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\right) = 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$.
+> - **(b)** Isolando $k = 0$ e trocando $k \to -k$ na soma negativa:
+>   $$x(t) = a_0 + \sum_{k=1}^{+\infty} a_k e^{jk\omega_0 t} + \sum_{k=1}^{+\infty} a_{-k} e^{-jk\omega_0 t} = a_0 + \sum_{k=1}^{+\infty} \left(a_k e^{jk\omega_0 t} + a_k^* e^{-jk\omega_0 t}\right) = a_0 + \sum_{k=1}^{+\infty} 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$$
+
+> [!important] Hora do Teste Sem Consulta (Vale 4,5 pts da Prova!)
+> Pegue uma folha em branco e escreva de uma vez só a **Questão 1 da 3ª Prova Antiga (Lista 3 Q4)** juntando Q9 + Q10!
+
+---
+
+# Bloco 4 — Integrais Diretas de Transformada e Série de Fourier
+
+> [!tip] Caixa de Ferramentas Mecânicas (Bloco 4)
+> - **CTFT:** $X(j\omega) = \displaystyle\int_{-\infty}^{\infty} x(t)e^{-j\omega t}\,dt$ $\quad\Big|\quad$ **CTFS:** $a_k = \dfrac{1}{T_0}\displaystyle\int_{T_0} x(t)e^{-jk\omega_0 t}\,dt$
+> - **Sempre separe $\omega = 0$ (ou $k = 0$) antes de integrar!**
+> - $\displaystyle\int e^{-j\alpha t}\,dt = \dfrac{e^{-j\alpha t}}{-j\alpha}$; $\quad e^{j\theta} - e^{-j\theta} = 2j\operatorname{sen}\theta$; $\quad e^{\pm j2\pi k} = 1$; $\quad e^{\pm j\pi k} = (-1)^k$.
+
+---
+
+- [ ] **Questão 11** *(Oppenheim 2ª ed., Cap. 4, Prob. 4.2(a) e Prob. 4.1(a), pág. 194 — Gabarito Oficial pág. 555)*  
+Use diretamente a integral de análise da Transformada de Fourier para calcular $X(j\omega)$ e $\lvert X(j\omega)\rvert$ de:
+- **(a)** $x_1(t) = \delta(t + 1) + \delta(t - 1)$
+- **(b)** $x_2(t) = e^{-2(t - 1)}u(t - 1)$
+
+> [!success]- Conferir Apenas o Gabarito Final (Q11)
+> - **(a)** $X_1(j\omega) = 2\cos(\omega)$ e $\lvert X_1(j\omega)\rvert = 2\lvert\cos(\omega)\rvert$.
+> - **(b)** $X_2(j\omega) = \dfrac{e^{-j\omega}}{2 + j\omega}$ e $\lvert X_2(j\omega)\rvert = \dfrac{1}{\sqrt{4 + \omega^2}}$.
+
+> [!example]- Ver Resolução Passo a Passo (Q11)
+> - **(a)** Pela propriedade da amostragem do impulso ($\int \delta(t - t_0)e^{-j\omega t}dt = e^{-j\omega t_0}$):
+>   $$X_1(j\omega) = e^{-j\omega(-1)} + e^{-j\omega(1)} = e^{j\omega} + e^{-j\omega} = 2\cos(\omega) \implies \lvert X_1(j\omega)\rvert = 2\lvert\cos(\omega)\rvert$$
+> - **(b)** O degrau $u(t - 1)$ limita a integral a $[1, +\infty)$:
+>   $$X_2(j\omega) = \int_{1}^{\infty} e^{-2(t-1)}e^{-j\omega t}\,dt = e^2\left[\frac{e^{-(2+j\omega)t}}{-(2+j\omega)}\right]_{1}^{\infty} = e^2\left(0 + \frac{e^{-2-j\omega}}{2+j\omega}\right) = \frac{e^{-j\omega}}{2 + j\omega}$$
+>   Como $\lvert e^{-j\omega}\rvert = 1$, temos $\lvert X_2(j\omega)\rvert = \dfrac{1}{\sqrt{2^2 + \omega^2}} = \dfrac{1}{\sqrt{4 + \omega^2}}$.
+
+---
+
+- [ ] **Questão 12** *(Oppenheim 2ª ed., Cap. 4, Exemplo 4.4, pág. 170 / Haykin Prob. 3.62, pág. 255)*  
+Considere o pulso retangular aperiódico $x(t) = 1$ para $-1 \le t \le 1$ (e $0$ fora).
+- **(a)** Calcule $X(j0)$.
+- **(b)** Calcule $X(j\omega)$ para $\omega \ne 0$.
+- **(c)** Ache os zeros de $\lvert X(j\omega)\rvert$ e o valor da fase $\measuredangle X(j\omega)$ em $(-\pi, \pi)$ e em $(\pi, 2\pi)$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q12)
+> - **(a)** $X(j0) = 2$.
+> - **(b)** $X(j\omega) = \dfrac{2\operatorname{sen}(\omega)}{\omega}$.
+> - **(c)** Zeros em $\omega = m\pi$ ($m = \pm 1, \pm 2, \dots$); fase $0$ em $(-\pi, \pi)$ e $\pm\pi$ em $(\pi, 2\pi)$.
+
+> [!example]- Ver Resolução Passo a Passo (Q12)
+> - **(a)** $X(j0) = \int_{-1}^{1} 1\,dt = 2$.
+> - **(b)** $X(j\omega) = \int_{-1}^{1} e^{-j\omega t}\,dt = \left[\frac{e^{-j\omega t}}{-j\omega}\right]_{-1}^{1} = \frac{e^{j\omega} - e^{-j\omega}}{j\omega} = \frac{2j\operatorname{sen}(\omega)}{j\omega} = \frac{2\operatorname{sen}(\omega)}{\omega}$.
+> - **(c)** $\operatorname{sen}(\omega) = 0 \quad (\omega \ne 0) \iff \omega = m\pi$ ($m = \pm 1, \pm 2, \dots$). Em $(-\pi, \pi)$, $X(j\omega) > 0 \implies \measuredangle X = 0$; em $(\pi, 2\pi)$, $X(j\omega) < 0 \implies \measuredangle X = \pm\pi$.
+
+---
+
+- [ ] **Questão 13** *(Oppenheim 2ª ed., Cap. 3, Exemplo 3.5, pág. 114)*  
+Torne o pulso da Questão 12 ($x(t) = 1$ para $\lvert t\rvert < 1$) **periódico** com período $T_0 = 4\text{ s}$.
+- **(a)** Calcule $\omega_0$ e $a_0$.
+- **(b)** Calcule $a_k$ ($k \ne 0$) pela integral de análise da Série de Fourier.
+- **(c)** Confira sua resposta aplicando $a_k = \dfrac{1}{T_0}X(jk\omega_0)$ no resultado da Questão 12.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q13)
+> - **(a)** $\omega_0 = \dfrac{\pi}{2}\text{ rad/s}$ e $a_0 = \dfrac{1}{2}$.
+> - **(b)** $a_k = \dfrac{\operatorname{sen}(k\pi/2)}{k\pi}$ ($k \ne 0$).
+> - **(c)** $\dfrac{1}{4}X\left(j\dfrac{k\pi}{2}\right) = \dfrac{1}{4}\cdot\dfrac{2\operatorname{sen}(k\pi/2)}{k\pi/2} = \dfrac{\operatorname{sen}(k\pi/2)}{k\pi}$ (idêntico!).
+
+> [!example]- Ver Resolução Passo a Passo (Q13)
+> - **(a)** $\omega_0 = \frac{2\pi}{4} = \frac{\pi}{2}\text{ rad/s}$; $\; a_0 = \frac{1}{4}\int_{-1}^{1} 1\,dt = \frac{2}{4} = \frac{1}{2}$.
+> - **(b)** $a_k = \frac{1}{4}\int_{-1}^{1} e^{-jk\frac{\pi}{2}t}\,dt = \frac{1}{4}\cdot\frac{e^{jk\pi/2} - e^{-jk\pi/2}}{jk\pi/2} = \frac{1}{4}\cdot\frac{2j\operatorname{sen}(k\pi/2)}{jk\pi/2} = \frac{\operatorname{sen}(k\pi/2)}{k\pi}$.
+> - **(c)** Pela Q12, $\frac{1}{T_0}X(jk\omega_0) = \frac{1}{4}\cdot\frac{2\operatorname{sen}(k\pi/2)}{k\pi/2} = \frac{\operatorname{sen}(k\pi/2)}{k\pi}$.
+
+---
+
+- [ ] **Questão 14** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.13 [etapa da série], pág. 150)*  
+Use a integral de análise para calcular $a_k$ ($a_0$, $k$ par e $k$ ímpar) da onda quadrada de período $T_0 = 8$:
+$$x(t) = \begin{cases} 1, & 0 \le t < 4 \\ -1, & 4 \le t < 8 \end{cases}$$
+
+> [!success]- Conferir Apenas o Gabarito Final (Q14)
+> $$a_k = \frac{1 - (-1)^k}{jk\pi} = \begin{cases} 0, & k \text{ par (incluindo } a_0 = 0\text{)} \\[4pt] \dfrac{2}{jk\pi} = -\dfrac{2j}{k\pi}, & k \text{ ímpar} \end{cases}$$
+
+> [!example]- Ver Resolução Passo a Passo (Q14)
+> 1. $\omega_0 = \frac{2\pi}{8} = \frac{\pi}{4}$. Para $k = 0$: $a_0 = \frac{1}{8}(4 - 4) = 0$.
+> 2. Para $k \ne 0$:
+>    $$a_k = \frac{1}{8}\left(\left[\frac{e^{-jk\frac{\pi}{4}t}}{-jk\frac{\pi}{4}}\right]_{0}^{4} - \left[\frac{e^{-jk\frac{\pi}{4}t}}{-jk\frac{\pi}{4}}\right]_{4}^{8}\right) = \frac{1}{-j2k\pi}\Big[\left(e^{-jk\pi} - 1\right) - \left(e^{-j2k\pi} - e^{-jk\pi}\right)\Big]$$
+> 3. Usando $e^{-j2k\pi} = 1$ e $e^{-jk\pi} = (-1)^k$:
+>    $$a_k = \frac{2\big((-1)^k - 1\big)}{-j2k\pi} = \frac{1 - (-1)^k}{jk\pi}$$
+>    Logo $a_k = 0$ para $k$ par e $a_k = \frac{2}{jk\pi} = -\frac{2j}{k\pi}$ para $k$ ímpar.
+
+> [!important] Hora do Teste Sem Consulta (Vale 5,5 pts da Prova!)
+> Agora vá direto resolver a **Questão 2 da 3ª Prova Antiga (Lista 3 Q3)** e o **Ex. 3.4 da Lista 3** numa folha em branco!
+
+---
+
+# Bloco 5 — Resposta em Frequência Discreta (Poucas Amostras e PG)
+
+> [!tip] Caixa de Ferramentas Mecânicas (Bloco 5)
+> - $H(e^{j\Omega}) = \displaystyle\sum_{n=-\infty}^{\infty} h[n]e^{-j\Omega n}$ *(atenção: quando $n < 0$, o expoente $-j\Omega n$ fica **positivo**!)*
+> - **PG + Metade do Expoente:** $\displaystyle\sum_{n=0}^{N-1} r^n = \dfrac{1 - r^N}{1 - r}$ $\quad$ e $\quad$ $1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\operatorname{sen}\left(\dfrac{\theta}{2}\right)$.
+
+---
+
+- [ ] **Questão 15** *(Oppenheim 2ª ed., Cap. 5, Prob. 5.2(a,b), pág. 231 — Gabarito Oficial pág. 556)*  
+Calcule pela definição $X(e^{j\Omega})$ e a magnitude $\lvert X(e^{j\Omega})\rvert$ para:
+- **(a)** $x_1[n] = \delta[n - 1] + \delta[n + 1]$
+- **(b)** $x_2[n] = \delta[n + 2] - \delta[n - 2]$
+
+> [!success]- Conferir Apenas o Gabarito Final (Q15)
+> - **(a)** $X_1(e^{j\Omega}) = 2\cos(\Omega)$ e $\lvert X_1(e^{j\Omega})\rvert = 2\lvert\cos(\Omega)\rvert$.
+> - **(b)** $X_2(e^{j\Omega}) = 2j\operatorname{sen}(2\Omega)$ e $\lvert X_2(e^{j\Omega})\rvert = 2\lvert\operatorname{sen}(2\Omega)\rvert$.
+
+> [!example]- Ver Resolução Passo a Passo (Q15)
+> - **(a)** Amostras não nulas em $n = -1$ e $n = +1$: $X_1(e^{j\Omega}) = e^{j\Omega} + e^{-j\Omega} = 2\cos(\Omega)$.
+> - **(b)** Vale $+1$ em $n = -2$ e $-1$ em $n = +2$: $X_2(e^{j\Omega}) = e^{j2\Omega} - e^{-j2\Omega} = 2j\operatorname{sen}(2\Omega)$.
+
+---
+
+- [ ] **Questão 16** *(Oppenheim 2ª ed., Cap. 3, Seção 3.9.2 & Haykin Prob. 3.52(f) reduzido, pág. 254)*  
+Calcule $H(e^{j\Omega})$ abrindo o somatório e agrupando pares simétricos para:
+- **(a)** $h_a[n] = 1$ para $-1 \le n \le 1$ (e $0$ fora).
+- **(b)** $h_b[-2] = 1$, $h_b[-1] = 1$, $h_b[0] = 0$, $h_b[1] = -1$, $h_b[2] = -1$ (e $0$ fora).
+
+> [!success]- Conferir Apenas o Gabarito Final (Q16)
+> - **(a)** $H_a(e^{j\Omega}) = 1 + 2\cos(\Omega)$.
+> - **(b)** $H_b(e^{j\Omega}) = 2j\big[\operatorname{sen}(\Omega) + \operatorname{sen}(2\Omega)\big]$.
+
+> [!example]- Ver Resolução Passo a Passo (Q16)
+> - **(a)** $H_a(e^{j\Omega}) = e^{j\Omega} + 1 + e^{-j\Omega} = 1 + 2\cos(\Omega)$.
+> - **(b)** $H_b(e^{j\Omega}) = e^{j2\Omega} + e^{j\Omega} - e^{-j\Omega} - e^{-j2\Omega} = (e^{j\Omega} - e^{-j\Omega}) + (e^{j2\Omega} - e^{-j2\Omega}) = 2j\big[\operatorname{sen}(\Omega) + \operatorname{sen}(2\Omega)\big]$.
+
+---
+
+- [ ] **Questão 17** *(Oppenheim 2ª ed., Cap. 5, Prob. 5.21(a), pág. 233 — adaptado com etapa inicial em $n = 0$)*  
+Considere $h_1[n] = 1$ para $0 \le n \le 3$ ($0$ fora, ou seja, $N = 4$).
+- **(a)** Calcule $H_1(e^{j0})$.
+- **(b)** Use soma de PG finita + metade do expoente para escrever $H_1(e^{j\Omega})$ na forma $e^{-j\alpha\Omega}\dfrac{\operatorname{sen}(\cdot)}{\operatorname{sen}(\cdot)}$.
+- **(c)** Determine $\lvert H_1(e^{j\Omega})\rvert$, os zeros em $[-\pi, \pi]$ e a inclinação da fase.
+- **(d)** Calcule $X(e^{j\Omega})$ para $x[n] = u[n - 2] - u[n - 6]$ ($1$ em $2 \le n \le 5$).
+
+> [!success]- Conferir Apenas o Gabarito Final (Q17)
+> - **(a)** $H_1(e^{j0}) = 4$.
+> - **(b)** $H_1(e^{j\Omega}) = e^{-j\frac{3}{2}\Omega}\dfrac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$.
+> - **(c)** $\lvert H_1\rvert = \left\lvert\dfrac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}\right\rvert$, zeros em $\pm\dfrac{\pi}{2}$ e $\pm\pi$, inclinação $-\dfrac{3}{2}$.
+> - **(d)** $X(e^{j\Omega}) = e^{-j\frac{7}{2}\Omega}\dfrac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$.
+
+> [!example]- Ver Resolução Passo a Passo (Q17)
+> - **(a)** $H_1(e^{j0}) = \sum_{n=0}^{3} 1 = 4$.
+> - **(b)** $\sum_{n=0}^{3} (e^{-j\Omega})^n = \frac{1 - e^{-j4\Omega}}{1 - e^{-j\Omega}} = \frac{e^{-j2\Omega}\cdot 2j\operatorname{sen}(2\Omega)}{e^{-j\Omega/2}\cdot 2j\operatorname{sen}(\Omega/2)} = e^{-j\frac{3}{2}\Omega}\frac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$.
+> - **(c)** Zeros: $2\Omega = m\pi \implies \Omega = \pm\frac{\pi}{2}, \pm\pi$. Inclinação da fase: $-\frac{3}{2}$.
+> - **(d)** Fatorando $e^{-j2\Omega}$: $X(e^{j\Omega}) = e^{-j2\Omega}H_1(e^{j\Omega}) = e^{-j\frac{7}{2}\Omega}\frac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$.
+
+> [!important] Hora do Teste Sem Consulta!
+> Vá agora resolver a **Questão 6 (Ex. 3.38)** e a **Questão 2 ($N$ genérico)** da **3ª Lista**!
+
+---
+
+# Bloco 6 — Sistemas LIT com Entrada Senoidal e Periódica
+
+> [!tip] Caixa de Ferramentas Mecânicas (Bloco 6)
+> - Entrada cosseno em sistema LIT real: $y(t) = \lvert H(j\omega_0)\rvert\cos\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)$.
+> - Forma $A\,x(t - t_0)$: $\boxed{A = \lvert H(j\omega_0)\rvert}$ e $\boxed{t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0}}$.
+> - Entrada periódica: $\boxed{b_k = a_k\cdot H(jk\omega_0)}$.
+
+---
+
+- [ ] **Questão 18** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.19(a,b,c), pág. 151 — Gabarito Oficial pág. 554)*  
+Um sistema LIT causal satisfaz $\dfrac{dy(t)}{dt} + y(t) = x(t)$.
+- **(a)** Substitua $x(t) = e^{j\omega t}$ e $y(t) = H(j\omega)e^{j\omega t}$ para obter $H(j\omega)$.
+- **(b)** Determine $y(t)$ para $x(t) = \cos(t)$.
+- **(c)** Escreva $y(t) = A\,x(t - t_0)$ indicando os valores numéricos de $A$ e $t_0$.
+
+> [!success]- Conferir Apenas o Gabarito Final (Q18)
+> - **(a)** $H(j\omega) = \dfrac{1}{1 + j\omega}$.
+> - **(b)** $y(t) = \dfrac{1}{\sqrt{2}}\cos\left(t - \dfrac{\pi}{4}\right)$.
+> - **(c)** $A = \dfrac{1}{\sqrt{2}}$ e $t_0 = \dfrac{\pi}{4}\text{ s}$.
+
+> [!example]- Ver Resolução Passo a Passo (Q18)
+> - **(a)** $(j\omega + 1)H(j\omega)e^{j\omega t} = e^{j\omega t} \implies H(j\omega) = \frac{1}{1 + j\omega}$.
+> - **(b)** Em $\omega_0 = 1$: $H(j1) = \frac{1}{1 + j} = \frac{1}{\sqrt{2}e^{j\pi/4}} = \frac{1}{\sqrt{2}}e^{-j\pi/4} \implies y(t) = \frac{1}{\sqrt{2}}\cos\left(t - \frac{\pi}{4}\right)$.
+> - **(c)** $A = \lvert H(j1)\rvert = \frac{1}{\sqrt{2}}$ e $t_0 = -\frac{-\pi/4}{1} = \frac{\pi}{4}\text{ s}$.
+
+---
+
+- [ ] **Questão 19** *(Oppenheim 2ª ed., Cap. 6, Prob. 6.4(a,b), pág. 288 — Gabarito Oficial pág. 556)*  
+Um sistema LIT discreto com $h[n]$ real tem fase linear contínua $\measuredangle H(e^{j\Omega}) = -2\Omega$ (pois $\measuredangle H(e^{j0}) = 0$ e $\tau(\Omega) = 2$) e $\left\lvert H\left(e^{j\pi/2}\right)\right\rvert = 2$. Determine a saída para:
+- **(a)** $x_1[n] = \cos\left(\dfrac{\pi}{2}n\right)$
+- **(b)** $x_2[n] = \operatorname{sen}\left(\dfrac{7\pi}{2}n + \dfrac{\pi}{4}\right)$
+
+> [!success]- Conferir Apenas o Gabarito Final (Q19)
+> - **(a)** $y_1[n] = 2\cos\left(\dfrac{\pi}{2}n - \pi\right) = -2\cos\left(\dfrac{\pi}{2}n\right)$.
+> - **(b)** $y_2[n] = 2\operatorname{sen}\left(\dfrac{7\pi}{2}n - \dfrac{3\pi}{4}\right)$.
+
+> [!example]- Ver Resolução Passo a Passo (Q19)
+> - **(a)** Em $\Omega_0 = \frac{\pi}{2}$: ganho $= 2$ e fase $= -2(\frac{\pi}{2}) = -\pi \implies y_1[n] = 2\cos\left(\frac{\pi}{2}n - \pi\right)$.
+> - **(b)** Como $\frac{7\pi}{2} = 4\pi - \frac{\pi}{2} \equiv -\frac{\pi}{2}\pmod{2\pi}$, a frequência principal é $\Omega_0 = -\frac{\pi}{2}$, onde $\lvert H(e^{-j\pi/2})\rvert = 2$ e fase $= -2(-\frac{\pi}{2}) = +\pi$ (ou, equivalentemente, atraso puro de $n_0 = 2$ amostras):
+>   $$y_2[n] = 2x_2[n-2] = 2\operatorname{sen}\left(\frac{7\pi}{2}(n-2) + \frac{\pi}{4}\right) = 2\operatorname{sen}\left(\frac{7\pi}{2}n - 7\pi + \frac{\pi}{4}\right) = 2\operatorname{sen}\left(\frac{7\pi}{2}n - \frac{3\pi}{4}\right)$$
+
+---
+
+- [ ] **Questão 20** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.15, pág. 150 — Gabarito Oficial pág. 554)*  
+Um filtro passa-baixas ideal tem $H(j\omega) = 1$ para $\lvert\omega\rvert \le 100$ e $0$ para $\lvert\omega\rvert > 100$. Um sinal periódico $x(t)$ de período $T_0 = \dfrac{\pi}{6}$ entra no filtro e sai inalterado ($y(t) = x(t)$). Para quais valores de $k$ é garantido que $a_k = 0$?
+
+> [!success]- Conferir Apenas o Gabarito Final (Q20)
+> Para todo inteiro $k$ com $\lvert k\rvert > 8$ (isto é, $\lvert k\rvert \ge 9$).
+
+> [!example]- Ver Resolução Passo a Passo (Q20)
+> 1. $\omega_0 = \dfrac{2\pi}{\pi/6} = 12\text{ rad/s}$.
+> 2. $b_k = a_k H(j12k)$. Para $\lvert 12k\rvert > 100$, temos $H(j12k) = 0 \implies b_k = 0$.
+> 3. Como $y(t) = x(t)$ exige $b_k = a_k$, concluímos que $a_k = 0$ sempre que $\lvert k\rvert > \frac{100}{12} = 8{,}33\dots \implies \lvert k\rvert > 8$.
+
+> [!important] Hora do Teste Sem Consulta da Parte Algébrica!
+> Vá agora resolver a **Questão 7 da 3ª Lista (Oppenheim Ex. 6.1)** numa folha em branco!
+
+---
+
+# Bloco 7 — Esboço Mecânico de Gráficos de Magnitude e Fase
+
+> [!tip] As 4 Regras Mecânicas para Desenhar Qualquer Gráfico da Prova
+> 1. **Série de Fourier ($a_k$)** $\longrightarrow$ gráfico de **hastes ("palitos")** apenas nos inteiros $k = \dots, -2, -1, 0, 1, 2, \dots$
+> 2. **Transformada Contínua ($X(j\omega)$)** $\longrightarrow$ curva **contínua** para todo $\omega \in \mathbb{R}$.
+> 3. **Transformada Discreta ($H(e^{j\Omega})$)** $\longrightarrow$ curva **contínua e periódica de período $2\pi$** (desenhe em $[-\pi, \pi]$ e repita!).
+> 4. **Quando $F(\omega) = R(\omega)e^{j\psi(\omega)}$ com $R(\omega)$ real que troca de sinal:**
+>    - **Magnitude $\lvert F(\omega)\rvert = \lvert R(\omega)\rvert$:** desenhe $R(\omega)$ e **rebata para cima** tudo que ficar abaixo do eixo ($\ge 0$ sempre!).
+>    - **Fase $\measuredangle F(\omega)$:** vale $\psi(\omega)$ onde $R(\omega) > 0$, e ganha um **salto vertical de $\pm\pi$** onde $R(\omega) < 0$!
+
+> [!tip] Plugin Oficial **Desmos** (`obsidian-desmos`) Já Instalado neste Cofre!
+> Já instalei e pré-carreguei offline o plugin **Desmos** dentro de `.obsidian/plugins/obsidian-desmos/`.
+> - **Na primeira vez que abrir no Obsidian:** se o *Modo Restrito* estiver ativo, vá em **Configurações $\to$ Plugins da comunidade $\to$ Ativar plugins da comunidade** (o plugin **Desmos** já aparecerá instalado e ligado; se o Obsidian já estiver aberto, aperte `Ctrl+R` para recarregar).
+> - **Como usar sem spoiler:** em cada questão abaixo (Q21–Q25), você pode abrir o gabarito recolhido logo embaixo **ou** clicar no link para ir ao **[[#Laboratório Vivo no Obsidian (Plugin Desmos — Edite e Plote!)|Laboratório Vivo Desmos]]** no final da nota, onde os blocos ```` ```desmos-graph ```` geram os gráficos direto das equações LaTeX (e você pode mudar $T$, $N$ ou a função para ver o gráfico mudar na hora!).
+> - **Regra de ouro ao escrever no `desmos-graph`:** nunca use a barra vertical `|` para módulo (pois o plugin usa `|` para separar cor/estilo!). Para módulo, escreva sempre `\operatorname{abs}(...)`!
+
+---
+
+- [ ] **Questão 21** *(Oppenheim 2ª ed., Cap. 3, Exemplo 3.11 adaptado, pág. 127)*  
+Considere o sinal contínuo periódico real:
+$$x(t) = 1 + 2\cos(\omega_0 t) + 4\operatorname{sen}(2\omega_0 t)$$
+Determine os coeficientes $a_k$ e **esboce no papel os gráficos discretos (hastes) de magnitude $\lvert a_k\rvert$ e de fase $\measuredangle a_k$** para $-3 \le k \le 3$, indicando altura e ângulo de cada raia.
+
+> [!success]- Conferir Gráfico do Gabarito (Q21) — ou ver [[#Desmos Q21 — Espectro Discreto em Hastes|versão viva no Desmos]]
+> ![[graficos/q21_espectro_serie.png]]
+
+> [!example]- Ver Resolução Passo a Passo (Q21)
+> 1. Abrindo com Euler: $x(t) = 1 + e^{j\omega_0 t} + e^{-j\omega_0 t} - 2j\,e^{j2\omega_0 t} + 2j\,e^{-j2\omega_0 t}$.
+> 2. Passando cada $a_k$ para forma polar:
+>    - $k = 0$: $a_0 = 1 \implies \lvert a_0\rvert = 1$, $\measuredangle a_0 = 0$.
+>    - $k = \pm 1$: $a_{\pm 1} = 1 \implies \lvert a_{\pm 1}\rvert = 1$, $\measuredangle a_{\pm 1} = 0$.
+>    - $k = +2$: $a_2 = -2j = 2e^{-j\pi/2} \implies \lvert a_2\rvert = 2$, $\measuredangle a_2 = -\frac{\pi}{2}$.
+>    - $k = -2$: $a_{-2} = +2j = 2e^{+j\pi/2} \implies \lvert a_{-2}\rvert = 2$, $\measuredangle a_{-2} = +\frac{\pi}{2}$.
+
+---
+
+- [ ] **Questão 22** *(Oppenheim 2ª ed., Cap. 4, Prob. 4.2(a), pág. 194)*  
+Sabendo que para $x(t) = \delta(t + 1) + \delta(t - 1)$ temos $X(j\omega) = 2\cos(\omega)$, **esboce no papel os gráficos de magnitude $\lvert X(j\omega)\rvert$ e de fase $\measuredangle X(j\omega)$** para $-2\pi \le \omega \le 2\pi$, marcando todos os zeros e os saltos de $\pi$.
+
+> [!success]- Conferir Gráfico do Gabarito (Q22) — ou ver [[#Desmos Q22 — Rebatimento de Magnitude e Saltos de Fase|versão viva no Desmos]]
+> ![[graficos/q22_cosseno_rebate_saltos.png]]
+
+> [!example]- Ver Resolução Passo a Passo (Q22)
+> 1. Zeros de $\cos(\omega)$ em $[-2\pi, 2\pi]$: $\omega = \pm\frac{\pi}{2}, \pm\frac{3\pi}{2}$.
+> 2. **Magnitude:** $\lvert X(j\omega)\rvert = 2\lvert\cos(\omega)\rvert$ rebate os trechos negativos para cima (arcos sempre $\ge 0$ com pico $2$).
+> 3. **Fase:** vale $0$ onde $\cos(\omega) > 0$ e salta para $\pi$ (ou $-\pi$) nos intervalos onde $\cos(\omega) < 0$, isto é, em $\left(-\frac{3\pi}{2}, -\frac{\pi}{2}\right)$ e $\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)$.
+
+---
+
+- [ ] **Questão 23** *(Oppenheim 2ª ed., Cap. 4, Prob. 4.1(a), pág. 194)*  
+Para $x(t) = e^{-2(t-1)}u(t-1)$, obtivemos na Q11(b) que $X(j\omega) = \dfrac{e^{-j\omega}}{2 + j\omega}$. Calcule os valores de $\lvert X(j\omega)\rvert$ e $\measuredangle X(j\omega)$ em $\omega = 0$ e $\omega = \pm 2$ e **esboce no papel os gráficos de magnitude e fase** para $-8 \le \omega \le 8$.
+
+> [!success]- Conferir Gráfico do Gabarito (Q23) — ou ver [[#Desmos Q23 — Exponencial com Atraso|versão viva no Desmos]]
+> ![[graficos/q23_exponencial_atrasada.png]]
+
+> [!example]- Ver Resolução Passo a Passo (Q23)
+> 1. Forma polar: $X(j\omega) = \dfrac{1}{\sqrt{4 + \omega^2}}\,e^{j\big(-\omega - \operatorname{arctg}(\omega/2)\big)}$.
+> 2. Pontos-guia:
+>    - $\omega = 0 \implies \lvert X(j0)\rvert = 0{,}5$ (pico máximo) e $\measuredangle X(j0) = 0$.
+>    - $\omega = \pm 2 \implies \lvert X(\pm j2)\rvert = \frac{1}{2\sqrt{2}} \approx 0{,}35$ e $\measuredangle X(\pm j2) = \mp\left(2 + \frac{\pi}{4}\right) \approx \mp 2{,}79\text{ rad}$.
+>    - $\omega \to \pm\infty \implies \lvert X(j\omega)\rvert \to 0$.
+
+---
+
+- [ ] **Questão 24** *(Oppenheim 2ª ed., Exemplo 4.4 + Exemplo 3.5 — Treino Visual da Prova Q2 / Lista 3 Q3!)*  
+Com os resultados das Questões 12 e 13 para o pulso retangular $x(t) = 1$ em $\lvert t\rvert \le 1$:
+- $X(j\omega) = \dfrac{2\operatorname{sen}(\omega)}{\omega}$ (aperiódico);
+- $a_k = \dfrac{\operatorname{sen}(k\pi/2)}{k\pi}$ com $a_0 = \dfrac{1}{2}$ (periódico com $T_0 = 4\text{ s}$, $\omega_0 = \dfrac{\pi}{2}$);
+
+**esboce no papel os 4 gráficos**: (a) $\lvert X(j\omega)\rvert$ e (b) $\measuredangle X(j\omega)$ em $[-3\pi, 3\pi]$; (c) $\lvert a_k\rvert$ (com a envoltória tracejada) e (d) $\measuredangle a_k$ para $-6 \le k \le 6$.
+
+> [!success]- Conferir Gráfico do Gabarito (Q24) — ou ver [[#Desmos Q24 — Pulso Retangular (Prova Q2 — Edite T!)|versão viva no Desmos]]
+> ![[graficos/q24_pulso_ctft_vs_ctfs.png]]
+
+> [!example]- Ver Resolução Passo a Passo (Q24)
+> - **CTFT (esquerda):** curva contínua com pico $2$ em $\omega = 0$ e zeros em $\pm\pi, \pm 2\pi, \pm 3\pi$. Nos lóbulos $(\pi, 2\pi)$ e $(-2\pi, -\pi)$, $X(j\omega) < 0$, gerando rebatimento na magnitude e fase $\pm\pi$.
+> - **CTFS (direita):** hastes discretas que tocam exatamente a envoltória $\frac{1}{4}\lvert X(j\omega)\rvert$: $a_0 = \frac{1}{2}$, $a_{\pm 1} = \frac{1}{\pi}$, $a_{\pm 2} = 0$, $a_{\pm 3} = -\frac{1}{3\pi} < 0$ (por isso $\measuredangle a_{\pm 3} = \pm\pi$!), $a_{\pm 4} = 0$, $a_{\pm 5} = +\frac{1}{5\pi}$.
+
+---
+
+- [ ] **Questão 25** *(Oppenheim 2ª ed., Prob. 5.21(a) adaptado — Treino Visual da Lista 3 Q2 com $N = 4$!)*  
+Para $h_1[n] = 1$ em $0 \le n \le 3$ ($N = 4$), vimos na Q17 que $H_1(e^{j\Omega}) = e^{-j\frac{3}{2}\Omega}\dfrac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$. **Esboce no papel os gráficos de magnitude $\lvert H_1(e^{j\Omega})\rvert$ e fase $\measuredangle H_1(e^{j\Omega})$** para $-2\pi \le \Omega \le 2\pi$, marcando os picos de altura $4$, os zeros e a reta inclinada $-\frac{3}{2}\Omega$ com seus saltos de $\pi$.
+
+> [!success]- Conferir Gráfico do Gabarito (Q25) — ou ver [[#Desmos Q25 — Filtro Discreto Soma de PG (Lista Q2 — Edite N!)|versão viva no Desmos]]
+> ![[graficos/q25_dtft_pg_n4.png]]
+
+> [!example]- Ver Resolução Passo a Passo (Q25)
+> 1. **Magnitude:** periódica com período $2\pi$, pico $N = 4$ em $\Omega = 0$ e $\pm 2\pi$, e zeros em $\Omega = \pm\frac{\pi}{2}, \pm\pi, \pm\frac{3\pi}{2}$.
+> 2. **Fase:** no lóbulo central $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ é a reta $-\frac{3}{2}\Omega$. Cada vez que $\frac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$ cruza o zero e inverte de sinal (em $\pm\frac{\pi}{2}, \pm\pi, \pm\frac{3\pi}{2}$), a fase sofre um **salto vertical de $\pi$** e continua com a mesma inclinação $-\frac{3}{2}$!
+
+> [!important] Hora do Teste Final Sem Consulta!
+> Agora você já treinou tanto as contas quanto os esboços gráficos de **toda** a prova! Pegue papel em branco e faça os gráficos da **Questão 2 da 3ª Prova Antiga (Lista 3 Q3)** e da **Questão 2 da 3ª Lista** sem olhar!
+
+---
+
+# Laboratório Vivo no Obsidian (Plugin Desmos — Edite e Plote!)
+
+> [!info] Como brincar com estes gráficos
+> Todos os gráficos abaixo são renderizados **ao vivo pelo plugin `obsidian-desmos`** (offline!) a partir de código LaTeX.
+> - Clique em qualquer bloco no modo de edição para ver como ele foi escrito ou **trocar valores** (como `T = 2` na Q24 ou `N = 4` na Q25) e ver o espectro mudar sozinho!
+> - *Nota técnica:* deixamos estes blocos fora de caixas recolhidas porque o motor de captura SVG do Desmos precisa que o bloco esteja visível na página ao renderizar.
+
+---
+
+## Desmos Q21 — Espectro Discreto em Hastes
+**Magnitude $\lvert a_k\rvert$** e **Fase $\measuredangle a_k$** de $x(t) = 1 + 2\cos(\omega_0 t) + 4\operatorname{sen}(2\omega_0 t)$:
+
+```desmos-graph
+width=680; height=240;
+left=-3.6; right=3.6; bottom=-0.4; top=2.6;
+xAxisLabel=k (indice harmonico); yAxisLabel=Magnitude;
+---
+(-3, 0)|#c0392b
+x=-2|0<=y<=2|#c0392b
+(-2, 2)|#c0392b|label:2
+x=-1|0<=y<=1|#c0392b
+(-1, 1)|#c0392b|label:1
+x=0|0<=y<=1|#c0392b
+(0, 1)|#c0392b|label:1
+x=1|0<=y<=1|#c0392b
+(1, 1)|#c0392b|label:1
+x=2|0<=y<=2|#c0392b
+(2, 2)|#c0392b|label:2
+(3, 0)|#c0392b
+```
+
+```desmos-graph
+width=680; height=240;
+left=-3.6; right=3.6; bottom=-2.2; top=2.2;
+xAxisLabel=k (indice harmonico); yAxisLabel=Fase (rad);
+---
+p=\pi|hidden
+(-3, 0)|#1f618d
+x=-2|0<=y<=p/2|#1f618d
+(-2, \pi/2)|#1f618d|label:+pi/2
+(-1, 0)|#1f618d
+(0, 0)|#1f618d
+(1, 0)|#1f618d
+x=2|-p/2<=y<=0|#1f618d
+(2, -\pi/2)|#1f618d|label:-pi/2
+(3, 0)|#1f618d
+```
+
+---
+
+## Desmos Q22 — Rebatimento de Magnitude e Saltos de Fase
+**Magnitude $\lvert X(j\omega)\rvert = 2\lvert\cos(\omega)\rvert$** (vermelho sólido) comparada com $2\cos(\omega)$ com sinal (cinza tracejado), seguida da **Fase $\measuredangle X(j\omega)$**:
+
+```desmos-graph
+width=680; height=250;
+left=-2*pi; right=2*pi; bottom=-2.4; top=2.5;
+xAxisLabel=w (rad/s); yAxisLabel=Magnitude;
+---
+y=2\cos(x)|#888888|dashed
+y=2\operatorname{abs}(\cos(x))|#c0392b
+(-3\pi/2, 0)|black
+(-\pi/2, 0)|black
+(\pi/2, 0)|black
+(3\pi/2, 0)|black
+```
+
+```desmos-graph
+width=680; height=230;
+left=-2*pi; right=2*pi; bottom=-0.6; top=3.8;
+xAxisLabel=w (rad/s); yAxisLabel=Fase (rad);
+---
+p=\pi|hidden
+y=0|-2p<x<-3p/2|#1f618d
+y=\pi|-3p/2<x<-p/2|#1f618d
+y=0|-p/2<x<p/2|#1f618d
+y=\pi|p/2<x<3p/2|#1f618d
+y=0|3p/2<x<2p|#1f618d
+x=-3\pi/2|0<=y<=p|#1f618d|dotted
+x=-\pi/2|0<=y<=p|#1f618d|dotted
+x=\pi/2|0<=y<=p|#1f618d|dotted
+x=3\pi/2|0<=y<=p|#1f618d|dotted
+```
+
+---
+
+## Desmos Q23 — Exponencial com Atraso
+**Magnitude $\dfrac{1}{\sqrt{4+\omega^2}}$** e **Fase $-\omega - \arctan(\omega/2)$**:
+
+```desmos-graph
+width=680; height=240;
+left=-8; right=8; bottom=-0.05; top=0.6;
+xAxisLabel=w (rad/s); yAxisLabel=Magnitude;
+---
+y=\frac{1}{\sqrt{4+x^2}}|#c0392b
+(0, 0.5)|black|label:Pico 0.5
+(2, 1/\sqrt{8})|black|label:0.35
+(-2, 1/\sqrt{8})|black
+```
+
+```desmos-graph
+width=680; height=240;
+left=-8; right=8; bottom=-10; top=10;
+xAxisLabel=w (rad/s); yAxisLabel=Fase (rad);
+---
+y=-\arctan(x/2)|#888888|dashed
+y=-x-\arctan(x/2)|#1f618d
+(0, 0)|black
+(2, -2-\pi/4)|black|label:-2.79 rad
+(-2, 2+\pi/4)|black|label:+2.79 rad
+```
+
+---
+
+## Desmos Q24 — Pulso Retangular (Prova Q2 — Edite T!)
+> **Experimente editar `T=2` abaixo!** Troque `T=2` por `T=0.5` ou `T=1` (como na Prova Antiga com $T_0=1$!) e veja na hora que diminuir $T$ **alarga** o lóbulo principal $\pm\frac{2\pi}{T}$!
+
+```desmos-graph
+width=680; height=270;
+left=-3*pi; right=3*pi; bottom=-0.7; top=2.4;
+xAxisLabel=w (rad/s); yAxisLabel=Magnitude CTFT;
+---
+T=2|hidden
+y=\frac{2\sin(x T / 2)}{x}|#888888|dashed
+y=\operatorname{abs}\left(\frac{2\sin(x T / 2)}{x}\right)|#c0392b
+(0, T)|#c0392b|label:Pico T
+(2\pi/T, 0)|black|label:2pi/T
+(-2\pi/T, 0)|black|label:-2pi/T
+```
+
+E abaixo as **raias da Série de Fourier $\lvert a_k\rvert$** ($T=2, T_0=4 \implies \omega_0 = \frac{\pi}{2}$) encostando exatamente na envoltória tracejada $\frac{1}{T_0}\lvert X(jk\omega_0)\rvert$:
+
+```desmos-graph
+width=680; height=260;
+left=-6.5; right=6.5; bottom=-0.06; top=0.6;
+xAxisLabel=k (indice da harmonica); yAxisLabel=Raias da Serie;
+---
+p=\pi|hidden
+y=\operatorname{abs}\left(\frac{\sin(\pi x / 2)}{\pi x}\right)|#777777|dashed
+(0, 0.5)|#c0392b|label:1/2
+x=0|0<=y<=0.5|#c0392b
+(1, 1/\pi)|#c0392b
+x=1|0<=y<=1/p|#c0392b
+(-1, 1/\pi)|#c0392b
+x=-1|0<=y<=1/p|#c0392b
+(2, 0)|black
+(-2, 0)|black
+(3, 1/(3\pi))|#c0392b
+x=3|0<=y<=1/(3p)|#c0392b
+(-3, 1/(3\pi))|#c0392b
+x=-3|0<=y<=1/(3p)|#c0392b
+(4, 0)|black
+(-4, 0)|black
+(5, 1/(5\pi))|#c0392b
+x=5|0<=y<=1/(5p)|#c0392b
+(-5, 1/(5\pi))|#c0392b
+x=-5|0<=y<=1/(5p)|#c0392b
+```
+
+---
+
+## Desmos Q25 — Filtro Discreto Soma de PG (Lista Q2 — Edite N!)
+> **Experimente editar `N=4` abaixo!** Troque `N=4` por `N=5` ou `N=8` e veja a altura do pico subir para $N$ e os zeros se aproximarem em $\pm\frac{2\pi}{N}$, repetindo sempre a cada $2\pi$!
+
+```desmos-graph
+width=680; height=270;
+left=-2*pi; right=2*pi; bottom=-0.4; top=4.8;
+xAxisLabel=Omega (rad); yAxisLabel=Magnitude DTFT;
+---
+N=4|hidden
+y=\operatorname{abs}\left(\frac{\sin(N x / 2)}{\sin(x / 2)}\right)|#c0392b
+(0, N)|#c0392b|label:Pico N
+(2\pi, N)|#c0392b
+(-2\pi, N)|#c0392b
+(2\pi/N, 0)|black|label:2pi/N
+(-2\pi/N, 0)|black|label:-2pi/N
+x=-\pi|-0.4<=y<=4.8|#888888|dotted
+x=\pi|-0.4<=y<=4.8|#888888|dotted
+```
+
+**Fase $\measuredangle H_1(e^{j\Omega})$ para $N = 4$** (reta $-\frac{3}{2}\Omega$ com saltos de $\pi$ nos zeros $\pm\frac{\pi}{2}, \pm\pi, \pm\frac{3\pi}{2}$):
+
+```desmos-graph
+width=680; height=260;
+left=-2*pi; right=2*pi; bottom=-3.5; top=3.5;
+xAxisLabel=Omega (rad); yAxisLabel=Fase DTFT (rad);
+---
+p=\pi|hidden
+y=-1.5(x+2\pi)|-2p<x<-3p/2|#1f618d
+y=-1.5x-2\pi|-3p/2<x<-p|#1f618d
+y=-1.5x-\pi|-p<x<-p/2|#1f618d
+y=-1.5x|-p/2<x<p/2|#1f618d
+y=-1.5x+\pi|p/2<x<p|#1f618d
+y=-1.5x+2\pi|p<x<3p/2|#1f618d
+y=-1.5(x-2\pi)|3p/2<x<2p|#1f618d
+x=-3\pi/2|-3p/4<=y<=p/4|#1f618d|dotted
+x=-\pi|-p/2<=y<=p/2|#1f618d|dotted
+x=-\pi/2|-p/4<=y<=3p/4|#1f618d|dotted
+x=\pi/2|-3p/4<=y<=p/4|#1f618d|dotted
+x=\pi|-p/2<=y<=p/2|#1f618d|dotted
+x=3\pi/2|-p/4<=y<=3p/4|#1f618d|dotted
+```
+

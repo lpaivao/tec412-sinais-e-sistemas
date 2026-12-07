@@ -1,0 +1,8 @@
+{
+  "showRibbon": false,
+  "interfaceFontFamily": "",
+  "baseFontSizeAction": true,
+  "enabledCssSnippets": [
+    "desmos-style"
+  ]
+}

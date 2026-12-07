@@ -1,0 +1,11 @@
+/* Estilização limpa e responsiva para gráficos do plugin Desmos (claro e escuro) */
+svg.desmos-graph,
+iframe.desmos-graph {
+  display: block;
+  margin: 0.75rem auto;
+  max-width: 100%;
+  height: auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #d0d7de;
+}

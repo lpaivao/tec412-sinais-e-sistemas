@@ -103,15 +103,19 @@ Para números "puros" (só reais ou só imaginários), a setinha aponta exatamen
 > - **Esquerda** ($\theta = \pm\pi = \pm 180^\circ$): $e^{\pm j\pi} = \cos(\pm 180^\circ) + j\operatorname{sen}(\pm 180^\circ) = -1 + 0j = \mathbf{-1}$ *(girar $+180^\circ$ ou $-180^\circ$ cai no mesmo lugar!)*
 > - **Baixo** ($\theta = -\frac{\pi}{2} = -90^\circ$): $e^{-j\pi/2} = \cos(-90^\circ) + j\operatorname{sen}(-90^\circ) = 0 + j(-1) = \mathbf{-j}$
 
-Quando há um número $A > 0$ multiplicando, basta separar o **tamanho $A$** da **direção**:
-- **Número real positivo** ($+A = A \cdot (+1)$): módulo $= A$, fase $= 0$. Ex: $2 = 2 e^{j0}$.
-- **Número real negativo** ($-A = A \cdot (-1)$): módulo $= A$, fase $= \pi$ (ou $-\pi$). Ex: $-5 = 5 e^{j\pi}$.
-- **Imaginário puro positivo** ($+Aj = A \cdot (+j)$): módulo $= A$, fase $= +\dfrac{\pi}{2}$. Ex: $4j = 4 e^{j\pi/2}$.
-- **Imaginário puro negativo** ($-Aj = A \cdot (-j)$): módulo $= A$, fase $= -\dfrac{\pi}{2}$. Ex: $-2j = 2 e^{-j\pi/2}$.
+Quando há um número $A > 0$ multiplicando, pense como um **GPS (quantos passos andar + para qual lado virar)**. Na forma exponencial $A \cdot e^{j\theta}$, o **$A$ é sempre positivo** (comprimento de régua!) e nunca carrega sinal de menos nem $j$ — quem guarda o lado é o $e^{j\theta}$:
+- **Número real positivo ($+A = A \cdot (+1)$ $\to$ Direita):** tamanho $= A$, ângulo $= 0$. Ex: $2 = \mathbf{2\,e^{j0}}$.
+- **Número real negativo ($-A = A \cdot (-1)$ $\to$ Esquerda):** o tamanho continua positivo ($A$!), e o sinal de menos vira a seta para a esquerda ($\pi\text{ rad} = 180^\circ$, pois $e^{j\pi} = -1$). Ex: $-5 = 5 \cdot (-1) = \mathbf{5\,e^{j\pi}}$.
+- **Imaginário puro positivo ($+Aj = A \cdot (+j)$ $\to$ Cima):** tamanho $= A$ (sem o $j$!), ângulo $= +\dfrac{\pi}{2}$ ($+90^\circ$, pois $e^{j\pi/2} = +j$). Ex: $4j = 4 \cdot (+j) = \mathbf{4\,e^{j\pi/2}}$.
+- **Imaginário puro negativo ($-Aj = A \cdot (-j)$ $\to$ Baixo):** tamanho $= A$ (sem o menos e sem o $j$!), ângulo $= -\dfrac{\pi}{2}$ ($-90^\circ$, pois $e^{-j\pi/2} = -j$). Ex: $-2j = 2 \cdot (-j) = \mathbf{2\,e^{-j\pi/2}}$.
 
 > [!tip] Macete Essencial: nunca deixe $j$ no denominador!
 > $$\frac{1}{j} = -j \qquad \text{e} \qquad \frac{1}{-j} = +j$$
-> *Prova rápida:* multiplique em cima e embaixo por $j$: $\dfrac{1}{j} = \dfrac{j}{j^2} = \dfrac{j}{-1} = -j$.
+>
+> > [!question]- De onde vem $\dfrac{1}{j} = -j$ e quando aparece na prova? (clique para ver)
+> > **Onde aparece:** Toda vez que você abre um seno por Euler! Ex.: $4\operatorname{sen}(\omega_0 t) = 4\frac{e^{j\omega_0 t} - e^{-j\omega_0 t}}{2j} = \frac{2}{j}e^{j\omega_0 t} - \frac{2}{j}e^{-j\omega_0 t}$. Com $j$ embaixo, parece positivo, mas na verdade aponta para **baixo** ($-2j$)!
+> > - **Jeito 1 (por $j^2 = -1$):** multiplique em cima e embaixo por $j$: $\dfrac{1}{j} = \dfrac{1\cdot j}{j\cdot j} = \dfrac{j}{-1} = \mathbf{-j}$. (E $\dfrac{1}{-j} = -(-j) = \mathbf{+j}$.)
+> > - **Jeito 2 (pelo expoente):** subir do denominador troca o sinal do expoente! Como $j = e^{+j\pi/2}$, temos $\dfrac{1}{j} = \dfrac{1}{e^{+j\pi/2}} = e^{-j\pi/2} = \mathbf{-j}$.
 
 ---
 
@@ -165,12 +169,19 @@ Quando há um número $A > 0$ multiplicando, basta separar o **tamanho $A$** da 
 > $$e^{\pm j 2\pi k} = \left(e^{\pm j 2\pi}\right)^k = (1)^k = 1 \qquad \text{e} \qquad e^{\pm j \pi k} = \left(e^{\pm j \pi}\right)^k = (-1)^k$$
 
 3. **Módulo de qualquer exponencial imaginária pura é sempre 1:**
-   $$\left|e^{j\text{qualquer coisa real}}\right| = 1$$
+   $$\left|e^{j\cdot(\text{qualquer coisa real})}\right| = 1$$
+   *(Na prática da prova: ao tirar o módulo $|X(j\omega)|$ ou $|H(e^{j\Omega})|$, qualquer termo $e^{j\theta}$ que esteja multiplicando ou dividindo **vira $1$ e some da conta do módulo**!)*
 
-> [!question]- Por que o módulo de $e^{j\theta}$ é sempre 1?
-> Pela fórmula de Euler, $e^{j\theta} = \cos\theta + j\operatorname{sen}\theta$. Aplicando a definição de módulo ($\sqrt{a^2 + b^2}$):
-> $$\left|e^{j\theta}\right| = \sqrt{\cos^2\theta + \operatorname{sen}^2\theta} = \sqrt{1} = 1$$
-> Geometricamente, $e^{j\theta}$ é uma setinha de **tamanho fixo $1$** que só gira pelo ângulo $\theta$.
+> [!question]- Por que $|e^{j\theta}| = 1$ mesmo se $\theta$ for gigante? (ponteiro de relógio + Pitágoras!)
+> 1. **A intuição física (Ponteiro de Relógio):**
+>    Quando o expoente **não** tem $j$ (tipo $e^{10}$ ou $e^{-2t}$), o número estica ou encolhe. Mas quando tem **$j$ multiplicando um número real $\theta$**, o expoente **não estica nada — ele só GIRA!** Pense num ponteiro de relógio de **$1\text{ metro}$** preso na origem: se ele girar $30^\circ$, $180^\circ$ ou $-500\pi$, ele continua medindo exatamente **$1\text{ metro}$**!
+> 2. **A conta por Pitágoras ($\sqrt{a^2 + b^2}$):**
+>    Pela fórmula de Euler, $e^{j\theta} = \underbrace{\cos\theta}_{\text{base } a} + j\underbrace{\operatorname{sen}\theta}_{\text{altura } b}$.
+>    O módulo de $a + jb$ é a hipotenusa do triângulo retângulo de catetos $a$ e $b$ (**atenção:** entram só os números reais $a$ e $b$, **sem o $j$** dentro da raiz!):
+>    $$\left|e^{j\theta}\right| = \sqrt{(\cos\theta)^2 + (\operatorname{sen}\theta)^2} = \sqrt{1} = 1$$
+>    Porque, pela identidade fundamental da trigonometria, $\cos^2(\text{qualquer ângulo}) + \operatorname{sen}^2(\text{mesmo ângulo}) = 1$ sempre!
+> 3. **Cuidado — quando NÃO dá $1$?**
+>    Só não dá $1$ quando existe uma parte **sem $j$** no expoente! Ex.: em $e^{-2t}e^{-j\omega t}$, a parte sem $j$ ($e^{-2t}$) muda o tamanho e a parte com $j$ ($e^{-j\omega t}$) tem módulo $1$, logo $|e^{-2t}e^{-j\omega t}| = e^{-2t}\cdot 1 = e^{-2t}$.
 
 ---
 
