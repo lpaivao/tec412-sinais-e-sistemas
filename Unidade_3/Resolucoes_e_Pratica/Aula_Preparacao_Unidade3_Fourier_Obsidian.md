@@ -315,7 +315,7 @@ $$x^*(t) = \sum_{k=-\infty}^{+\infty} a_{-k}^* e^{jk\omega_0 t}$$
 
 Como $x(t) = x^*(t)$, comparamos os coeficientes de $e^{jk\omega_0 t}$ termo a termo e obtemos a **simetria conjugada**:
 $$\boxed{a_k = a_{-k}^* \quad \Longleftrightarrow \quad a_{-k} = a_k^*}$$
-*(Nota: para $k = 0$, temos $a_0 = a_0^*$, o que garante que a componente DC $a_0$ é um número **real**.)*
+(Nota: para $k = 0$, temos $a_0 = a_0^*$, o que garante que a componente DC $a_0$ é um número **real**.)
 
 ### Passo 3: Separar o somatório em $k = 0$, $k \ge 1$ e $k \le -1$
 Voltamos à série original e isolamos o termo $k = 0$ (componente DC):

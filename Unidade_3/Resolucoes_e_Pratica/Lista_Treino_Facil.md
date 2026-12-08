@@ -99,8 +99,14 @@ Determine $\omega_0$ e expresse $x(t)$ na forma $\displaystyle\sum_{k=0}^{\infty
 
 > **Fórmulas mecânicas deste bloco:**
 > - **Sinal real** ($x(t) = x^*(t)$) $\implies \boxed{a_{-k} = a_k^*}$ (e $a_0$ é real; se além de real for **ímpar**, $a_0 = 0$).
-> - Em tempo **discreto** com período $N$, os coeficientes repetem a cada $N$: $\boxed{a_{k + mN} = a_k}$ para qualquer inteiro $m$.
+> - Em tempo **discreto** com período $N$, os coeficientes repetem pela fórmula $\boxed{a_{k + qN} = a_k}$, onde $q = \lfloor \text{índice}/N \rfloor$ (parte inteira da divisão) e $k = \text{índice} - q\cdot N$ ($N$ = período fundamental, $q$ = nº inteiro de voltas completas, $k$ = índice reduzido entre $0$ e $N - 1$).
 > - Conjugado troca o sinal de todo $j$: $(a_k e^{jk\omega_0 t})^* = a_k^* e^{-jk\omega_0 t}$.
+>
+> **Overview Teórico — Como funciona a parada antes de resolver:**
+> 1. **Por que $a_k$ repete a cada $N$ no tempo discreto?** Porque $n$ só é inteiro e $\Omega_0 = \frac{2\pi}{N}$: ao somar $N$ em $k$, aparece $e^{j2\pi n} = 1$ (voltas completas!). Só existem $N$ harmônicas distintas no discreto, logo $a_{k+N} = a_k$ (já no contínuo $t$ assume valores quebrados, então nunca repete).
+> 2. **Por que todo sinal real tem $a_{-k} = a_k^*$?** Duas setinhas girando em sentidos opostos ($a_k e^{+jk\omega_0 t}$ e $a_{-k} e^{-jk\omega_0 t}$) só têm soma 100% real (sem parte $j$ vertical) se uma for o espelho conjugado da outra (mesmo tamanho e fase oposta). E $a_0$, por não ter par negativo, precisa ser real sozinho.
+> 3. **Por que sinal real e ímpar tem $a_0 = 0$ e $a_k$ imaginário puro?** A média em um período cancela ($+v$ anula $-v \implies a_0 = 0$) e um sinal ímpar só usa senos (que carregam $j$ na fórmula de Euler).
+> 4. **Conexão com as questões (Prova Antiga Q1 — 4,5 pts):** a **Q8** exercita essas 3 propriedades; a **Q9** prova $a_{-k} = a_k^*$ via $x^*(t) = x(t)$ com troca $m = -k$; e a **Q10** dobra a série ao meio em torno de $k = 0$ para fundir cada par $(+k, -k)$ no cosseno real $2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$.
 
 **Questão 8** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.10, pág. 150 — Gabarito Oficial pág. 554)*  
 Seja $x[n]$ um sinal discreto periódico **real e ímpar**, com período fundamental $N = 7$ e coeficientes da Série de Fourier $a_k$. Dado que:
@@ -124,12 +130,23 @@ $$p_k(t) = a_k e^{jk\omega_0 t} + a_k^* e^{-jk\omega_0 t}$$
 
 ## Bloco 4: Integrais Diretas de Transformada ($X(j\omega)$) e Série de Fourier ($a_k$)
 
-> **Fórmulas mecânicas deste bloco:**
-> - **CTFT (sinal aperiódico):** $X(j\omega) = \displaystyle\int_{-\infty}^{+\infty} x(t) e^{-j\omega t}\,dt$
-> - **CTFS (sinal periódico de período $T_0$):** $a_k = \dfrac{1}{T_0}\displaystyle\int_{T_0} x(t) e^{-jk\omega_0 t}\,dt$, com $\omega_0 = \dfrac{2\pi}{T_0}$
-> - **Regra anti-erro:** Calcule **sempre** $\omega = 0$ (ou $k = 0$) separado antes de integrar!
-> - **Integral única:** $\displaystyle\int e^{-j\alpha t}\,dt = \dfrac{e^{-j\alpha t}}{-j\alpha}$ ($\alpha \ne 0$).
-> - **Atalhos de simplificação:** $e^{j\theta} - e^{-j\theta} = 2j\operatorname{sen}\theta$; $\quad e^{\pm j2\pi k} = 1$; $\quad e^{\pm j\pi k} = (-1)^k$; $\quad \displaystyle\int_{-\infty}^{\infty} \delta(t - t_0)e^{-j\omega t}dt = e^{-j\omega t_0}$.
+> **Caixa de Ferramentas Mecânicas (Bloco 4 — CTFT vs. CTFS):**
+> - **Tradução das siglas:**
+>   - **CTFT** (*Transformada de Fourier de Tempo Contínuo*) $\longrightarrow$ sinais contínuos **APERIÓDICOS** (acontecem uma vez só; espectro contínuo $X(j\omega)$).
+>   - **CTFS** (*Série de Fourier de Tempo Contínuo*) $\longrightarrow$ sinais contínuos **PERIÓDICOS** (repetem a cada $T_0$, $\omega_0 = \frac{2\pi}{T_0}$; coeficientes discretos $a_k$).
+> - **Análise vs. Síntese (para NUNCA errar o sinal do expoente!):**
+>   - **ANÁLISE** (desmontar $x(t)$ para achar o espectro $\to$ **expoente NEGATIVO $e^{-j\dots}$**, usada neste bloco!):
+>     - **CTFT (Análise):** $X(j\omega) = \displaystyle\int_{-\infty}^{+\infty} x(t)\,e^{-j\omega t}\,dt$ *(integra no tempo inteiro)*
+>     - **CTFS (Análise):** $a_k = \dfrac{1}{T_0}\displaystyle\int_{T_0} x(t)\,e^{-jk\omega_0 t}\,dt$ *(integra em 1 período e divide por $T_0$)*
+>   - **SÍNTESE** (remontar $x(t)$ a partir do espectro $\to$ **expoente POSITIVO $e^{+j\dots}$**):
+>     - **CTFT (Síntese / Inversa):** $x(t) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{+\infty} X(j\omega)\,e^{+j\omega t}\,d\omega$
+>     - **CTFS (Síntese):** $x(t) = \displaystyle\sum_{k=-\infty}^{+\infty} a_k\,e^{+jk\omega_0 t}$
+> - **Regra anti-divisão-por-zero:** calcule **sempre** $\omega = 0$ (CTFT) ou $k = 0$ (CTFS) **SEPARADO** antes de integrar (pois $\omega$ e $k$ vão para o denominador!).
+> - **Integrais e atalhos:** $\displaystyle\int e^{ct}\,dt = \dfrac{e^{ct}}{c}$ ($c \ne 0$); $\;\displaystyle\int_{-\infty}^{\infty} \delta(t - t_0)\,e^{-j\omega t}\,dt = e^{-j\omega t_0}$; $\;\lim_{t\to+\infty} e^{-(a+j\omega)t} = 0$ ($a > 0$, pois o módulo é $e^{-at}\cdot 1 \to 0$); $\;e^{+j\theta} - e^{-j\theta} = 2j\operatorname{sen}\theta$; $\;e^{-j\theta} - e^{+j\theta} = -2j\operatorname{sen}\theta$; $\;e^{\pm j2\pi k} = 1$; $\;e^{\pm j\pi k} = (-1)^k$.
+>
+> **Overview Teórico (Prova Antiga Q2 = 5,5 pts!):**
+> - Como os sinais deste bloco têm impulsos, degraus ou quinas (não são somas prontas de $\operatorname{sen}$/$\cos$), usamos as **equações de Análise** (integrais com $e^{-j\dots}$).
+> - **Ponte Mágica CTFT $\leftrightarrow$ CTFS:** para um pulso de largura $T$ tornado periódico com $T_0 > T$, as duas integrais de análise têm exatamente o mesmo integrando, mudando apenas $\omega \to k\omega_0$ e o fator $\frac{1}{T_0}$ fora $\implies \boxed{a_k = \dfrac{1}{T_0}X(jk\omega_0)}$ (usado na Q12 $\to$ Q13 e na Q2 da Prova!).
 
 **Questão 11** *(Oppenheim 2ª ed., Cap. 4, Prob. 4.2(a) e Prob. 4.1(a), pág. 194 — Gabarito Oficial pág. 555)*  
 Use diretamente a integral de análise da Transformada de Fourier $X(j\omega) = \displaystyle\int_{-\infty}^{\infty} x(t)e^{-j\omega t}\,dt$ para calcular $X(j\omega)$ e a magnitude $\lvert X(j\omega)\rvert$ de:
@@ -371,10 +388,15 @@ $$x(t) = 1 + \frac{1}{2}\cos(2\pi t) + \cos(4\pi t) + \frac{2}{3}\cos(6\pi t)$$
 ### Resolução da Questão 6 *(Haykin Prob. 3.51a)*
 Escrevendo a série aberta para os termos não nulos ($\omega_0 = 2\pi$):
 $$x(t) = \left(a_1 e^{j2\pi t} + a_{-1} e^{-j2\pi t}\right) + \left(a_3 e^{j6\pi t} + a_{-3} e^{-j6\pi t}\right)$$
-Passando para a forma polar pela Rosa dos Ventos:
-- **Par $k = 1$:** $a_1 = j = 1\cdot e^{j\pi/2}$ e $a_{-1} = -j = 1\cdot e^{-j\pi/2}$ ($\lvert a_1\rvert = 1$, $\phi_1 = +\frac{\pi}{2}$):
-  $$e^{j(2\pi t + \pi/2)} + e^{-j(2\pi t + \pi/2)} = 2\cos\left(2\pi t + \frac{\pi}{2}\right)$$
-- **Par $k = 3$:** $a_3 = 1 = 1\cdot e^{j0}$ ($\lvert a_3\rvert = 1$, $\phi_3 = 0$):
+- **Par $k = 1$ (linha por linha):**
+  1. Substituindo $a_1 = j$ e $a_{-1} = -j$: $\;j\,e^{j2\pi t} + (-j)\,e^{-j2\pi t}$.
+  2. Trocando $+j = e^{+j\pi/2}$ e $-j = e^{-j\pi/2}$ pela Rosa dos Ventos:
+     $$e^{j\pi/2}\cdot e^{j2\pi t} + e^{-j\pi/2}\cdot e^{-j2\pi t}$$
+  3. Somando os expoentes de mesma base ($e^A\cdot e^B = e^{A+B}$), com $+j$ em evidência no 1º termo e $-j$ em evidência no 2º:
+     $$e^{j2\pi t + j\pi/2} + e^{-j2\pi t - j\pi/2} = e^{+j\left(2\pi t + \frac{\pi}{2}\right)} + e^{-j\left(2\pi t + \frac{\pi}{2}\right)}$$
+  4. Fechando em cosseno por Euler ($e^{+j\alpha} + e^{-j\alpha} = 2\cos\alpha$):
+     $$= 2\cos\left(2\pi t + \frac{\pi}{2}\right)$$
+- **Par $k = 3$:** $a_3 = a_{-3} = 1$:
   $$1\left(e^{j6\pi t} + e^{-j6\pi t}\right) = 2\cos(6\pi t)$$
 
 Portanto, na forma padrão de cossenos:
@@ -385,10 +407,22 @@ $$x(t) = 2\cos\left(2\pi t + \frac{\pi}{2}\right) + 2\cos(6\pi t)$$
 
 ### Resolução da Questão 7 *(Haykin Prob. 3.51d)*
 1. **Frequência fundamental:** $\omega_0 = \dfrac{2\pi}{T_0} = \dfrac{2\pi}{2} = \pi\text{ rad/s}$.
-2. Os coeficientes positivos já estão na forma polar $a_k = \lvert a_k\rvert e^{j\phi_k}$:
-   - **$k = 3$:** $a_3 = 1\cdot e^{-j\pi/4} \implies A_3 = 2(1) = 2$, $\;\omega_3 = 3\pi$, $\;\phi_3 = -\dfrac{\pi}{4}$.
-   - **$k = 4$:** $a_4 = 2\cdot e^{+j\pi/4} \implies A_4 = 2(2) = 4$, $\;\omega_4 = 4\pi$, $\;\phi_4 = +\dfrac{\pi}{4}$.
-3. Somando as componentes:
+2. **Tradução da notação $a_k = a_{-k}^* = \text{valor}$:** o asterisco `*` significa *"troque o sinal do $j$"*, logo:
+   - $a_3 = e^{-j\pi/4}$ e $a_{-3} = e^{+j\pi/4}$
+   - $a_4 = 2e^{+j\pi/4}$ e $a_{-4} = 2e^{-j\pi/4}$
+
+> **Cuidado anti-erro:** **Nunca** some $a_3 + a_{-3}$ sozinhos fora da série! Na série, eles multiplicam exponenciais diferentes ($a_3 e^{+j3\pi t} + a_{-3} e^{-j3\pi t}$, igual $5x + 3y$). Escolha um dos dois jeitos:
+
+- **Jeito 1 — Atalho Direto ($2\lvert a_k\rvert\cos(k\omega_0 t + \phi_k)$, olhando só o $a_k$ positivo):**
+  - **$k = 3$:** $a_3 = 1\cdot e^{-j\pi/4} \implies A_3 = 2(1) = 2$, $\;\omega_3 = 3\pi$, $\;\phi_3 = -\dfrac{\pi}{4}$.
+  - **$k = 4$:** $a_4 = 2\cdot e^{+j\pi/4} \implies A_4 = 2(2) = 4$, $\;\omega_4 = 4\pi$, $\;\phi_4 = +\dfrac{\pi}{4}$.
+- **Jeito 2 — Abrindo na Série de Fourier primeiro (e usando Euler só na última linha):**
+  - **Par $k = 3$:**
+    $$e^{-j\pi/4}\cdot e^{+j3\pi t} + e^{+j\pi/4}\cdot e^{-j3\pi t} = e^{+j\left(3\pi t - \frac{\pi}{4}\right)} + e^{-j\left(3\pi t - \frac{\pi}{4}\right)} = 2\cos\!\left(3\pi t - \frac{\pi}{4}\right)$$
+  - **Par $k = 4$:**
+    $$2e^{+j\pi/4}\cdot e^{+j4\pi t} + 2e^{-j\pi/4}\cdot e^{-j4\pi t} = 2\left(e^{+j\left(4\pi t + \frac{\pi}{4}\right)} + e^{-j\left(4\pi t + \frac{\pi}{4}\right)}\right) = 4\cos\!\left(4\pi t + \frac{\pi}{4}\right)$$
+
+3. **Somando as componentes:**
    $$x(t) = 2\cos\left(3\pi t - \frac{\pi}{4}\right) + 4\cos\left(4\pi t + \frac{\pi}{4}\right)$$
 
 ---
@@ -396,39 +430,75 @@ $$x(t) = 2\cos\left(2\pi t + \frac{\pi}{2}\right) + 2\cos(6\pi t)$$
 ## Resoluções do Bloco 3
 
 ### Resolução da Questão 8 *(Oppenheim Prob. 3.10)*
-1. **Componente DC ($a_0$):** Como $x[n]$ é **ímpar** ($x[-n] = -x[n]$), sua soma média em um período é nula, logo:
+1. **Componente DC ($a_0$ — pelo fato de $x[n]$ ser ímpar):**
+   Em um período simétrico de $N = 7$ amostras ($n = -3, -2, -1, 0, 1, 2, 3$), a componente DC é a média:
+   $$a_0 = \frac{1}{7}\Big(x[-3] + x[-2] + x[-1] + x[0] + x[1] + x[2] + x[3]\Big)$$
+   Como $x[n]$ é **ímpar** ($x[-n] = -x[n]$ e $x[0] = 0$), cada par oposto se cancela ($x[-1]+x[1]=0$, etc.), logo:
    $$a_0 = 0$$
-2. **Reduzir os índices grandes usando o período $N = 7$ ($a_{k - 2\cdot 7} = a_k$):**
-   - $a_{15} = a_{15 - 14} = a_1 \implies a_1 = j$
-   - $a_{16} = a_{16 - 14} = a_2 \implies a_2 = 2j$
-   - $a_{17} = a_{17 - 14} = a_3 \implies a_3 = 3j$
-3. **Usar a simetria conjugada de sinal real ($a_{-k} = a_k^*$, trocando o sinal do $j$):**
-   - $a_{-1} = a_1^* = (j)^* = -j$
-   - $a_{-2} = a_2^* = (2j)^* = -2j$
-   - $a_{-3} = a_3^* = (3j)^* = -3j$
+2. **Reduzir os índices grandes pela fórmula $a_{k + qN} = a_k$ (com $N = 7$, $q = \lfloor \text{índice}/7 \rfloor$ e $k = \text{índice} - q\cdot 7$):**
+   - Para $a_{15} = j$: $\; q = \lfloor 15/7 \rfloor = 2 \implies k = 15 - 2\cdot 7 = \mathbf{1} \implies a_1 = a_{15} = j$
+   - Para $a_{16} = 2j$: $\; q = \lfloor 16/7 \rfloor = 2 \implies k = 16 - 2\cdot 7 = \mathbf{2} \implies a_2 = a_{16} = 2j$
+   - Para $a_{17} = 3j$: $\; q = \lfloor 17/7 \rfloor = 2 \implies k = 17 - 2\cdot 7 = \mathbf{3} \implies a_3 = a_{17} = 3j$
+3. **Achar os negativos usando a simetria conjugada de sinal real ($a_{-k} = a_k^*$, trocando o sinal do $j$):**
+   - $a_{-1} = a_1^* = (+j)^* = -j$
+   - $a_{-2} = a_2^* = (+2j)^* = -2j$
+   - $a_{-3} = a_3^* = (+3j)^* = -3j$
+   *(Conferência extra: por $x[n]$ ser ímpar, também vale $a_{-k} = -a_k$, confirmando $-j, -2j, -3j$!)*
 
 ---
 
 ### Resolução da Questão 9 *(Peça 1 da Demonstração — Prova Antiga Q1)*
-- **(a)** Partindo de $x(t) = \sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$, tomamos o complexo conjugado dos dois lados:
-  $$x^*(t) = \left(\sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}\right)^* = \sum_{k=-\infty}^{+\infty} a_k^* e^{-jk\omega_0 t}$$
-  Fazendo a substituição de variável $m = -k$ (quando $k$ percorre todos os inteiros de $-\infty$ a $+\infty$, $m$ também percorre todos os inteiros de $-\infty$ a $+\infty$):
-  $$x^*(t) = \sum_{m=-\infty}^{+\infty} a_{-m}^* e^{jm\omega_0 t} = \sum_{k=-\infty}^{+\infty} a_{-k}^* e^{jk\omega_0 t}$$
-  Como $x(t)$ é real, $x(t) = x^*(t)$. Comparando os coeficientes de $e^{jk\omega_0 t}$ nas duas séries, concluímos pela unicidade da Série de Fourier que:
-  $$a_k = a_{-k}^* \quad \Longleftrightarrow \quad a_{-k} = a_k^*$$
+- **(a)**
+  1. **Tirar o conjugado da série original $x(t) = \sum_{k=-\infty}^{+\infty} a_k e^{+jk\omega_0 t}$:**
+     $$x^*(t) = \left(\sum_{k=-\infty}^{+\infty} a_k e^{+jk\omega_0 t}\right)^* = \sum_{k=-\infty}^{+\infty} a_k^* e^{-jk\omega_0 t}$$
+     *(Aqui o expoente ficou **negativo** $-jk\omega_0 t$, diferente do $+jk\omega_0 t$ de $x(t)$ — por isso ainda não dá para igualar!)*
+  2. **Substituição de índice $m = -k$ ($k = -m$) — justamente para voltar o expoente para POSITIVO:**
+     No expoente, $-j(-m)\omega_0 t = \mathbf{+jm\omega_0 t}$, e $a_k^*$ vira $a_{-m}^*$.
+     *(Por que os limites continuam de $-\infty$ a $+\infty$? Eles até se invertem para $+\infty$ descendo até $-\infty$, mas num **somatório** — diferente de uma integral com $d\tau = -du$ — reordenar uma soma de trás para frente não altera o resultado nem troca sinal!)*
+     $$x^*(t) = \sum_{m=-\infty}^{+\infty} a_{-m}^* e^{+jm\omega_0 t}$$
+  3. **Renomear o índice mudo ($m \to k$):**
+     Importante: não significa "$m = k$": $m$ é apenas a variável local do somatório, como o contador de um loop `for`; o sinal de menos já ficou gravado em $a_{-m}^*$ e $+jm\omega_0 t$. Renomeamos $m \to k$ só para facilitar a comparação visual com $x(t)$:
+
+     $$x^*(t) = \sum_{k=-\infty}^{+\infty} a_{-k}^* e^{+jk\omega_0 t}$$
+  4. **Igualar $x(t) = x^*(t)$ termo a termo (pois $x(t)$ é real!):**
+     Colocando uma série em cima da outra (agora ambas com expoente positivo $e^{+jk\omega_0 t}$):
+     $$\begin{aligned}
+     x(t)  &= \sum_{k=-\infty}^{+\infty} \mathbf{a_k}\,e^{+jk\omega_0 t} \\
+     x^*(t) &= \sum_{k=-\infty}^{+\infty} \mathbf{a_{-k}^*}\,e^{+jk\omega_0 t}
+     \end{aligned}$$
+     Pela unicidade da Série de Fourier, igualamos quem multiplica $e^{+jk\omega_0 t}$ nas duas linhas: $a_k = a_{-k}^*$. Tirando o conjugado dos dois lados (como $(z^*)^* = z$):
+     $$a_k^* = (a_{-k}^*)^* \implies \boxed{a_{-k} = a_k^*}$$
 - **(b)** Fazendo $k = 0$ na relação acima, obtemos $a_0 = a_0^*$. Como o único número complexo igual ao seu próprio conjugado tem parte imaginária zero, $a_0 \in \mathbb{R}$ (é real).
 
 ---
 
-### Resolução da Questão 10 *(Peça 2 da Demonstração — Prova Antiga Q1)*
-- **(a)** Substituindo $a_k = \lvert a_k\rvert e^{j\theta_k}$ e $a_k^* = \lvert a_k\rvert e^{-j\theta_k}$ em $p_k(t)$:
-  $$p_k(t) = \lvert a_k\rvert e^{j\theta_k} e^{jk\omega_0 t} + \lvert a_k\rvert e^{-j\theta_k} e^{-jk\omega_0 t} = \lvert a_k\rvert \left(e^{j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\right)$$
-  Pela relação de Euler $e^{j\alpha} + e^{-j\alpha} = 2\cos\alpha$:
-  $$p_k(t) = 2\lvert a_k\rvert \cos(k\omega_0 t + \theta_k)$$
-- **(b)** Separando a série em $k = 0$, $k \ge 1$ e $k \le -1$, e trocando $k \to -k$ na soma negativa:
-  $$x(t) = a_0 + \sum_{k=1}^{+\infty} a_k e^{jk\omega_0 t} + \sum_{k=-\infty}^{-1} a_k e^{jk\omega_0 t} = a_0 + \sum_{k=1}^{+\infty} \left(a_k e^{jk\omega_0 t} + a_{-k} e^{-jk\omega_0 t}\right)$$
-  Como $x(t)$ é real, $a_{-k} = a_k^*$, então o termo entre parênteses é exatamente $p_k(t)$. Substituindo o resultado do item (a) e definindo $A_k = 2\lvert a_k\rvert$ e $\phi_k = \theta_k$:
-  $$x(t) = a_0 + \sum_{k=1}^{+\infty} A_k \cos(k\omega_0 t + \phi_k)$$
+### Resolução da Questão 10 *(Peça 2 da Demonstração — Fechamento da Prova Antiga Q1)*
+- **(a) Simplificar um único par conjugado $p_k(t) = a_k e^{+jk\omega_0 t} + a_k^* e^{-jk\omega_0 t}$:**
+  1. **Passar $a_k$ e $a_k^*$ para forma polar:** o conjugado mantém o **mesmo módulo** ($\lvert a_k^*\rvert = \lvert a_k\rvert$) e inverte **apenas o sinal do $j$** no expoente:
+     $$a_k = \lvert a_k\rvert e^{+j\theta_k} \qquad \text{e} \qquad a_k^* = \lvert a_k\rvert e^{-j\theta_k}$$
+  2. **Substituir em $p_k(t)$ e colocar $\lvert a_k\rvert$ em evidência:**
+     $$p_k(t) = \lvert a_k\rvert e^{+j\theta_k} e^{+jk\omega_0 t} + \lvert a_k\rvert e^{-j\theta_k} e^{-jk\omega_0 t} = \lvert a_k\rvert \left(e^{+j\theta_k} e^{+jk\omega_0 t} + e^{-j\theta_k} e^{-jk\omega_0 t}\right)$$
+  3. **Somar os expoentes de mesma base ($e^A\cdot e^B = e^{A+B}$):**
+     - 1º termo: $e^{+jk\omega_0 t + j\theta_k} = e^{+j(k\omega_0 t + \theta_k)}$
+     - 2º termo (colocando $-j$ em evidência): $e^{-jk\omega_0 t - j\theta_k} = e^{-j(k\omega_0 t + \theta_k)}$
+     (Detector de erro: os dois parênteses precisam sair **idênticos**; se não saírem, faltou trocar o sinal do $j$ em $a_k^*$!)
+     $$p_k(t) = \lvert a_k\rvert \left(e^{+j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\right)$$
+  4. **Fechar em cosseno por Euler ($e^{+j\alpha} + e^{-j\alpha} = 2\cos\alpha$):**
+     $$p_k(t) = 2\lvert a_k\rvert \cos(k\omega_0 t + \theta_k)$$
+
+- **(b) Montar o sinal inteiro $x(t)$ (objetivo: colar Q9 + Q10(a) para fechar a Prova Antiga Q1):**
+  1. **Quebrar a reta dos inteiros ($k \le -1$, $k = 0$, $k \ge 1$) em 3 pedaços** (lembrando que em $k = 0$ temos $a_0 e^{j0} = a_0$):
+     $$x(t) = a_0 + \sum_{k=1}^{+\infty} a_k e^{+jk\omega_0 t} + \sum_{k=-\infty}^{-1} a_k e^{+jk\omega_0 t}$$
+  2. **Inverter o somatório negativo ($-\infty$ até $-1$) para que também vá de $1$ até $+\infty$:**
+     No último somatório, fazemos $m = -k$ ($k = -m$): assim $k = -1 \implies m = +1$, $k = -2 \implies m = +2$, $k = -\infty \implies m = +\infty$, $a_k \to a_{-m}$ e $e^{+jk\omega_0 t} \to e^{-jm\omega_0 t}$:
+     $$\sum_{k=-\infty}^{-1} a_k e^{+jk\omega_0 t} = \sum_{m=1}^{+\infty} a_{-m} e^{-jm\omega_0 t} = \sum_{k=1}^{+\infty} a_{-k} e^{-jk\omega_0 t}$$
+     (renomeando o índice mudo $m \to k$, igual na Q9).
+  3. **Juntar os dois somatórios de $1$ até $+\infty$ num só:**
+     $$x(t) = a_0 + \sum_{k=1}^{+\infty} \left(a_k e^{+jk\omega_0 t} + a_{-k} e^{-jk\omega_0 t}\right)$$
+  4. **Encaixar a Q9 ($a_{-k} = a_k^*$ e $a_0$ real) e depois o item (a):**
+     $$x(t) = a_0 + \sum_{k=1}^{+\infty} \underbrace{\left(a_k e^{+jk\omega_0 t} + a_k^* e^{-jk\omega_0 t}\right)}_{=\,p_k(t)\text{ do item (a)}} = a_0 + \sum_{k=1}^{+\infty} 2\lvert a_k\rvert \cos(k\omega_0 t + \theta_k)$$
+     Definindo $A_k = 2\lvert a_k\rvert$ e $\phi_k = \theta_k$:
+     $$\boxed{x(t) = a_0 + \sum_{k=1}^{+\infty} A_k \cos(k\omega_0 t + \phi_k)}$$
 
 ---
 
@@ -438,12 +508,24 @@ $$x(t) = 2\cos\left(2\pi t + \frac{\pi}{2}\right) + 2\cos(6\pi t)$$
 - **(a)** Pela propriedade da filtragem do impulso ($\int_{-\infty}^{\infty} \delta(t - t_0)e^{-j\omega t}dt = e^{-j\omega t_0}$):
   $$X_1(j\omega) = \int_{-\infty}^{\infty} \big[\delta(t + 1) + \delta(t - 1)\big]e^{-j\omega t}\,dt = e^{-j\omega(-1)} + e^{-j\omega(1)} = e^{j\omega} + e^{-j\omega} = 2\cos(\omega)$$
   Magnitude: $\lvert X_1(j\omega)\rvert = \lvert 2\cos(\omega)\rvert = 2\lvert\cos(\omega)\rvert$.
-- **(b)** Como $u(t - 1) = 0$ para $t < 1$ e $1$ para $t \ge 1$, a integral vai de $1$ a $+\infty$:
-  $$X_2(j\omega) = \int_{1}^{\infty} e^{-2(t - 1)}e^{-j\omega t}\,dt = e^{2}\int_{1}^{\infty} e^{-(2 + j\omega)t}\,dt$$
-  Como $\text{Re}\{2 + j\omega\} = 2 > 0$, em $t \to \infty$ o termo $e^{-(2+j\omega)t} \to 0$:
-  $$X_2(j\omega) = e^{2}\left[\frac{e^{-(2 + j\omega)t}}{-(2 + j\omega)}\right]_{1}^{\infty} = e^{2}\left(0 - \frac{e^{-(2 + j\omega)}}{-(2 + j\omega)}\right) = \frac{e^{2}e^{-2}e^{-j\omega}}{2 + j\omega} = \frac{e^{-j\omega}}{2 + j\omega}$$
-  Magnitude (lembrando que $\lvert e^{-j\omega}\rvert = 1$ e $\lvert a + jb\rvert = \sqrt{a^2 + b^2}$):
-  $$\lvert X_2(j\omega)\rvert = \frac{\lvert e^{-j\omega}\rvert}{\lvert 2 + j\omega\rvert} = \frac{1}{\sqrt{4 + \omega^2}}$$
+- **(b) Passo a passo completo da integração:**
+  1. **Ajustar os limites pelo degrau $u(t - 1)$:** como $u(t - 1) = 0$ para $t < 1$ e $1$ para $t \ge 1$, a integral começa em $t = 1$:
+     $$X_2(j\omega) = \int_{1}^{+\infty} e^{-2(t - 1)}e^{-j\omega t}\,dt$$
+  2. **Abrir $-2(t - 1) = -2t + 2$ e tirar a constante $e^2$ para fora da integral:**
+     $$e^{-2t + 2} = e^2\cdot e^{-2t} \implies X_2(j\omega) = e^2 \int_{1}^{+\infty} e^{-2t}e^{-j\omega t}\,dt$$
+  3. **Juntar as exponenciais de $t$ numa única base ($e^A\cdot e^B = e^{A+B}$):**
+     $$X_2(j\omega) = e^2 \int_{1}^{+\infty} e^{-(2 + j\omega)t}\,dt$$
+  4. **Integrar com $\int e^{ct}\,dt = \dfrac{e^{ct}}{c}$** (com $c = -(2 + j\omega)$):
+     $$X_2(j\omega) = e^2 \left[\frac{e^{-(2 + j\omega)t}}{-(2 + j\omega)}\right]_{1}^{+\infty}$$
+  5. **Avaliar $(\text{limite superior}) - (\text{limite inferior})$:**
+     - Em $t \to +\infty$: $\lvert e^{-(2+j\omega)t}\rvert = e^{-2t}\cdot\lvert e^{-j\omega t}\rvert = e^{-2t}\cdot 1 \to 0$.
+     - Em $t = 1$: $\dfrac{e^{-2 - j\omega}}{-(2 + j\omega)}$.
+     Subtraindo (menos com menos dá mais):
+     $$X_2(j\omega) = e^2\left(0 - \frac{e^{-2 - j\omega}}{-(2 + j\omega)}\right) = e^2\cdot\frac{e^{-2}\cdot e^{-j\omega}}{2 + j\omega}$$
+  6. **Cancelar $e^2\cdot e^{-2} = e^0 = 1$:**
+     $$X_2(j\omega) = \frac{e^{-j\omega}}{2 + j\omega}$$
+  7. **Magnitude:** como $\lvert e^{-j\omega}\rvert = 1$ e $\lvert 2 + j\omega\rvert = \sqrt{2^2 + \omega^2}$:
+     $$\lvert X_2(j\omega)\rvert = \frac{\lvert e^{-j\omega}\rvert}{\lvert 2 + j\omega\rvert} = \frac{1}{\sqrt{4 + \omega^2}}$$
 
 ---
 
@@ -454,10 +536,14 @@ $$x(t) = 2\cos\left(2\pi t + \frac{\pi}{2}\right) + 2\cos(6\pi t)$$
   $$X(j\omega) = \int_{-1}^{1} 1\cdot e^{-j\omega t}\,dt = \left[\frac{e^{-j\omega t}}{-j\omega}\right]_{-1}^{1} = \frac{e^{-j\omega} - e^{j\omega}}{-j\omega} = \frac{e^{j\omega} - e^{-j\omega}}{j\omega}$$
   Usando $e^{j\omega} - e^{-j\omega} = 2j\operatorname{sen}(\omega)$ e cortando o $j$:
   $$X(j\omega) = \frac{2j\operatorname{sen}(\omega)}{j\omega} = \frac{2\operatorname{sen}(\omega)}{\omega}$$
-- **(c) Zeros e Fase:**
-  - Para $\omega \ne 0$, $\operatorname{sen}(\omega) = 0 \iff \omega = m\pi$, com $m = \pm 1, \pm 2, \pm 3, \dots$
-  - Em $-\pi < \omega < \pi$, $X(j\omega) > 0$ (real positivo) $\implies \measuredangle X(j\omega) = 0$.
-  - Em $\pi < \omega < 2\pi$, $\operatorname{sen}(\omega) < 0$ e $\omega > 0 \implies X(j\omega) < 0$ (real negativo) $\implies \measuredangle X(j\omega) = \pm\pi$.
+- **(c) Zeros de $\lvert X(j\omega)\rvert$ e Fase (passo a passo):**
+  1. **O que significa achar os zeros?** É encontrar as frequências $\omega$ em que a curva toca o zero ($\lvert X(j\omega)\rvert = 0$), marcando onde cada lóbulo termina e onde a fase dá saltos de $\pi$.
+  2. **Cálculo dos zeros ($\omega \ne 0$):** a fração $\dfrac{2\operatorname{sen}(\omega)}{\omega}$ zera quando o numerador zera:
+     $$2\operatorname{sen}(\omega) = 0 \iff \operatorname{sen}(\omega) = 0 \iff \omega = m\pi, \quad m = \pm 1, \pm 2, \pm 3, \dots$$
+     *(Excluímos $m = 0$ porque em $\omega = 0$ já sabemos pelo item (a) que $X(j0) = 2 \ne 0$!)*
+  3. **Fase por ponto de teste:** como $X(j\omega)$ é puramente real (sem $j$), pela Rosa dos Ventos a fase é **$0$** onde $X > 0$ e **$\pm\pi$** onde $X < 0$:
+     - **Em $(-\pi, \pi)$:** testando $\omega = \frac{\pi}{2} \implies X\!\left(j\frac{\pi}{2}\right) = \dfrac{2\cdot(+1)}{\pi/2} = +\dfrac{4}{\pi} > 0 \implies \measuredangle X(j\omega) = \mathbf{0}$.
+     - **Em $(\pi, 2\pi)$:** testando $\omega = \frac{3\pi}{2} \implies X\!\left(j\frac{3\pi}{2}\right) = \dfrac{2\cdot(-1)}{3\pi/2} = -\dfrac{4}{3\pi} < 0 \implies \measuredangle X(j\omega) = \mathbf{\pm\pi}$.
 
 ---
 
