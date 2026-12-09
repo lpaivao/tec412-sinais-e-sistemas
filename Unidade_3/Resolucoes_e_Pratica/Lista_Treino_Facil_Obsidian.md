@@ -431,7 +431,7 @@ Use diretamente a integral de análise da Transformada de Fourier para calcular 
 
 ---
 
-- [ ] **Questão 12** *(Oppenheim 2ª ed., Cap. 4, Exemplo 4.4, pág. 170 / Haykin Prob. 3.62, pág. 255)*  
+- [x] **Questão 12** *(Oppenheim 2ª ed., Cap. 4, Exemplo 4.4, pág. 170 / Haykin Prob. 3.62, pág. 255)*  
 Considere o pulso retangular aperiódico $x(t) = 1$ para $-1 \le t \le 1$ (e $0$ fora).
 - **(a)** Calcule $X(j0)$.
 - **(b)** Calcule $X(j\omega)$ para $\omega \ne 0$.
@@ -450,13 +450,21 @@ Considere o pulso retangular aperiódico $x(t) = 1$ para $-1 \le t \le 1$ (e $0$
 >   2. **Cálculo dos zeros ($\omega \ne 0$):** uma fração $\dfrac{2\operatorname{sen}(\omega)}{\omega}$ só zera quando o numerador zera:
 >      $$2\operatorname{sen}(\omega) = 0 \iff \operatorname{sen}(\omega) = 0 \iff \omega = m\pi, \quad m = \pm 1, \pm 2, \pm 3, \dots$$
 >      *(Atenção: **excluímos $m = 0$** porque em $\omega = 0$ o denominador também zeraria, e já calculamos no item (a) que $X(j0) = 2 \ne 0$!)*
->   3. **Como achar a fase testando $1$ ponto em cada intervalo:** como $X(j\omega)$ não tem $j$ (é puramente real!), pela Rosa dos Ventos a fase só pode ser **$0$** (onde $X > 0$) ou **$\pm\pi$** (onde $X < 0$):
->      - **Em $(-\pi, \pi)$:** testando $\omega = \frac{\pi}{2} \implies X\!\left(j\frac{\pi}{2}\right) = \dfrac{2\cdot (+1)}{\pi/2} = +\dfrac{4}{\pi} > 0 \implies \measuredangle X(j\omega) = \mathbf{0}$.
->      - **Em $(\pi, 2\pi)$:** testando $\omega = \frac{3\pi}{2} \implies X\!\left(j\frac{3\pi}{2}\right) = \dfrac{2\cdot (-1)}{3\pi/2} = -\dfrac{4}{3\pi} < 0 \implies \measuredangle X(j\omega) = \mathbf{\pm\pi}$.
+>   3. **Como achar a fase nos intervalos $(-\pi, \pi)$ e $(\pi, 2\pi)$ (sem pular nada!):**
+>      - **Por que existe fase se não tem $j$ nem $e^{j\theta}$ escrito?** Todo número real pode ser escrito na forma polar $(\text{módulo} \ge 0)\cdot e^{j\cdot\text{fase}}$:
+>        - Se o resultado for **positivo** ($+A$): $+A = A\cdot(+1) = A\,e^{j\mathbf{0}} \implies \textbf{fase} = \mathbf{0}$.
+>        - Se o resultado for **negativo** ($-A$): como $e^{\pm j\pi} = \cos(\pm 180^\circ) + j\operatorname{sen}(\pm 180^\circ) = -1$, trocamos $-1$ por $e^{\pm j\pi}$ $\implies -A = A\cdot(-1) = A\,e^{\pm j\mathbf{\pi}} \implies \textbf{fase} = \mathbf{\pm\pi}$ *(girar $+180^\circ$ ou $-180^\circ$ cai no mesmo ponto à esquerda!)*.
+>      - **Como sabemos o sinal de $\omega$?** $\omega$ é apenas o número na reta numérica (eixo horizontal): **à direita do $0$** é positivo ($\omega > 0$) e **à esquerda do $0$** é negativo ($\omega < 0$).
+>      - **Por que testar só $1$ ponto no intervalo?** Como $X(j\omega) = \dfrac{2\operatorname{sen}(\omega)}{\omega}$ só cruza o zero em $\pm\pi, \pm 2\pi, \dots$, dentro de cada intervalo o sinal nunca muda. Testando com números concretos (usando $\frac{\pi}{2} \approx 1{,}57$ e $\frac{3\pi}{2} \approx 4{,}71$):
+>        - **Trecho $(0, +\pi)$** (ex.: $\omega = +\frac{\pi}{2} \approx +1{,}57$): $\operatorname{sen}(+90^\circ) = +1$ ($+$) e $\omega = +1{,}57$ ($+$) $\implies \dfrac{2(+1)}{+1{,}57} \approx +1{,}27 = 1{,}27\,e^{j\mathbf{0}} \implies \textbf{fase} = \mathbf{0}$.
+>        - **Trecho $(-\pi, 0)$** (ex.: $\omega = -\frac{\pi}{2} \approx -1{,}57$): $\operatorname{sen}(-90^\circ) = -1$ ($-$) e $\omega = -1{,}57$ ($-$) $\implies \dfrac{2(-1)}{-1{,}57} \approx +1{,}27 = 1{,}27\,e^{j\mathbf{0}} \implies \textbf{fase} = \mathbf{0}$ *(menos dividido por menos dá mais!)*.
+>        - *(Juntando os dois, em todo o intervalo **$(-\pi, \pi)$** o resultado é positivo, logo **$\measuredangle X(j\omega) = 0$**!)*
+>        - **Trecho $(+\pi, +2\pi)$** (ex.: $\omega = +\frac{3\pi}{2} \approx +4{,}71$): $\operatorname{sen}(+270^\circ) = -1$ ($-$) e $\omega = +4{,}71$ ($+$) $\implies \dfrac{2(-1)}{+4{,}71} \approx -0{,}42 = 0{,}42\,e^{\pm j\mathbf{\pi}} \implies \textbf{fase} = \mathbf{\pm\pi}$ *(menos dividido por mais dá menos!)*.
+>      - **Atalho "bate-olho" para a prova:** em funções do tipo $\text{sinc}$ (sem $j$ sobrando), o lóbulo central $(-\pi, \pi)$ tem fase **$0$** (pois o pico $X(j0) > 0$), e a cada zero que cruza a fase apenas alterna como um interruptor: **$0 \to \pm\pi \to 0 \to \pm\pi \dots$**!
 
 ---
 
-- [ ] **Questão 13** *(Oppenheim 2ª ed., Cap. 3, Exemplo 3.5, pág. 114)*  
+- [x] **Questão 13** *(Oppenheim 2ª ed., Cap. 3, Exemplo 3.5, pág. 114)*  
 Torne o pulso da Questão 12 ($x(t) = 1$ para $\lvert t\rvert < 1$) **periódico** com período $T_0 = 4\text{ s}$.
 - **(a)** Calcule $\omega_0$ e $a_0$.
 - **(b)** Calcule $a_k$ ($k \ne 0$) pela integral de análise da Série de Fourier.
@@ -468,9 +476,35 @@ Torne o pulso da Questão 12 ($x(t) = 1$ para $\lvert t\rvert < 1$) **periódico
 > - **(c)** $\dfrac{1}{4}X\left(j\dfrac{k\pi}{2}\right) = \dfrac{1}{4}\cdot\dfrac{2\operatorname{sen}(k\pi/2)}{k\pi/2} = \dfrac{\operatorname{sen}(k\pi/2)}{k\pi}$ (idêntico!).
 
 > [!example]- Ver Resolução Passo a Passo (Q13)
-> - **(a)** $\omega_0 = \frac{2\pi}{4} = \frac{\pi}{2}\text{ rad/s}$; $\; a_0 = \frac{1}{4}\int_{-1}^{1} 1\,dt = \frac{2}{4} = \frac{1}{2}$.
-> - **(b)** $a_k = \frac{1}{4}\int_{-1}^{1} e^{-jk\frac{\pi}{2}t}\,dt = \frac{1}{4}\cdot\frac{e^{jk\pi/2} - e^{-jk\pi/2}}{jk\pi/2} = \frac{1}{4}\cdot\frac{2j\operatorname{sen}(k\pi/2)}{jk\pi/2} = \frac{\operatorname{sen}(k\pi/2)}{k\pi}$.
-> - **(c)** Pela Q12, $\frac{1}{T_0}X(jk\omega_0) = \frac{1}{4}\cdot\frac{2\operatorname{sen}(k\pi/2)}{k\pi/2} = \frac{\operatorname{sen}(k\pi/2)}{k\pi}$.
+> - **(a) Frequência fundamental e $a_0$:**
+>   - Frequência fundamental: $\omega_0 = \dfrac{2\pi}{T_0} = \dfrac{2\pi}{4} = \dfrac{\pi}{2}\text{ rad/s}$.
+>   - Para $a_0$ ($k = 0$), aplicamos a equação de análise da Série de Fourier com o fator $\frac{1}{T_0} = \frac{1}{4}$ já multiplicando fora da integral. Dentro de um período $[-2, 2]$, o pulso só vale $1$ em $[-1, 1]$ (no resto é $0$), logo os limites reduzem para $[-1, 1]$:
+>     $$a_0 = \frac{1}{4}\int_{-2}^{2} x_p(t)\,dt = \frac{1}{4}\int_{-1}^{1} 1\,dt = \frac{1}{4}\Big[\,t\,\Big]_{-1}^{+1} = \frac{1}{4}\big[(+1) - (-1)\big] = \frac{1}{4}\cdot 2 = \frac{1}{2}$$
+> - **(b) Coeficientes $a_k$ ($k \ne 0$) em câmera lenta (6 passos):**
+>   1. **Montar a integral** ($T_0 = 4$, $\omega_0 = \frac{\pi}{2}$, limites $[-1, 1]$):
+>      $$a_k = \frac{1}{4}\int_{-1}^{1} 1\cdot e^{-jk\frac{\pi}{2}t}\,dt$$
+>      Tudo que multiplica $t$ no expoente é a constante $c = -jk\frac{\pi}{2}$.
+>   2. **Integrar usando $\int e^{ct}\,dt = \dfrac{e^{ct}}{c}$** *(é **daqui** que nasce o sinal de menos no denominador!)*:
+>      $$a_k = \frac{1}{4}\left[\frac{e^{-jk\frac{\pi}{2}t}}{-jk\frac{\pi}{2}}\right]_{-1}^{+1}$$
+>   3. **Substituir $(\text{limite superior } t = +1) - (\text{limite inferior } t = -1)$:**
+>      - Em $t = +1$: o expoente fica $-jk\frac{\pi}{2}\cdot(+1) = -jk\frac{\pi}{2}$.
+>      - Em $t = -1$: o expoente fica $-jk\frac{\pi}{2}\cdot(-1) = +jk\frac{\pi}{2}$ *(menos $\times$ menos $=$ mais!)*.
+>      $$a_k = \frac{1}{4}\cdot\frac{e^{-jk\frac{\pi}{2}} - e^{+jk\frac{\pi}{2}}}{-jk\frac{\pi}{2}}$$
+>   4. **Sumir com o sinal de menos do denominador (multiplicar em cima e embaixo por $-1$):**
+>      Isso resolve **duas coisas de uma vez**: transforma $-jk\frac{\pi}{2}$ em $+jk\frac{\pi}{2}$ embaixo e **inverte a subtração em cima** para deixar no formato exato de Euler ($e^{+j\theta} - e^{-j\theta}$):
+>      $$a_k = \frac{1}{4}\cdot\frac{e^{+jk\frac{\pi}{2}} - e^{-jk\frac{\pi}{2}}}{jk\frac{\pi}{2}}$$
+>   5. **Aplicar Euler ($e^{+j\theta} - e^{-j\theta} = 2j\operatorname{sen}\theta$) e cortar $j$ com $j$:**
+>      $$a_k = \frac{1}{4}\cdot\frac{2j\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{jk\frac{\pi}{2}} = \frac{1}{4}\cdot\frac{2\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{\frac{k\pi}{2}}$$
+>   6. **Simplificar a divisão de frações:** dividir por $\frac{k\pi}{2}$ é o mesmo que multiplicar pelo inverso $\frac{2}{k\pi}$ (o $2$ "sobe" multiplicando o $2$ de cima, vira $4$ e corta com o $4$ de fora):
+>      $$a_k = \frac{1}{4}\cdot 2\operatorname{sen}\!\left(\frac{k\pi}{2}\right)\cdot\frac{2}{k\pi} = \frac{1}{4}\cdot\frac{4\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{k\pi} = \frac{\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{k\pi}$$
+> - **(c) Conferência pelo macete $a_k = \dfrac{1}{T_0}X(jk\omega_0)$ (sem fazer integral!):**
+>   - **Cuidado com a notação $X(j\omega)$ vs. $X(jk\omega_0)$:** o $j$ faz parte da "moldura" do parêntese (lembrando que Fourier é Laplace em $s = j\omega$), então a variável de entrada de verdade é só o que vem **depois do $j$**. Quando escrevemos $X(jk\omega_0)$, o $j$ já casa com o $j$ de $X(j\omega)$ — basta **trocar todo $\omega$ por $k\omega_0$** *(ex.: se fosse $X(j\cdot 5)$, trocaríamos $\omega$ por $5$)*.
+>   - **Passo 1 — Pegar a resposta da Q12:** $X(j\omega) = \dfrac{2\operatorname{sen}(\omega)}{\omega}$.
+>   - **Passo 2 — Trocar todo $\omega$ por $k\omega_0 = \dfrac{k\pi}{2}$:**
+>     $$X\!\left(j\frac{k\pi}{2}\right) = \frac{2\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{\frac{k\pi}{2}}$$
+>   - **Passo 3 — Multiplicar por $\dfrac{1}{T_0} = \dfrac{1}{4}$ e simplificar a fração:**
+>     $$a_k = \frac{1}{4}\,X\!\left(j\frac{k\pi}{2}\right) = \frac{1}{4}\cdot\frac{2\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{\frac{k\pi}{2}} = \frac{1}{4}\cdot 2\operatorname{sen}\!\left(\frac{k\pi}{2}\right)\cdot\frac{2}{k\pi} = \frac{1}{4}\cdot\frac{4\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{k\pi} = \frac{\operatorname{sen}\!\left(\frac{k\pi}{2}\right)}{k\pi}$$
+>   - **Bateu 100%** com o item (b)! *(E vale até para $k = 0$: pela Q12, $X(j0) = 2 \implies a_0 = \frac{1}{4}\cdot 2 = \frac{1}{2}$, igual ao item (a)!)*
 
 ---
 
@@ -482,12 +516,32 @@ $$x(t) = \begin{cases} 1, & 0 \le t < 4 \\ -1, & 4 \le t < 8 \end{cases}$$
 > $$a_k = \frac{1 - (-1)^k}{jk\pi} = \begin{cases} 0, & k \text{ par (incluindo } a_0 = 0\text{)} \\[4pt] \dfrac{2}{jk\pi} = -\dfrac{2j}{k\pi}, & k \text{ ímpar} \end{cases}$$
 
 > [!example]- Ver Resolução Passo a Passo (Q14)
-> 1. $\omega_0 = \frac{2\pi}{8} = \frac{\pi}{4}$. Para $k = 0$: $a_0 = \frac{1}{8}(4 - 4) = 0$.
-> 2. Para $k \ne 0$:
->    $$a_k = \frac{1}{8}\left(\left[\frac{e^{-jk\frac{\pi}{4}t}}{-jk\frac{\pi}{4}}\right]_{0}^{4} - \left[\frac{e^{-jk\frac{\pi}{4}t}}{-jk\frac{\pi}{4}}\right]_{4}^{8}\right) = \frac{1}{-j2k\pi}\Big[\left(e^{-jk\pi} - 1\right) - \left(e^{-j2k\pi} - e^{-jk\pi}\right)\Big]$$
-> 3. Usando $e^{-j2k\pi} = 1$ e $e^{-jk\pi} = (-1)^k$:
->    $$a_k = \frac{2\big((-1)^k - 1\big)}{-j2k\pi} = \frac{1 - (-1)^k}{jk\pi}$$
->    Logo $a_k = 0$ para $k$ par e $a_k = \frac{2}{jk\pi} = -\frac{2j}{k\pi}$ para $k$ ímpar.
+> 1. **Frequência fundamental:** $\omega_0 = \dfrac{2\pi}{T_0} = \dfrac{2\pi}{8} = \dfrac{\pi}{4}\text{ rad/s}$.
+> 2. **Caso $k = 0$ ($a_0$ — valor médio no período):** sempre **somamos** os dois trechos ($[0, 4]$ e $[4, 8]$) e substituímos $x(t) = +1$ no primeiro e $x(t) = -1$ no segundo:
+>    $$a_0 = \frac{1}{8}\left(\int_{0}^{4} (+1)\,dt + \int_{4}^{8} (-1)\,dt\right) = \frac{1}{8}\Big(\big[\,t\,\big]_{0}^{4} - \big[\,t\,\big]_{4}^{8}\Big) = \frac{1}{8}\big[(4 - 0) - (8 - 4)\big] = \frac{1}{8}(4 - 4) = 0$$
+>    *(Faz sentido: metade do tempo vale $+1$ e metade vale $-1$, então a média é $0$!)*
+> 3. **Caso $k \ne 0$ — Montar a integral quebrando nos 2 trechos:** somamos as duas integrais e puxamos o $(-1)$ de $x(t)$ para fora da segunda *(é **daí** que nasce o sinal de menos entre elas!)*:
+>    $$a_k = \frac{1}{8}\left(\int_{0}^{4} (+1)\,e^{-jk\frac{\pi}{4}t}\,dt + \int_{4}^{8} (-1)\,e^{-jk\frac{\pi}{4}t}\,dt\right) = \frac{1}{8}\left(\int_{0}^{4} e^{-jk\frac{\pi}{4}t}\,dt - \int_{4}^{8} e^{-jk\frac{\pi}{4}t}\,dt\right)$$
+> 4. **Integrar os dois termos com $\int e^{ct}\,dt = \dfrac{e^{ct}}{c}$** (constante $c = -jk\frac{\pi}{4}$):
+>    $$a_k = \frac{1}{8}\left(\left[\frac{e^{-jk\frac{\pi}{4}t}}{-jk\frac{\pi}{4}}\right]_{0}^{4} - \left[\frac{e^{-jk\frac{\pi}{4}t}}{-jk\frac{\pi}{4}}\right]_{4}^{8}\right)$$
+> 5. **Puxar o denominador comum $-jk\frac{\pi}{4}$ para fora junto com o $8$:**
+>    $$8\cdot\left(-jk\frac{\pi}{4}\right) = -jk\cdot\frac{8\pi}{4} = -j2k\pi$$
+>    Logo:
+>    $$a_k = \frac{1}{-j2k\pi}\left(\Big[e^{-jk\frac{\pi}{4}t}\Big]_{0}^{4} - \Big[e^{-jk\frac{\pi}{4}t}\Big]_{4}^{8}\right)$$
+> 6. **Substituir $(\text{limite superior}) - (\text{limite inferior})$ em cada colchete:**
+>    - **1º colchete ($t = 4$ menos $t = 0$):** em $t = 4$, $-jk\frac{\pi}{4}\cdot 4 = -jk\pi$; em $t = 0$, $e^{0} = 1$ $\implies \left(e^{-jk\pi} - 1\right)$.
+>    - **2º colchete ($t = 8$ menos $t = 4$):** em $t = 8$, $-jk\frac{\pi}{4}\cdot 8 = -j2k\pi$; em $t = 4$, $-jk\pi$ $\implies \left(e^{-j2k\pi} - e^{-jk\pi}\right)$.
+>    $$a_k = \frac{1}{-j2k\pi}\Big[\left(e^{-jk\pi} - 1\right) - \left(e^{-j2k\pi} - e^{-jk\pi}\right)\Big]$$
+> 7. **Avaliar na Rosa dos Ventos (para $k$ inteiro):**
+>    - $e^{-j2k\pi} = \mathbf{1}$ *(voltas completas de $360^\circ$ sempre caem no $+1$)*.
+>    - $e^{-jk\pi} = \mathbf{(-1)^k}$ *(meias-voltas de $180^\circ$: $+1$ se $k$ par, $-1$ se $k$ ímpar)*.
+>    Substituindo e distribuindo o sinal de menos do 2º parêntese:
+>    $$a_k = \frac{1}{-j2k\pi}\Big[\big((-1)^k - 1\big) - \big(1 - (-1)^k\big)\Big] = \frac{1}{-j2k\pi}\Big[(-1)^k - 1 - 1 + (-1)^k\Big] = \frac{2\big((-1)^k - 1\big)}{-j2k\pi}$$
+> 8. **Cortar o $2$ e multiplicar em cima e embaixo por $-1$** *(tira o menos do denominador e inverte a subtração em cima)*:
+>    $$a_k = \frac{(-1)^k - 1}{-jk\pi} = \frac{1 - (-1)^k}{jk\pi}$$
+> 9. **Separar $k$ par e $k$ ímpar:**
+>    - **$k$ par:** $(-1)^k = +1 \implies 1 - 1 = 0 \implies a_k = \mathbf{0}$ *(incluindo $a_0 = 0$)*.
+>    - **$k$ ímpar:** $(-1)^k = -1 \implies 1 - (-1) = 2 \implies a_k = \dfrac{2}{jk\pi} = -\dfrac{2j}{k\pi}$ *(usando $\frac{1}{j} = -j$)*.
 
 > [!important] Hora do Teste Sem Consulta (Vale 5,5 pts da Prova!)
 > Agora vá direto resolver a **Questão 2 da 3ª Prova Antiga (Lista 3 Q3)** e o **Ex. 3.4 da Lista 3** numa folha em branco!
