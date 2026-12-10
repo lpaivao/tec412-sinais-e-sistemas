@@ -687,16 +687,25 @@ N |            _
    $$x(t) = \frac{1}{2} e^{j\phi_0} e^{j\omega_0 t} + \frac{1}{2} e^{-j\phi_0} e^{-j\omega_0 t}$$
 2. **Aplicar autofunção** ($e^{j\omega t} \to H(j\omega) e^{j\omega t}$):
    $$y(t) = \frac{1}{2} e^{j\phi_0} H(j\omega_0) e^{j\omega_0 t} + \frac{1}{2} e^{-j\phi_0} H(-j\omega_0) e^{-j\omega_0 t}$$
-3. **Usar que $h(t)$ é REAL** $\implies H(-j\omega_0) = H^*(j\omega_0)$, logo $|H(-j\omega_0)| = |H(j\omega_0)|$ e $\measuredangle H(-j\omega_0) = -\measuredangle H(j\omega_0)$:
+3. **Pausa para reescrever $H(j\omega_0)$ e $H(-j\omega_0)$ na forma polar (usando que $h(t)$ é REAL):**
+   - Como $h(t)$ é real, vale $H(-j\omega_0) = H^*(j\omega_0)$, ou seja:
+     - **Mesmo módulo:** $\lvert H(-j\omega_0)\rvert = \lvert H(j\omega_0)\rvert$
+     - **Fase oposta:** $\measuredangle H(-j\omega_0) = -\measuredangle H(j\omega_0)$
+   - Logo, escrevendo os dois na forma polar *(repare que o $\frac{1}{2}$ do $y(t)$ ainda não sumiu — estamos apenas preparando $H(j\omega_0)$ e $H(-j\omega_0)$ para jogar de volta no Passo 4!)*:
+     $$H(j\omega_0) = \lvert H(j\omega_0)\rvert\,e^{+j\measuredangle H(j\omega_0)} \qquad\text{e}\qquad H(-j\omega_0) = \lvert H(j\omega_0)\rvert\,e^{-j\measuredangle H(j\omega_0)}$$
 
 > [!question]- De onde sai $H(-j\omega) = H^*(j\omega)$ quando $h(t)$ é real?
 > Tire o conjugado da definição $H(j\omega) = \int_{-\infty}^{\infty} h(t) e^{-j\omega t} dt$:
 > $$H^*(j\omega) = \int_{-\infty}^{\infty} \underbrace{h^*(t)}_{=h(t)\text{ pois é real}} e^{+j\omega t}\,dt = \int_{-\infty}^{\infty} h(t) e^{-j(-\omega)t}\,dt = H(-j\omega)$$
 > Como um número complexo e seu conjugado têm o **mesmo módulo** e **ângulos opostos**, sai que $|H(-j\omega)| = |H(j\omega)|$ e $\measuredangle H(-j\omega) = -\measuredangle H(j\omega)$!
 
-4. **Substituir a forma polar e fechar de volta em cosseno por Euler:**
-   $$y(t) = \frac{1}{2}|H(j\omega_0)|e^{j(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0))} + \frac{1}{2}|H(j\omega_0)|e^{-j(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0))}$$
-   $$y(t) = |H(j\omega_0)|\cos\Big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\Big)$$
+4. **Jogar as formas polares de volta em $y(t)$ e fechar em cosseno (em câmera lenta — veja onde o $\frac{1}{2}$ corta!):**
+   - **Substituindo $H(j\omega_0)$ e $H(-j\omega_0)$ na linha do Passo 2** *(os dois $\frac{1}{2}$ continuam lá!)*:
+     $$y(t) = \frac{1}{2}\,e^{j\phi_0}\,\Big(\lvert H(j\omega_0)\rvert\,e^{+j\measuredangle H(j\omega_0)}\Big)\,e^{j\omega_0 t} + \frac{1}{2}\,e^{-j\phi_0}\,\Big(\lvert H(j\omega_0)\rvert\,e^{-j\measuredangle H(j\omega_0)}\Big)\,e^{-j\omega_0 t}$$
+   - **Somando os expoentes de cada lado** ($e^A\cdot e^B\cdot e^C = e^{A+B+C}$) e colocando $\frac{1}{2}\lvert H(j\omega_0)\rvert$ em evidência:
+     $$y(t) = \frac{1}{2}\lvert H(j\omega_0)\rvert\,\Big[\,e^{+j\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)} + e^{-j\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)}\,\Big]$$
+   - **Aplicando Euler** ($e^{+j\theta} + e^{-j\theta} = 2\cos\theta$) **e cortando o $\frac{1}{2}$ com o $2$**:
+     $$y(t) = \frac{1}{2}\lvert H(j\omega_0)\rvert \cdot \Big[\,2\cos\!\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)\,\Big] = \lvert H(j\omega_0)\rvert\cos\!\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)$$
 5. **Comparar com $A\,x(t - t_0) = A\cos\big(\omega_0(t - t_0) + \phi_0\big) = A\cos(\omega_0 t + \phi_0 - \omega_0 t_0)$:**
    $$|H(j\omega_0)| \cos\Big(\omega_0 t + \phi_0 \underbrace{+ \measuredangle H(j\omega_0)}_{\text{deslocamento de fase}}\Big) = A \cos\Big(\omega_0 t + \phi_0 \underbrace{- \omega_0 t_0}_{\text{deslocamento de fase}}\Big)$$
 

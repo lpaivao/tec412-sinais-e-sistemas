@@ -683,7 +683,7 @@ Um sistema LIT causal satisfaz $\dfrac{dy(t)}{dt} + y(t) = x(t)$.
 
 ---
 
-- [ ] **Questão 19** *(Oppenheim 2ª ed., Cap. 6, Prob. 6.4(a,b), pág. 288 — Gabarito Oficial pág. 556)*  
+- [x] **Questão 19** *(Oppenheim 2ª ed., Cap. 6, Prob. 6.4(a,b), pág. 288 — Gabarito Oficial pág. 556)*  
 Um sistema LIT discreto com $h[n]$ real tem fase linear contínua $\measuredangle H(e^{j\Omega}) = -2\Omega$ (pois $\measuredangle H(e^{j0}) = 0$ e $\tau(\Omega) = 2$) e $\left\lvert H\left(e^{j\pi/2}\right)\right\rvert = 2$. Determine a saída para:
 - **(a)** $x_1[n] = \cos\left(\dfrac{\pi}{2}n\right)$
 - **(b)** $x_2[n] = \operatorname{sen}\left(\dfrac{7\pi}{2}n + \dfrac{\pi}{4}\right)$
@@ -693,29 +693,43 @@ Um sistema LIT discreto com $h[n]$ real tem fase linear contínua $\measuredangl
 > - **(b)** $y_2[n] = 2\operatorname{sen}\left(\dfrac{7\pi}{2}n - \dfrac{3\pi}{4}\right)$.
 
 > [!example]- Ver Resolução Passo a Passo (Q19)
-> - **Antes de começar — traduzindo o enunciado (é o gêmeo discreto da Q18!):**
->   - **Ganho:** em $\Omega = \pm\frac{\pi}{2}$, o sistema multiplica a amplitude por **$2$** ($\lvert H(e^{\pm j\pi/2})\rvert = 2$, pois $h[n]$ é real e o módulo é par).
->   - **Fase:** para qualquer frequência $\Omega$ dentro do intervalo principal $[-\pi, +\pi]$, a fase somada ao ângulo é **$-2\Omega$** *(o $\tau(\Omega) = 2$ significa simplesmente **atraso puro de $n_0 = 2$ amostras**!)*.
->   - **Regra da saída (vale para $\cos$ e para $\operatorname{sen}$):** $y[n] = \lvert H(e^{j\Omega_0})\rvert\cos\!\big(\Omega_0 n + \phi_0 + \measuredangle H(e^{j\Omega_0})\big)$.
-> - **(a) Para $x_1[n] = \cos\!\left(\dfrac{\pi}{2}n\right)$ (3 passos):**
->   1. **Ler a frequência da entrada:** $\Omega_0 = \dfrac{\pi}{2}$ *(já está dentro de $[-\pi, \pi]$!)*.
->   2. **Pegar ganho e fase em $\Omega_0 = \frac{\pi}{2}$:**
->      - Ganho: $\left\lvert H\left(e^{j\pi/2}\right)\right\rvert = 2$ *(dado no enunciado)*.
+> - **Tradutor Direto: Tempo Contínuo (Q18) $\longleftrightarrow$ Tempo Discreto (Q19)**  
+>   A Q19 faz **exatamente a mesma coisa que a Q18**, só mudando as letras do contínuo para o discreto:
+>
+>   | O que é na prática | Na **Q18** (Tempo Contínuo) | Na **Q19** (Tempo Discreto) | Valor aqui na **Q19** |
+>   | :--- | :--- | :--- | :--- |
+>   | Variável do tempo | $t$ (segundos) | $n$ (número da amostra) | $n \in \mathbb{Z}$ |
+>   | Entrada / Saída | $x(t)$ e $y(t)$ | $x[n]$ e $y[n]$ | $x_1[n], x_2[n] \to y_1[n], y_2[n]$ |
+>   | Resposta ao impulso | $h(t)$ real | $h[n]$ real | real ($\implies$ módulo par!) |
+>   | Frequência angular | $\omega$ (e da entrada: $\omega_0$) | $\Omega$ (e da entrada: $\Omega_0$) | **(a)** $\frac{\pi}{2}$; **(b)** $\frac{7\pi}{2} \to -\frac{\pi}{2}$ |
+>   | Resposta em frequência | $H(j\omega)$ | $H(e^{j\Omega})$ | — |
+>   | Ganho (multiplica amplitude) | $A = \lvert H(j\omega_0)\rvert$ | $A = \lvert H(e^{j\Omega_0})\rvert$ | **$2$** (em $\Omega = \pm\frac{\pi}{2}$) |
+>   | Fase (soma no ângulo) | $\measuredangle H(j\omega_0)$ | $\measuredangle H(e^{j\Omega_0})$ | **$-2\Omega$** (para $\Omega \in [-\pi, \pi]$) |
+>   | Atraso de tempo | $t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0}$ (segundos) | $n_0 = \tau(\Omega) = -\dfrac{\measuredangle H(e^{j\Omega_0})}{\Omega_0}$ (amostras) | **$n_0 = -\dfrac{-2\Omega}{\Omega} = 2$ amostras** |
+>   | Fórmula da saída | $\lvert H(j\omega_0)\rvert\cos\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)$ | $\lvert H(e^{j\Omega_0})\rvert\cos\big(\Omega_0 n + \phi_0 + \measuredangle H(e^{j\Omega_0})\big)$ | *(vale igual para $\operatorname{sen}$!)* |
+>   | Forma "atrasada" | $y(t) = A\,x(t - t_0)$ | $y[n] = A\,x[n - n_0]$ | **$y[n] = 2\,x[n - 2]$** |
+>   | **Única diferença do discreto** | $\omega$ pode ser qualquer real | $\Omega$ repete a cada $2\pi$ $\to$ **reduzir para $[-\pi, +\pi]$** | na **(b)**: $\frac{7\pi}{2} - 4\pi = -\frac{\pi}{2}$ |
+>
+> - **(a) Para $x_1[n] = \cos\!\left(\dfrac{\pi}{2}n\right)$ (3 passos — espelho exato da Q18b!):**
+>   1. **Ler a frequência da entrada** *(igual a ler $\omega_0 = 1$ em $\cos(1\cdot t)$ na Q18b)*: aqui $\Omega_0 = \dfrac{\pi}{2}$ *(já está dentro de $[-\pi, \pi]$!)*.
+>   2. **Pegar ganho $A$ e fase em $\Omega_0 = \frac{\pi}{2}$** *(igual a achar $\lvert H(j1)\rvert$ e $\measuredangle H(j1)$ na Q18b)*:
+>      - Ganho: $A = \left\lvert H\left(e^{j\pi/2}\right)\right\rvert = 2$ *(já veio pronto no enunciado!)*.
 >      - Fase: $\measuredangle H\!\left(e^{j\pi/2}\right) = -2\cdot\dfrac{\pi}{2} = -\pi$.
->   3. **Montar a saída:**
+>   3. **Montar a saída** *(igual a $y(t) = \frac{1}{\sqrt{2}}\cos(t - \frac{\pi}{4})$ na Q18b)*:
 >      $$y_1[n] = 2\cos\!\left(\frac{\pi}{2}n - \pi\right) = -2\cos\!\left(\frac{\pi}{2}n\right)$$
->      *(Tirar $\pi = 180^\circ$ de um cosseno apenas inverte o sinal dele!)*
-> - **(b) Para $x_2[n] = \operatorname{sen}\!\left(\dfrac{7\pi}{2}n + \dfrac{\pi}{4}\right)$ (pegadinha: $\frac{7\pi}{2} = 3{,}5\pi$ passou de $\pi$!):**
->   - **Jeito 1 — Reduzir a frequência tirando voltas de $2\pi$ até cair em $[-\pi, +\pi]$:**
->     1. Subtraímos $4\pi = \frac{8\pi}{2}$ (2 voltas completas, que não mudam nada no tempo discreto pois $n$ é inteiro!):
+>      *(Tirar $\pi = 180^\circ$ de um cosseno apenas inverte o sinal dele! Note que pelo formato $A\,x_1[n - n_0]$ da Q18c dá o mesmo: $2\cos\big(\frac{\pi}{2}(n - 2)\big) = 2\cos\big(\frac{\pi}{2}n - \pi\big)$!)*
+> - **(b) Para $x_2[n] = \operatorname{sen}\!\left(\dfrac{7\pi}{2}n + \dfrac{\pi}{4}\right)$ (pegadinha do discreto: $\frac{7\pi}{2} = 3{,}5\pi$ passou de $\pi$!):**
+>   - **Jeito 1 — Reduzir $\Omega_0$ tirando voltas de $2\pi$ até cair em $[-\pi, +\pi]$:**
+>     1. Subtraímos $4\pi = \frac{8\pi}{2}$ *(2 voltas completas — não mudam nada no discreto pois $n$ é inteiro!)*:
 >        $$\frac{7\pi}{2} - \frac{8\pi}{2} = -\frac{\pi}{2} \quad \text{(agora está dentro de } [-\pi, +\pi]\text{!)}$$
->     2. Avaliamos ganho e fase em $\Omega_0 = -\dfrac{\pi}{2}$:
->        - Ganho: $\left\lvert H\left(e^{-j\pi/2}\right)\right\rvert = \left\lvert H\left(e^{+j\pi/2}\right)\right\rvert = 2$ *(pois $h[n]$ é real)*.
+>     2. Avaliamos ganho $A$ e fase em $\Omega_0 = -\dfrac{\pi}{2}$:
+>        - Ganho: $A = \left\lvert H\left(e^{-j\pi/2}\right)\right\rvert = \left\lvert H\left(e^{+j\pi/2}\right)\right\rvert = 2$ *(pois $h[n]$ é real $\implies$ módulo é par!)*.
 >        - Fase: $\measuredangle H\!\left(e^{-j\pi/2}\right) = -2\cdot\left(-\dfrac{\pi}{2}\right) = +\pi$.
->     3. Montamos a saída somando $+\pi$ no ângulo *(lembrando que $+\pi$ e $-\pi$ são o mesmo giro de $180^\circ$, então $\frac{\pi}{4} + \pi$ equivale a $\frac{\pi}{4} - \pi = -\frac{3\pi}{4}$)*:
+>     3. Montamos a saída somando $+\pi$ no ângulo *(como $+\pi$ e $-\pi$ são o mesmo giro de $180^\circ$, $\frac{\pi}{4} + \pi$ equivale a $\frac{\pi}{4} - \pi = -\frac{3\pi}{4}$)*:
 >        $$y_2[n] = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n + \frac{\pi}{4} + \pi\right) = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n - \frac{3\pi}{4}\right)$$
->   - **Jeito 2 — Atalho físico do atraso puro ($n_0 = 2$ amostras):** como a fase $-2\Omega$ atrasa $2$ amostras e o ganho é $2$, basta fazer $y_2[n] = 2\,x_2[n - 2]$ *(trocar $n$ por $n - 2$)*:
->     $$y_2[n] = 2\operatorname{sen}\!\left(\frac{7\pi}{2}(n - 2) + \frac{\pi}{4}\right) = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n - 7\pi + \frac{\pi}{4}\right)$$
+>   - **Jeito 2 — Atalho direto pela forma $A\,x[n - n_0]$ (espelho da Q18c: $y(t) = A\,x(t - t_0)$!):**
+>     Como o ganho é $A = 2$ e o atraso é $n_0 = \tau(\Omega) = 2$ amostras, basta trocar $n$ por $(n - 2)$ e multiplicar por $2$:
+>     $$y_2[n] = 2\,x_2[n - 2] = 2\operatorname{sen}\!\left(\frac{7\pi}{2}(n - 2) + \frac{\pi}{4}\right) = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n - 7\pi + \frac{\pi}{4}\right)$$
 >     Como $-7\pi = -6\pi - \pi$ e $-6\pi$ são $3$ voltas completas (somem!), resta $-\pi + \frac{\pi}{4} = -\frac{3\pi}{4}$:
 >     $$y_2[n] = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n - \frac{3\pi}{4}\right)$$
 
@@ -728,13 +742,29 @@ Um filtro passa-baixas ideal tem $H(j\omega) = 1$ para $\lvert\omega\rvert \le 1
 > Para todo inteiro $k$ com $\lvert k\rvert > 8$ (isto é, $\lvert k\rvert \ge 9$).
 
 > [!example]- Ver Resolução Passo a Passo (Q20)
-> 1. $\omega_0 = \dfrac{2\pi}{\pi/6} = 12\text{ rad/s}$.
-> 2. $b_k = a_k H(j12k)$. Para $\lvert 12k\rvert > 100$, temos $H(j12k) = 0 \implies b_k = 0$.
-> 3. Como $y(t) = x(t)$ exige $b_k = a_k$, concluímos que $a_k = 0$ sempre que $\lvert k\rvert > \frac{100}{12} = 8{,}33\dots \implies \lvert k\rvert > 8$.
+> - **Entendendo a história (intuição da "catraca de frequências"):**
+>   O filtro passa-baixas ideal funciona como uma peneira: tudo que tem frequência entre **$-100$ e $+100\text{ rad/s}$** passa multiplicado por **$1$** (intacto); tudo que está **fora** ($\lvert\omega\rvert > 100$) é multiplicado por **$0$** (apagado!). Se $x(t)$ entrou e saiu **idêntico** ($y(t) = x(t)$), é porque $x(t)$ já não tinha nenhuma harmônica fora de $[-100, +100]$!
+> - **Passo 1 — Calcular a frequência fundamental $\omega_0$ de $x(t)$** *(dividir por fração = multiplicar pelo inverso!)*:
+>   $$\omega_0 = \frac{2\pi}{T_0} = \frac{2\pi}{\pi/6} = 2\pi\cdot\frac{6}{\pi} = 12\text{ rad/s}$$
+> - **Passo 2 — Ver em qual frequência $\omega$ mora cada harmônica $k$:**
+>   Na Série de Fourier $x(t) = \sum a_k e^{jk\omega_0 t}$, cada coeficiente $a_k$ está na frequência:
+>   $$\omega_k = k\omega_0 = 12k\text{ rad/s}$$
+>   *(Ex.: $k = 0 \to 0$; $k = \pm 1 \to \pm 12$; $\dots$; $k = \pm 8 \to \pm 96$; $k = \pm 9 \to \pm 108$.)*
+> - **Passo 3 — Aplicar a regra da saída periódica ($b_k = a_k\cdot H(jk\omega_0)$):**
+>   $$b_k = a_k\cdot H(j12k) = \begin{cases} a_k\cdot 1 = a_k, & \text{se } \lvert 12k\rvert \le 100 \text{ (passa intacto)} \\ a_k\cdot 0 = 0, & \text{se } \lvert 12k\rvert > 100 \text{ (cortado pelo filtro!)} \end{cases}$$
+> - **Passo 4 — Usar a informação do enunciado ($y(t) = x(t) \iff b_k = a_k$ para todo $k$):**
+>   - Para $\lvert 12k\rvert \le 100$: $b_k = a_k$ já vale automaticamente para qualquer $a_k$ (não podemos garantir que $a_k = 0$).
+>   - Para $\lvert 12k\rvert > 100$: o filtro obriga **$b_k = 0$**. Como precisamos ter $b_k = a_k$, fica garantido que **$a_k = 0$**!
+> - **Passo 5 — Descobrir quais inteiros $k$ satisfazem $\lvert 12k\rvert > 100$:**
+>   $$\lvert 12k\rvert > 100 \iff 12\lvert k\rvert > 100 \iff \lvert k\rvert > \frac{100}{12} = 8{,}333\dots$$
+>   Conferindo na prática (como $k$ só pode ser **inteiro**!):
+>   - $\lvert k\rvert = 8 \implies \lvert 12\cdot 8\rvert = 96 \le 100$ (**passa** pelo filtro — não precisa ser $0$!).
+>   - $\lvert k\rvert = 9 \implies \lvert 12\cdot 9\rvert = 108 > 100$ (**cortado** pelo filtro $\implies a_{\pm 9} = 0$!).
+>   - **Conclusão:** é garantido que **$a_k = 0$ para todo inteiro $k$ com $\lvert k\rvert > 8$** (isto é, **$\lvert k\rvert \ge 9$**, ou seja, $k = \pm 9, \pm 10, \pm 11, \dots$).
 
 ---
 
-- [ ] **Questão 20B (Adicionada pelo Professor — Lista 3, Q8!)** *(Oppenheim 2ª ed., Cap. 5, Seção 5.4 — Propriedade da Convolução na DTFT)*  
+- [x] **Questão 20B (Adicionada pelo Professor — Lista 3, Q8!)** *(Oppenheim 2ª ed., Cap. 5, Seção 5.4 — Propriedade da Convolução na DTFT)*  
 Mostre que a resposta de um sistema dada pela convolução, $y[n] = x[n] \ast h[n]$, equivale ao produto das respectivas Transformadas de Fourier de Tempo Discreto (DTFT):
 $$Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$$
 

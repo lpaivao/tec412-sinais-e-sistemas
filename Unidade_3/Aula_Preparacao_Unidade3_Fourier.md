@@ -773,7 +773,7 @@ $$x(t) = \cos(\omega_0 t + \phi_0) = \frac{1}{2} e^{j(\omega_0 t + \phi_0)} + \f
 **Passo 2:** Aplicar a propriedade de **autofunção** do sistema LIT ($e^{j\omega t} \to H(j\omega) e^{j\omega t}$) em cada exponencial:
 $$y(t) = \frac{1}{2} e^{j\phi_0} H(j\omega_0) e^{j\omega_0 t} + \frac{1}{2} e^{-j\phi_0} H(-j\omega_0) e^{-j\omega_0 t}$$
 
-**Passo 3:** Usar o fato de que $h(t)$ é **REAL**!
+**Passo 3 (pausa para preparar $H(j\omega_0)$ e $H(-j\omega_0)$ na forma polar):** Usar o fato de que $h(t)$ é **REAL**!
 Se $h(t)$ é real, então $H(-j\omega_0) = H^*(j\omega_0)$, o que significa:
 - A magnitude é **par**: $|H(-j\omega_0)| = |H(j\omega_0)|$
 - A fase é **ímpar**: $\measuredangle H(-j\omega_0) = -\measuredangle H(j\omega_0)$
@@ -783,12 +783,16 @@ Se $h(t)$ é real, então $H(-j\omega_0) = H^*(j\omega_0)$, o que significa:
 > $$H^*(j\omega) = \int_{-\infty}^{\infty} \underbrace{h^*(t)}_{=h(t)\text{ pois é real}} e^{+j\omega t}\,dt = \int_{-\infty}^{\infty} h(t) e^{-j(-\omega)t}\,dt = H(-j\omega)$$
 > E como um número complexo ($r e^{j\theta}$) e seu conjugado ($r e^{-j\theta}$) têm o **mesmo módulo** ($r$) e **ângulos opostos** ($+\theta$ e $-\theta$), sai automaticamente que $|H(-j\omega)| = |H(j\omega)|$ e $\measuredangle H(-j\omega) = -\measuredangle H(j\omega)$!
 
-Substituindo na forma polar:
-$$H(j\omega_0) = |H(j\omega_0)| e^{j\measuredangle H(j\omega_0)} \qquad \text{e} \qquad H(-j\omega_0) = |H(j\omega_0)| e^{-j\measuredangle H(j\omega_0)}$$
+Logo, escrevendo os dois na forma polar *(o $\frac{1}{2}$ do $y(t)$ não sumiu — apenas fizemos esse parêntese para substituir no Passo 4!)*:
+$$H(j\omega_0) = \lvert H(j\omega_0)\rvert\,e^{+j\measuredangle H(j\omega_0)} \qquad \text{e} \qquad H(-j\omega_0) = \lvert H(j\omega_0)\rvert\,e^{-j\measuredangle H(j\omega_0)}$$
 
-**Passo 4:** Jogar na expressão de $y(t)$ e fechar de volta em cosseno por Euler:
-$$y(t) = \frac{1}{2} |H(j\omega_0)| e^{j(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0))} + \frac{1}{2} |H(j\omega_0)| e^{-j(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0))}$$
-$$y(t) = |H(j\omega_0)| \cos\Big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\Big)$$
+**Passo 4 (em câmera lenta — veja onde o $\frac{1}{2}$ corta!):** Jogar as formas polares de volta na expressão do Passo 2 e fechar em cosseno por Euler:
+- Substituindo $H(j\omega_0)$ e $H(-j\omega_0)$ *(os dois $\frac{1}{2}$ continuam lá!)*:
+  $$y(t) = \frac{1}{2}\,e^{j\phi_0}\,\Big(\lvert H(j\omega_0)\rvert\,e^{+j\measuredangle H(j\omega_0)}\Big)\,e^{j\omega_0 t} + \frac{1}{2}\,e^{-j\phi_0}\,\Big(\lvert H(j\omega_0)\rvert\,e^{-j\measuredangle H(j\omega_0)}\Big)\,e^{-j\omega_0 t}$$
+- Somando os expoentes de cada lado ($e^A\cdot e^B\cdot e^C = e^{A+B+C}$) e colocando $\frac{1}{2}\lvert H(j\omega_0)\rvert$ em evidência:
+  $$y(t) = \frac{1}{2}\lvert H(j\omega_0)\rvert\,\Big[\,e^{+j\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)} + e^{-j\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)}\,\Big]$$
+- Aplicando Euler ($e^{+j\theta} + e^{-j\theta} = 2\cos\theta$) e **cortando o $\frac{1}{2}$ com o $2$**:
+  $$y(t) = \frac{1}{2}\lvert H(j\omega_0)\rvert\cdot\Big[\,2\cos\!\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)\,\Big] = \lvert H(j\omega_0)\rvert\cos\!\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)$$
 
 **Passo 5:** Comparar com a forma desejada $y(t) = A\,x(t - t_0)$!
 Primeiro escrevemos $A\,x(t - t_0)$ explicitamente:
