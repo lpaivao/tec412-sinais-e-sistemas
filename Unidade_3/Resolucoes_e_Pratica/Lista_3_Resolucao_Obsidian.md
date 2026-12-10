@@ -54,7 +54,7 @@ status: em-pratica
 
 ---
 
-- [ ] **Lista 3 — Questão 5 (Oppenheim Ex. 3.3)**  
+- [x] **Lista 3 — Questão 5 (Oppenheim Ex. 3.3)**  
 Para o sinal periódico de tempo contínuo:
 $$x(t) = 2 + \cos\!\left(\frac{2\pi}{3}t\right) + 4\operatorname{sen}\!\left(\frac{5\pi}{3}t\right)$$
 determine a frequência fundamental $\omega_0$ e os coeficientes da Série de Fourier $a_k$ tais que $x(t) = \displaystyle\sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$.
@@ -106,7 +106,7 @@ determine a frequência fundamental $\omega_0$ e os coeficientes da Série de Fo
 
 ---
 
-- [ ] **Lista 3 — Questão 5 (Oppenheim Ex. 3.1)**  
+- [x] **Lista 3 — Questão 5 (Oppenheim Ex. 3.1)**  
 Um sinal periódico de tempo contínuo $x(t)$ tem valor real e período fundamental $T = 8$. Os coeficientes diferentes de zero da Série de Fourier de $x(t)$ são:
 $$a_1 = a_{-1} = 2, \qquad a_3 = a_{-3}^* = 4j$$
 Expresse $x(t)$ na forma $x(t) = \displaystyle\sum_{k=0}^{\infty} A_k \cos(\omega_k t + \phi_k)$.
@@ -146,9 +146,11 @@ Expresse $x(t)$ na forma $x(t) = \displaystyle\sum_{k=0}^{\infty} A_k \cos(\omeg
 >    - Par $k = \pm 1$: $a_1 = +j = 1\,e^{+j\pi/2}$ e $a_{-1} = j^* = -j = 1\,e^{-j\pi/2}$ (módulo $\lvert a_1\rvert = 1$, fase $\phi_1 = +\dfrac{\pi}{2}$).
 >    - Par $k = \pm 5$: $a_5 = 2 = 2\,e^{j0}$ e $a_{-5} = 2 = 2\,e^{j0}$ *(módulo $\lvert a_5\rvert = 2$, fase $\phi_5 = 0$)*.
 > 3. **Montar cada termo na forma $2\lvert a_k\rvert\cos(k\omega_0 t + \phi_k)$:**
->    - **Par $k = 1$:** $A_1 = 2\cdot 1 = 2$, $\;\omega_1 = 1\cdot\frac{\pi}{4} = \frac{\pi}{4}$, $\;\phi_1 = +\frac{\pi}{2}$:
->      $$e^{j\left(\frac{\pi}{4}t + \frac{\pi}{2}\right)} + e^{-j\left(\frac{\pi}{4}t + \frac{\pi}{2}\right)} = 2\cos\!\left(\frac{\pi}{4}t + \frac{\pi}{2}\right)$$
->    - **Par $k = 5$:** $A_5 = 2\cdot 2 = 4$, $\;\omega_5 = 5\cdot\frac{\pi}{4} = \frac{5\pi}{4}$, $\;\phi_5 = 0$:
+>    - **Par $k = \pm 1$ (em câmera lenta — por que o $-\frac{\pi}{2}$ de $a_{-1}$ vira $+\frac{\pi}{2}$ no cosseno final!):**
+>      A fase de $a_1$ é $+\frac{\pi}{2}$ e a fase de $a_{-1}$ **realmente é $-\frac{\pi}{2}$**! Mas $k = +1$ e $k = -1$ **se fundem num único cosseno** — ao colocar $-j$ em evidência no 2º termo, o sinal de menos sai para fora e deixa $+\frac{\pi}{2}$ igual ao 1º termo:
+>      $$e^{+j\frac{\pi}{2}}e^{+j\frac{\pi}{4}t} + e^{-j\frac{\pi}{2}}e^{-j\frac{\pi}{4}t} = e^{+j\frac{\pi}{4}t + j\frac{\pi}{2}} + e^{-j\frac{\pi}{4}t - j\frac{\pi}{2}} = e^{+j\left(\frac{\pi}{4}t + \frac{\pi}{2}\right)} + e^{-j\left(\frac{\pi}{4}t + \frac{\pi}{2}\right)} = 2\cos\!\left(\frac{\pi}{4}t + \frac{\pi}{2}\right)$$
+>      *(Por isso no atalho $2\lvert a_k\rvert\cos(k\omega_0 t + \phi_k)$ você usa sempre a fase $\phi_k$ do índice **positivo** $k = +1$: $A_1 = 2\cdot 1 = 2$, $\omega_1 = \frac{\pi}{4}$, $\phi_1 = +\frac{\pi}{2}$ — o $k = -1$ já está embutido no fator $2$!)*
+>    - **Par $k = \pm 5$:** $A_5 = 2\cdot 2 = 4$, $\;\omega_5 = 5\cdot\frac{\pi}{4} = \frac{5\pi}{4}$, $\;\phi_5 = 0$:
 >      $$2e^{j\frac{5\pi}{4}t} + 2e^{-j\frac{5\pi}{4}t} = 4\cos\!\left(\frac{5\pi}{4}t\right)$$
 > 4. **Somar os dois termos:**
 >    $$x(t) = 2\cos\!\left(\frac{\pi}{4}t + \frac{\pi}{2}\right) + 4\cos\!\left(\frac{5\pi}{4}t\right)$$
