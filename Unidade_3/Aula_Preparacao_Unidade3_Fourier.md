@@ -30,8 +30,9 @@ Olhe como a prova antiga e a lista conversam diretamente:
 | **Lista 3 Q5** (*Oppenheim 3.4*) | Onda quadrada: calcular $a_k$ pela integral de análise | **TIPO 5** |
 | **Lista 3 Q6** (*Oppenheim 3.38*) | Calcular a resposta em frequência $H(e^{j\Omega})$ de $h[n]$ com 5 amostras | **TIPO 6B** |
 | **Lista 3 Q7** (*Oppenheim 6.1*) | Sistema LIT com entrada $\cos(\omega_0 t + \phi_0)$: achar ganho $A$ e atraso $t_0$ | **TIPO 7** |
+| **Lista 3 Q8 (NOVA — falada em sala!)** | Mostrar que convolução discreta $y[n] = x[n] \ast h[n]$ equivale ao produto $Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$ | **TIPO 8** (Altíssima chance na prova!) |
 
-> **Observação de ouro:** A prova antiga inteira (10,0 pontos) foi literalmente formada pelas **Questões 3 e 4 da 3ª Lista**! Dominar os Tipos 1 e 2 já garante a base central da prova, e dominar os Tipos 3 a 7 te blinda contra qualquer variação que o professor puxar da lista.
+> **Observação de ouro:** A prova antiga inteira (10,0 pontos) foi literalmente formada pelas **Questões 3 e 4 da 3ª Lista**, e o professor acabou de acrescentar a **Questão 8** avisando que é pertinente ao que foi falado em sala! Dominar os **Tipos 1, 2 e 8** te dá a espinha dorsal da prova, e dominar os Tipos 3 a 7 te blinda contra qualquer variação da lista.
 
 ---
 
@@ -806,6 +807,61 @@ Logo:
 
 ---
 
+## TIPO 8 — Demonstração: Convolução Discreta Vira Produto na DTFT (Q8 da 3ª Lista — NOVA!)
+**Cai em:** *Lista 3 Q8 (acrescentada pelo professor como assunto de sala de aula — altíssima chance na prova!)*.
+
+> **Enunciado exato da Lista 3 (Q8):**
+> *Mostre que a resposta de um sistema dada pela convolução, $y[n] = x[n] \ast h[n]$, equivale ao produto das respectivas Transformadas de Fourier de Tempo Discreto (DTFT), $Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$.*
+
+### Por que essa demonstração existe? (Intuição em 2 linhas)
+Na **Unidade 2** (domínio do tempo), achar a saída de um sistema LIT exigia fazer a soma de convolução $y[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n-k]$. Na **Unidade 3** (domínio da frequência), essa propriedade prova que basta **multiplicar** a DTFT da entrada pela resposta em frequência do sistema: $Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$.
+
+### Mapa mental de 5 passos (para nunca dar branco na prova!)
+> **1. Definição da DTFT** $\longrightarrow$ **2. Substituir convolução** $\longrightarrow$ **3. Trocar ordem dos $\sum$ e puxar $x[k]$** $\longrightarrow$ **4. Trocar $m = n - k$ ($n = m + k$)** $\longrightarrow$ **5. Quebrar a exponencial e separar os 2 somatórios!**
+
+### Passo a Passo Completo (Em Câmera Lenta — Copie Esse Esqueleto na Prova!)
+
+**Passo 1 — Começar pela definição da DTFT da saída $y[n]$:**
+$$Y(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty} y[n]\,e^{-j\Omega n}$$
+
+**Passo 2 — Substituir $y[n]$ pela definição da soma de convolução:**
+Lembrando da Unidade 2 que $y[n] = x[n] \ast h[n] = \displaystyle\sum_{k=-\infty}^{+\infty} x[k]\,h[n - k]$, jogamos essa expressão no lugar de $y[n]$:
+$$Y(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty} \left(\sum_{k=-\infty}^{+\infty} x[k]\,h[n - k]\right) e^{-j\Omega n}$$
+
+**Passo 3 — Trocar a ordem dos somatórios e puxar $x[k]$ para fora do somatório em $n$:**
+- Primeiro, colocamos o somatório de $k$ do lado de fora e o somatório de $n$ do lado de dentro.
+- **Por que podemos puxar $x[k]$ para fora do somatório em $n$?** Porque no somatório interno a única variável que muda é **$n$**; logo, $x[k]$ **não depende de $n$** e se comporta como uma constante multiplicando todos os termos!
+$$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k] \left(\sum_{n=-\infty}^{+\infty} h[n - k]\,e^{-j\Omega n}\right)$$
+
+**Passo 4 — Fazer a troca de variável $m = n - k$ no somatório interno:**
+Queremos que dentro de $h[\,\cdot\,]$ apareça apenas uma letra simples ($h[m]$) em vez de $h[n - k]$:
+- Definimos: **$m = n - k$**.
+- Isolando $n$ (passa $-k$ somando para o outro lado): **$n = m + k$**.
+- **O que acontece com os limites do somatório?** Dentro do somatório interno, $k$ é um número inteiro fixo. Quando $n$ percorre todos os inteiros de $-\infty$ até $+\infty$, $m = n - k$ também percorre **todos os inteiros de $-\infty$ até $+\infty$** *(somar ou subtrair um número finito de $\pm\infty$ continua sendo $\pm\infty$!)*.
+
+Substituindo $n - k = m$ e $n = m + k$ dentro do somatório interno:
+$$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k] \left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
+
+**Passo 5 — Quebrar a exponencial e separar os dois somatórios independentes:**
+Usamos a regra de potências $e^{A + B} = e^{A}\cdot e^{B}$ no expoente $-j\Omega(m + k) = -j\Omega m - j\Omega k$:
+$$e^{-j\Omega(m + k)} = e^{-j\Omega m}\cdot e^{-j\Omega k}$$
+Agora repare: **$e^{-j\Omega k}$ não depende de $m$!** Logo, aos olhos do somatório em $m$, ele também é constante e pode **sair para fora**, indo morar ao lado de $x[k]$:
+$$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\,e^{-j\Omega k} \left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega m}\right)$$
+Como o somatório entre parênteses em $m$ não depende de $k$ (ele já é um número/função que depende só de $\Omega$), o produto se separa completamente:
+$$Y(e^{j\Omega}) = \underbrace{\left(\sum_{k=-\infty}^{+\infty} x[k]\,e^{-j\Omega k}\right)}_{=\,X(e^{j\Omega})} \cdot \underbrace{\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega m}\right)}_{=\,H(e^{j\Omega})}$$
+*(Lembre da regra da variável muda: não importa se o contador do somatório se chama $n$, $k$ ou $m$ — $\sum_k x[k]e^{-j\Omega k}$ é a própria definição de $X(e^{j\Omega})$, e $\sum_m h[m]e^{-j\Omega m}$ é a própria definição de $H(e^{j\Omega})$!)*
+
+Portanto:
+$$\boxed{Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})} \qquad \text{(C.Q.D.)}$$
+
+> **Bônus de Blindagem — E se na prova o professor pedir a versão em Tempo Contínuo (CTFT)?**
+> São **exatamente os mesmos 5 passos**, trocando $\sum \to \int$, $n \to t$, $k \to \tau$, $m = t - \tau$ (com $t = m + \tau$ e $dt = dm$) e $\Omega \to \omega$:
+> $$Y(j\omega) = \int_{-\infty}^{\infty}\left(\int_{-\infty}^{\infty} x(\tau)\,h(t-\tau)\,d\tau\right)e^{-j\omega t}\,dt = \int_{-\infty}^{\infty} x(\tau)\left(\int_{-\infty}^{\infty} h(t-\tau)\,e^{-j\omega t}\,dt\right)d\tau$$
+> Com $m = t - \tau$ ($t = m + \tau$, $dt = dm$):
+> $$Y(j\omega) = \underbrace{\left(\int_{-\infty}^{\infty} x(\tau)\,e^{-j\omega\tau}\,d\tau\right)}_{X(j\omega)}\cdot\underbrace{\left(\int_{-\infty}^{\infty} h(m)\,e^{-j\omega m}\,dm\right)}_{H(j\omega)} = X(j\omega)\cdot H(j\omega)$$
+
+---
+
 # MÓDULO 3 — Cola de Bolso Final (Revise 10 min Antes da Prova!)
 
 ## Quadro-Resumo de Todas as Fórmulas
@@ -824,6 +880,7 @@ Logo:
 | Macete da Metade do Expoente | $1 - e^{-j\theta} = e^{-j\theta/2} \cdot 2j\operatorname{sen}(\theta/2)$ |
 | Euler (as 3 essenciais) | $e^{j\theta} + e^{-j\theta} = 2\cos\theta$; $\; e^{j\theta} - e^{-j\theta} = 2j\operatorname{sen}\theta$; $\; e^{-j\theta} - e^{j\theta} = -2j\operatorname{sen}\theta$ |
 | Entrada cosseno em sistema LIT real | $y(t) = \lvert H(j\omega_0)\rvert \cos\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big) \implies A = \lvert H\rvert$, $t_0 = -\dfrac{\measuredangle H}{\omega_0}$ |
+| Propriedade da Convolução (DTFT e CTFT) | $y[n] = x[n] \ast h[n] \iff Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$ *(troca $m = n - k$)*; $\; y(t) = x(t) \ast h(t) \iff Y(j\omega) = X(j\omega)\cdot H(j\omega)$ |
 
 ---
 
@@ -849,3 +906,4 @@ Para fixar de verdade (sem só ler!), pegue uma folha em branco e faça nessa or
 3. **Treino 3 (10 min):** Faça os **Exs. 3.1, 3.21 e 3.3** seguidos (são rápidos e treinam muito Euler e forma polar).
 4. **Treino 4 (15 min):** Faça o **Tipo 6A** (Lista 3 Q2 — PG + metade do expoente + gráficos) e o **Ex. 3.4** (integral por partes da onda quadrada).
 5. **Treino 5 (10 min):** Faça o **Ex. 3.38** (5 amostras) e o **Ex. 6.1** (cosseno no sistema LIT).
+6. **Treino 6 (5 min — NOVO!):** Reproduza de cabeça os **5 passos do Tipo 8** (Lista 3 Q8: provar $y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$ usando $m = n - k$). É rápido e pode valer muitos pontos!

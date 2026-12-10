@@ -19,7 +19,7 @@ status: em-estudo
 > Este guia foi montado para você estudar **do zero**, decorar os passos mecânicos quando bater o branco na prova e checar suas contas com macetes.
 >
 > - **Os blocos recolhidos** (`De onde saiu isso?`) podem ficar fechados na revisão rápida — clique neles sempre que bater a dúvida *"mas por que isso é verdade?"*.
-> - **Na tabela Raio-X abaixo**, os nomes em **Tipo 1 a Tipo 7** são **links internos**: clique neles para pular direto para a receita da questão.
+> - **Na tabela Raio-X abaixo**, os nomes em **Tipo 1 a Tipo 8** são **links internos**: clique neles para pular direto para a receita da questão.
 > - **No final**, há um **Roteiro de Treino com checkboxes** (`- [ ]`) para você ir marcando o que já refez no papel.
 
 ---
@@ -36,9 +36,10 @@ status: em-estudo
 | **Lista 3 Q5** (*Oppenheim 3.4*) | Onda quadrada: calcular $a_k$ pela integral de análise | [[#TIPO 5 — Calcular Coeficientes pela Integral de Análise (Sinal por Partes)\|TIPO 5]] |
 | **Lista 3 Q6** (*Oppenheim 3.38*) | Calcular a resposta em frequência $H(e^{j\Omega})$ de $h[n]$ com 5 amostras | [[#TIPO 6B — Resposta Impulsiva com Poucas Amostras (Abrir Somatório + Pares)\|TIPO 6B]] |
 | **Lista 3 Q7** (*Oppenheim 6.1*) | Sistema LIT com entrada $\cos(\omega_0 t + \phi_0)$: achar ganho $A$ e atraso $t_0$ | [[#TIPO 7 — Sistema LIT Real com Entrada Cosseno (Ganho e Atraso)\|TIPO 7]] |
+| **Lista 3 Q8 (NOVA — falada em sala!)** | Mostrar que convolução discreta $y[n] = x[n] \ast h[n]$ equivale ao produto $Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$ | [[#TIPO 8 — Demonstração: Convolução Discreta Vira Produto na DTFT (Q8 da Lista 3)\|TIPO 8 (Altíssima chance na prova!)]] |
 
 > [!important] Observação de Ouro
-> ==A prova antiga inteira (10,0 pontos) foi literalmente formada pelas **Questões 3 e 4 da 3ª Lista**!== Dominar os **Tipos 1 e 2** já garante a base central da prova, e dominar os **Tipos 3 a 7** te blinda contra qualquer variação que o professor puxar da lista.
+> ==A prova antiga inteira (10,0 pontos) foi literalmente formada pelas **Questões 3 e 4 da 3ª Lista**, e o professor acabou de acrescentar a **Questão 8** avisando que é pertinente ao que foi falado em sala!== Dominar os **Tipos 1, 2 e 8** te dá a espinha dorsal da prova, e dominar os **Tipos 3 a 7** te blinda contra qualquer variação que o professor puxar da lista.
 
 ### Navegação Rápida
 - [[#MÓDULO 0 — Tradutor de Símbolos e Kit de Sobrevivência]]
@@ -709,6 +710,52 @@ N |            _
 
 ---
 
+## TIPO 8 — Demonstração: Convolução Discreta Vira Produto na DTFT (Q8 da Lista 3)
+
+**Cai em:** ==Lista 3 Q8 (acrescentada pelo professor como assunto de sala de aula — altíssima chance na prova!)==.
+
+> [!quote] Enunciado Exato (Lista 3 — Questão 8)
+> *Mostre que a resposta de um sistema dada pela convolução, $y[n] = x[n] \ast h[n]$, equivale ao produto das respectivas Transformadas de Fourier de Tempo Discreto (DTFT), $Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$.*
+
+> [!tip] Mapa Mental de 5 Passos (para nunca dar branco na prova!)
+> **1. Definição da DTFT** $\longrightarrow$ **2. Substituir convolução** $\longrightarrow$ **3. Trocar ordem dos $\sum$ e puxar $x[k]$** $\longrightarrow$ **4. Trocar $m = n - k$ ($n = m + k$)** $\longrightarrow$ **5. Quebrar a exponencial e separar os 2 somatórios!**
+
+### Passo a Passo Completo (Em Câmera Lenta — Copie Esse Esqueleto na Prova!)
+
+1. **Começar pela definição da DTFT da saída $y[n]$:**
+   $$Y(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty} y[n]\,e^{-j\Omega n}$$
+2. **Substituir $y[n]$ pela definição da soma de convolução** ($y[n] = x[n] \ast h[n] = \sum_{k=-\infty}^{+\infty} x[k]\,h[n - k]$):
+   $$Y(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty} \left(\sum_{k=-\infty}^{+\infty} x[k]\,h[n - k]\right) e^{-j\Omega n}$$
+3. **Trocar a ordem dos somatórios e puxar $x[k]$ para fora do somatório em $n$:**
+   - No somatório de dentro, a variável é **$n$**. Como $x[k]$ **não depende de $n$**, ele se comporta como uma constante e sai para fora do parêntese!
+   $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k] \left(\sum_{n=-\infty}^{+\infty} h[n - k]\,e^{-j\Omega n}\right)$$
+4. **Fazer a troca de variável $m = n - k$ no somatório interno:**
+   - Queremos limpar o argumento de $h[n - k]$ para ficar só $h[m]$, então definimos **$m = n - k$**.
+   - Isolando $n$: **$n = m + k$**.
+   - **Limites:** com $k$ fixo, quando $n$ percorre todos os inteiros de $-\infty$ até $+\infty$, $m = n - k$ também percorre **todos os inteiros de $-\infty$ até $+\infty$**!
+   - Substituindo $n - k = m$ e $n = m + k$:
+   $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k] \left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
+5. **Quebrar a exponencial e separar os dois somatórios:**
+   - Pela propriedade de potências ($e^{A+B} = e^{A}\cdot e^{B}$): $e^{-j\Omega(m + k)} = e^{-j\Omega m}\cdot e^{-j\Omega k}$.
+   - Como **$e^{-j\Omega k}$ não depende de $m$**, ele sai para fora do somatório em $m$ e vai ficar ao lado de $x[k]$:
+   $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\,e^{-j\Omega k} \left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega m}\right)$$
+   - Como o somatório entre parênteses depende só de $\Omega$ (não tem $k$ dentro dele!), os dois somatórios se separam em um produto:
+   $$Y(e^{j\Omega}) = \underbrace{\left(\sum_{k=-\infty}^{+\infty} x[k]\,e^{-j\Omega k}\right)}_{=\,X(e^{j\Omega})} \cdot \underbrace{\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega m}\right)}_{=\,H(e^{j\Omega})}$$
+
+> [!question]- Por que $\sum_k x[k]e^{-j\Omega k}$ é $X(e^{j\Omega})$ se na definição original a letra era $n$?
+> Porque a letra do somatório é uma **variável muda** (como o `i` de um `for`-loop em programação): somar $x[n]e^{-j\Omega n}$ de $-\infty$ a $+\infty$ produz exatamente o mesmo resultado que somar $x[k]e^{-j\Omega k}$ ou $x[m]e^{-j\Omega m}$ de $-\infty$ a $+\infty$!
+
+> [!success] Conclusão Final (Lista 3 — Q8)
+> $$\boxed{Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})} \qquad \text{(C.Q.D.)}$$
+
+> [!example]- Bônus de Blindagem — Versão em Tempo Contínuo (CTFT: $y(t) = x(t) \ast h(t) \implies Y(j\omega) = X(j\omega)\cdot H(j\omega)$)
+> São **exatamente os mesmos 5 passos**, trocando $\sum \to \int$, $n \to t$, $k \to \tau$, $m = t - \tau$ ($t = m + \tau$, $dt = dm$) e $\Omega \to \omega$:
+> $$Y(j\omega) = \int_{-\infty}^{\infty}\left(\int_{-\infty}^{\infty} x(\tau)\,h(t-\tau)\,d\tau\right)e^{-j\omega t}\,dt = \int_{-\infty}^{\infty} x(\tau)\left(\int_{-\infty}^{\infty} h(t-\tau)\,e^{-j\omega t}\,dt\right)d\tau$$
+> Fazendo $m = t - \tau$ ($t = m + \tau$, $dt = dm$, limites continuam de $-\infty$ a $+\infty$):
+> $$Y(j\omega) = \underbrace{\left(\int_{-\infty}^{\infty} x(\tau)\,e^{-j\omega\tau}\,d\tau\right)}_{X(j\omega)}\cdot\underbrace{\left(\int_{-\infty}^{\infty} h(m)\,e^{-j\omega m}\,dm\right)}_{H(j\omega)} = X(j\omega)\cdot H(j\omega)$$
+
+---
+
 # MÓDULO 3 — Cola de Bolso Final (Revise 10 min Antes da Prova!)
 
 ## Quadro-Resumo de Todas as Fórmulas
@@ -727,6 +774,7 @@ N |            _
 | Macete da Metade do Expoente | $1 - e^{-j\theta} = e^{-j\theta/2} \cdot 2j\operatorname{sen}(\theta/2)$ |
 | Euler (as 3 essenciais) | $e^{j\theta} + e^{-j\theta} = 2\cos\theta$; $\; e^{j\theta} - e^{-j\theta} = 2j\operatorname{sen}\theta$; $\; e^{-j\theta} - e^{j\theta} = -2j\operatorname{sen}\theta$ |
 | Entrada cosseno em sistema LIT real | $y(t) = \lvert H(j\omega_0)\rvert \cos\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big) \implies A = \lvert H\rvert$, $t_0 = -\dfrac{\measuredangle H}{\omega_0}$ |
+| Propriedade da Convolução (DTFT e CTFT) | $y[n] = x[n] \ast h[n] \iff Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$ *(troca $m = n - k$)*; $\; y(t) = x(t) \ast h(t) \iff Y(j\omega) = X(j\omega)\cdot H(j\omega)$ |
 
 ---
 
@@ -750,3 +798,4 @@ N |            _
 - [ ] **Treino 3 (10 min):** Resolver **Exs. 3.1, 3.21 e 3.3** seguidos (treino rápido de Euler + Rosa dos Ventos).
 - [ ] **Treino 4 (15 min):** Resolver o **Tipo 6A** (Lista Q2: PG + metade do expoente + gráficos) e o **Ex. 3.4** (onda quadrada).
 - [ ] **Treino 5 (10 min):** Resolver o **Ex. 3.38** (5 amostras) e o **Ex. 6.1** (cosseno no sistema LIT).
+- [ ] **Treino 6 (5 min — NOVO!):** Reproduzir de cabeça os **5 passos do Tipo 8** (Lista 3 Q8: provar $y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$ com $m = n - k$).

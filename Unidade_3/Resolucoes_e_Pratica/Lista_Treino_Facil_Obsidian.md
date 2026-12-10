@@ -36,7 +36,7 @@ status: em-pratica
 | [[#Bloco 3 — Simetria Conjugada e Peças da Demonstração\|Bloco 3 (Q8–Q10)]] | Provar $a_{-k}=a_k^*$ + fechar par conjugado em cosseno | **Prova Antiga — Q1 (4,5 pts)** e **Lista 3 — Q4** |
 | [[#Bloco 4 — Integrais Diretas de Transformada e Série de Fourier\|Bloco 4 (Q11–Q14)]] | Integrar $e^{-j\alpha t}$, tratar $\alpha = 0$, pulso e onda quadrada | **Prova Antiga — Q2 (5,5 pts)**, **Lista 3 — Q3** e **Ex. 3.4** |
 | [[#Bloco 5 — Resposta em Frequência Discreta (Poucas Amostras e PG)\|Bloco 5 (Q15–Q17)]] | Abrir soma em $\cos$/$\operatorname{sen}$ + PG finita e metade do expoente | **Lista 3 — Q2** e **Lista 3 — Q6** (*Ex. 3.38*) |
-| [[#Bloco 6 — Sistemas LIT com Entrada Senoidal e Periódica\|Bloco 6 (Q18–Q20)]] | Autofunção, ganho $A = \lvert H\rvert$ e atraso $t_0 = -\measuredangle H/\omega_0$ | **Lista 3 — Q7** (*Oppenheim Ex. 6.1*) |
+| [[#Bloco 6 — Sistemas LIT com Entrada Senoidal e Periódica\|Bloco 6 (Q18–Q20B)]] | Autofunção, ganho $A = \lvert H\rvert$, atraso $t_0$ e **demonstração da convolução na DTFT** | **Lista 3 — Q7** (*Ex. 6.1*) e **Lista 3 — Q8 (NOVA!)** |
 | [[#Bloco 7 — Esboço Mecânico de Gráficos de Magnitude e Fase\|Bloco 7 (Q21–Q25)]] | **Desenhar Magnitude e Fase** (hastes, rebatimento e saltos de $\pi$) | **Prova Antiga — Q2 / Lista 3 — Q3** e **Lista 3 — Q2** |
 
 ---
@@ -311,7 +311,7 @@ Seja $x(t) = \displaystyle\sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$ um si
 
 ---
 
-- [ ] **Questão 10** *(Oppenheim 2ª ed., Cap. 3, Seção 3.3, Eq. 3.31, pág. 111 — 2ª Metade da Q1 da Prova)*  
+- [x] **Questão 10** *(Oppenheim 2ª ed., Cap. 3, Seção 3.3, Eq. 3.31, pág. 111 — 2ª Metade da Q1 da Prova)*  
 Considere um par harmônico conjugado $p_k(t) = a_k e^{jk\omega_0 t} + a_k^* e^{-jk\omega_0 t}$ ($k \ge 1$).
 - **(a)** Substitua $a_k = \lvert a_k\rvert e^{j\theta_k}$ e mostre por Euler que $p_k(t) = 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$.
 - **(b)** Quebre $\sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$ em $k = 0$, $k \ge 1$ e $k \le -1$ e junte com a Q9 para fechar a demonstração completa da prova!
@@ -508,7 +508,7 @@ Torne o pulso da Questão 12 ($x(t) = 1$ para $\lvert t\rvert < 1$) **periódico
 
 ---
 
-- [ ] **Questão 14** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.13 [etapa da série], pág. 150)*  
+- [x] **Questão 14** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.13 [etapa da série], pág. 150)*  
 Use a integral de análise para calcular $a_k$ ($a_0$, $k$ par e $k$ ímpar) da onda quadrada de período $T_0 = 8$:
 $$x(t) = \begin{cases} 1, & 0 \le t < 4 \\ -1, & 4 \le t < 8 \end{cases}$$
 
@@ -551,12 +551,20 @@ $$x(t) = \begin{cases} 1, & 0 \le t < 4 \\ -1, & 4 \le t < 8 \end{cases}$$
 # Bloco 5 — Resposta em Frequência Discreta (Poucas Amostras e PG)
 
 > [!tip] Caixa de Ferramentas Mecânicas (Bloco 5)
-> - $H(e^{j\Omega}) = \displaystyle\sum_{n=-\infty}^{\infty} h[n]e^{-j\Omega n}$ *(atenção: quando $n < 0$, o expoente $-j\Omega n$ fica **positivo**!)*
-> - **PG + Metade do Expoente:** $\displaystyle\sum_{n=0}^{N-1} r^n = \dfrac{1 - r^N}{1 - r}$ $\quad$ e $\quad$ $1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\operatorname{sen}\left(\dfrac{\theta}{2}\right)$.
+> - **DTFT vs. Resposta em Frequência (mesma fórmula, só muda a letra!):**
+>   - Sinal $x[n] \longrightarrow$ **DTFT:** $X(e^{j\Omega}) = \displaystyle\sum_{n=-\infty}^{\infty} x[n]e^{-j\Omega n}$
+>   - Sistema $h[n] \longrightarrow$ **Resposta em Frequência:** $H(e^{j\Omega}) = \displaystyle\sum_{n=-\infty}^{\infty} h[n]e^{-j\Omega n}$
+>   - *(Atenção: quando $n < 0$, o expoente $-j\Omega n$ fica **positivo**! E toda DTFT é **periódica em $\Omega$ com período $2\pi$**.)*
+> - **PG Finita (começando em $n = 0$ OU em qualquer $n = a$!):**
+>   $$\sum_{n=0}^{N-1} r^n = \frac{1 - r^N}{1 - r} \qquad\text{e, no caso geral:}\qquad \sum_{n=a}^{b} r^n = r^a\cdot\frac{1 - r^N}{1 - r} \qquad (r \ne 1)$$
+>   - **$r^a$** = **primeiro termo** da soma *(quando começa em $a = 0$, $r^0 = 1$ e vira a fórmula curta!)*.
+>   - **$N = b - a + 1$** = **quantidade de termos** *(ex.: de $n = 2$ até $n = 5$ são $5 - 2 + 1 = 4$ termos — não confundir com período!)*.
+>   - **Caso $r = 1$ ($\Omega = 0$):** a fórmula da PG dá $0/0$! Volte ao somatório original com $e^{0} = 1$ e apenas some as amostras: $H(e^{j0}) = \sum h[n]$.
+> - **Macete da Metade do Expoente:** $1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\operatorname{sen}\!\left(\dfrac{\theta}{2}\right)$.
 
 ---
 
-- [ ] **Questão 15** *(Oppenheim 2ª ed., Cap. 5, Prob. 5.2(a,b), pág. 231 — Gabarito Oficial pág. 556)*  
+- [x] **Questão 15** *(Oppenheim 2ª ed., Cap. 5, Prob. 5.2(a,b), pág. 231 — Gabarito Oficial pág. 556)*  
 Calcule pela definição $X(e^{j\Omega})$ e a magnitude $\lvert X(e^{j\Omega})\rvert$ para:
 - **(a)** $x_1[n] = \delta[n - 1] + \delta[n + 1]$
 - **(b)** $x_2[n] = \delta[n + 2] - \delta[n - 2]$
@@ -571,7 +579,7 @@ Calcule pela definição $X(e^{j\Omega})$ e a magnitude $\lvert X(e^{j\Omega})\r
 
 ---
 
-- [ ] **Questão 16** *(Oppenheim 2ª ed., Cap. 3, Seção 3.9.2 & Haykin Prob. 3.52(f) reduzido, pág. 254)*  
+- [x] **Questão 16** *(Oppenheim 2ª ed., Cap. 3, Seção 3.9.2 & Haykin Prob. 3.52(f) reduzido, pág. 254)*  
 Calcule $H(e^{j\Omega})$ abrindo o somatório e agrupando pares simétricos para:
 - **(a)** $h_a[n] = 1$ para $-1 \le n \le 1$ (e $0$ fora).
 - **(b)** $h_b[-2] = 1$, $h_b[-1] = 1$, $h_b[0] = 0$, $h_b[1] = -1$, $h_b[2] = -1$ (e $0$ fora).
@@ -586,7 +594,7 @@ Calcule $H(e^{j\Omega})$ abrindo o somatório e agrupando pares simétricos para
 
 ---
 
-- [ ] **Questão 17** *(Oppenheim 2ª ed., Cap. 5, Prob. 5.21(a), pág. 233 — adaptado com etapa inicial em $n = 0$)*  
+- [x] **Questão 17** *(Oppenheim 2ª ed., Cap. 5, Prob. 5.21(a), pág. 233 — adaptado com etapa inicial em $n = 0$)*  
 Considere $h_1[n] = 1$ para $0 \le n \le 3$ ($0$ fora, ou seja, $N = 4$).
 - **(a)** Calcule $H_1(e^{j0})$.
 - **(b)** Use soma de PG finita + metade do expoente para escrever $H_1(e^{j\Omega})$ na forma $e^{-j\alpha\Omega}\dfrac{\operatorname{sen}(\cdot)}{\operatorname{sen}(\cdot)}$.
@@ -603,7 +611,9 @@ Considere $h_1[n] = 1$ para $0 \le n \le 3$ ($0$ fora, ou seja, $N = 4$).
 > - **(a)** $H_1(e^{j0}) = \sum_{n=0}^{3} 1 = 4$.
 > - **(b)** $\sum_{n=0}^{3} (e^{-j\Omega})^n = \frac{1 - e^{-j4\Omega}}{1 - e^{-j\Omega}} = \frac{e^{-j2\Omega}\cdot 2j\operatorname{sen}(2\Omega)}{e^{-j\Omega/2}\cdot 2j\operatorname{sen}(\Omega/2)} = e^{-j\frac{3}{2}\Omega}\frac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$.
 > - **(c)** Zeros: $2\Omega = m\pi \implies \Omega = \pm\frac{\pi}{2}, \pm\pi$. Inclinação da fase: $-\frac{3}{2}$.
-> - **(d)** Fatorando $e^{-j2\Omega}$: $X(e^{j\Omega}) = e^{-j2\Omega}H_1(e^{j\Omega}) = e^{-j\frac{7}{2}\Omega}\frac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$.
+> - **(d)** Pela **PG geral** ($a = 2$, $b = 5$, $N = 5 - 2 + 1 = 4$, $r = e^{-j\Omega}$, primeiro termo $r^2 = e^{-j2\Omega}$):
+>   $$X(e^{j\Omega}) = \sum_{n=2}^{5} (e^{-j\Omega})^n = e^{-j2\Omega}\cdot\frac{1 - e^{-j4\Omega}}{1 - e^{-j\Omega}} = e^{-j2\Omega}\cdot\underbrace{e^{-j\frac{3}{2}\Omega}\frac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}}_{H_1(e^{j\Omega})\text{ da 17(b)}} = e^{-j\frac{7}{2}\Omega}\frac{\operatorname{sen}(2\Omega)}{\operatorname{sen}(\Omega/2)}$$
+>   *(Somando os expoentes: $-2 - \frac{3}{2} = -\frac{7}{2}$! Também sai em 1 linha pela propriedade de deslocamento: $x[n] = h_1[n - 2] \implies X(e^{j\Omega}) = e^{-j2\Omega}H_1(e^{j\Omega})$.)*
 
 > [!important] Hora do Teste Sem Consulta!
 > Vá agora resolver a **Questão 6 (Ex. 3.38)** e a **Questão 2 ($N$ genérico)** da **3ª Lista**!
@@ -613,13 +623,17 @@ Considere $h_1[n] = 1$ para $0 \le n \le 3$ ($0$ fora, ou seja, $N = 4$).
 # Bloco 6 — Sistemas LIT com Entrada Senoidal e Periódica
 
 > [!tip] Caixa de Ferramentas Mecânicas (Bloco 6)
-> - Entrada cosseno em sistema LIT real: $y(t) = \lvert H(j\omega_0)\rvert\cos\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)$.
-> - Forma $A\,x(t - t_0)$: $\boxed{A = \lvert H(j\omega_0)\rvert}$ e $\boxed{t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0}}$.
-> - Entrada periódica: $\boxed{b_k = a_k\cdot H(jk\omega_0)}$.
+> - **Como funciona um sistema LIT com entrada senoidal (intuição):** quando entra um cosseno $\cos(\omega_0 t + \phi_0)$ num sistema LIT real, a saída é o **mesmo cosseno na mesma frequência $\omega_0$** — o sistema só **multiplica a amplitude** por $\lvert H(j\omega_0)\rvert$ e **soma na fase** o ângulo $\measuredangle H(j\omega_0)$:
+>   $$y(t) = \lvert H(j\omega_0)\rvert\cos\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)$$
+> - **Achar $H(j\omega)$ a partir de uma EDO (autofunção):** substitua $x(t) = e^{j\omega t}$, $y(t) = H(j\omega)e^{j\omega t}$ e $\dfrac{dy}{dt} = j\omega\,H(j\omega)e^{j\omega t}$ *(em $t$, $H(j\omega)$ é constante, então derivar só desce um $j\omega$!)*, corte $e^{j\omega t}$ e isole $H(j\omega)$.
+> - **Converter $a + bj$ para polar $r\,e^{j\theta}$ (para ler módulo e fase):** $r = \sqrt{a^2 + b^2}$, $\theta = \operatorname{arctg}(b/a)$ *(1º quadrante)* e $\dfrac{1}{r\,e^{+j\theta}} = \dfrac{1}{r}\,e^{-j\theta}$.
+> - **Forma $A\,x(t - t_0)$:** $\boxed{A = \lvert H(j\omega_0)\rvert}$ e $\boxed{t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0}}$.
+> - **Entrada periódica (série $a_k$):** a saída tem coeficientes $\boxed{b_k = a_k\cdot H(jk\omega_0)}$.
+> - **Propriedade da Convolução na DTFT (Q8 da Lista 3 — NOVA!):** $y[n] = x[n] \ast h[n] \iff Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$ *(esqueleto de 5 passos: Definição DTFT $\to$ Soma de convolução $\to$ Troca ordem dos $\sum$ e puxa $x[k]$ $\to$ Troca $m = n - k$ $\to$ Quebra $e^{-j\Omega(m+k)}$ e separa os dois somatórios!)*.
 
 ---
 
-- [ ] **Questão 18** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.19(a,b,c), pág. 151 — Gabarito Oficial pág. 554)*  
+- [x] **Questão 18** *(Oppenheim 2ª ed., Cap. 3, Prob. 3.19(a,b,c), pág. 151 — Gabarito Oficial pág. 554)*  
 Um sistema LIT causal satisfaz $\dfrac{dy(t)}{dt} + y(t) = x(t)$.
 - **(a)** Substitua $x(t) = e^{j\omega t}$ e $y(t) = H(j\omega)e^{j\omega t}$ para obter $H(j\omega)$.
 - **(b)** Determine $y(t)$ para $x(t) = \cos(t)$.
@@ -631,9 +645,41 @@ Um sistema LIT causal satisfaz $\dfrac{dy(t)}{dt} + y(t) = x(t)$.
 > - **(c)** $A = \dfrac{1}{\sqrt{2}}$ e $t_0 = \dfrac{\pi}{4}\text{ s}$.
 
 > [!example]- Ver Resolução Passo a Passo (Q18)
-> - **(a)** $(j\omega + 1)H(j\omega)e^{j\omega t} = e^{j\omega t} \implies H(j\omega) = \frac{1}{1 + j\omega}$.
-> - **(b)** Em $\omega_0 = 1$: $H(j1) = \frac{1}{1 + j} = \frac{1}{\sqrt{2}e^{j\pi/4}} = \frac{1}{\sqrt{2}}e^{-j\pi/4} \implies y(t) = \frac{1}{\sqrt{2}}\cos\left(t - \frac{\pi}{4}\right)$.
-> - **(c)** $A = \lvert H(j1)\rvert = \frac{1}{\sqrt{2}}$ e $t_0 = -\frac{-\pi/4}{1} = \frac{\pi}{4}\text{ s}$.
+> - **(a) Achar $H(j\omega)$ pela EDO $\dfrac{dy(t)}{dt} + y(t) = x(t)$ (4 passos):**
+>   1. **Montar as 3 peças:** $x(t) = e^{j\omega t}$, $\;y(t) = H(j\omega)e^{j\omega t}\;$ e, derivando $y(t)$ em relação a $t$ *(lembre que $H(j\omega)$ não depende de $t$, é constante!)*:
+>      $$\frac{dy(t)}{dt} = H(j\omega)\cdot\frac{d}{dt}\!\left(e^{j\omega t}\right) = j\omega\,H(j\omega)e^{j\omega t}$$
+>   2. **Substituir as 3 peças na EDO:**
+>      $$j\omega\,H(j\omega)e^{j\omega t} + H(j\omega)e^{j\omega t} = e^{j\omega t}$$
+>   3. **Cortar $e^{j\omega t}$ dos dois lados** *(como $e^{j\omega t} \ne 0$, dividimos toda a equação por $e^{j\omega t}$)*:
+>      $$j\omega\,H(j\omega) + H(j\omega) = 1$$
+>   4. **Colocar $H(j\omega)$ em evidência e isolar:**
+>      $$H(j\omega)\,(1 + j\omega) = 1 \implies H(j\omega) = \frac{1}{1 + j\omega}$$
+> - **(b) Saída $y(t)$ para $x(t) = \cos(t)$ (5 passos):**
+>   1. **Ler a frequência $\omega_0$ da entrada:** em $\cos(1\cdot t + 0)$, temos **$\omega_0 = 1\text{ rad/s}$** (e $\phi_0 = 0$).
+>   2. **Trocar $\omega$ por $1$ em $H(j\omega)$:** $H(j1) = \dfrac{1}{1 + j\cdot 1} = \dfrac{1}{1 + j}$.
+>   3. **Passar o denominador $1 + j$ para polar $r\,e^{j\theta}$** ($a = 1$, $b = 1$):
+>      - Módulo: $r = \sqrt{1^2 + 1^2} = \sqrt{2}$.
+>      - Ângulo: $\theta = \operatorname{arctg}\!\left(\frac{1}{1}\right) = \operatorname{arctg}(1) = 45^\circ = \dfrac{\pi}{4}$.
+>      - Logo: $1 + j = \sqrt{2}\,e^{+j\pi/4}$.
+>   4. **Subir a exponencial trocando o sinal do expoente** ($\frac{1}{e^{+j\theta}} = e^{-j\theta}$):
+>      $$H(j1) = \frac{1}{\sqrt{2}\,e^{+j\pi/4}} = \frac{1}{\sqrt{2}}\,e^{-j\pi/4} \implies \lvert H(j1)\rvert = \frac{1}{\sqrt{2}} \quad\text{e}\quad \measuredangle H(j1) = -\frac{\pi}{4}$$
+>   5. **Jogar na fórmula da saída senoidal:**
+>      $$y(t) = \lvert H(j1)\rvert\cos\big(1\cdot t + 0 + \measuredangle H(j1)\big) = \frac{1}{\sqrt{2}}\cos\!\left(t - \frac{\pi}{4}\right)$$
+> - **(c) Escrever como $y(t) = A\,x(t - t_0)$ (de onde saem $A$ e $t_0$ sem precisar decorar!):**
+>   - **O que significa $y(t) = A\,x(t - t_0)$?** Significa que a saída é a **mesma onda da entrada $x(t)$**, só que com a altura multiplicada por **$A$** (ganho) e **atrasada no tempo em $t_0$ segundos** (trocar todo $t$ por $t - t_0$).
+>   - **Passo 1 — Montar $A\,x(t - t_0)$ para a entrada $x(t) = \cos(t)$:** trocando $t$ por $(t - t_0)$ dentro do cosseno, temos $x(t - t_0) = \cos(t - t_0)$, logo:
+>     $$A\,x(t - t_0) = A\cos(t - t_0)$$
+>   - **Passo 2 — Comparar peça por peça com a saída que achamos no item (b):**
+>     $$A\cos(t - t_0) \;=\; \frac{1}{\sqrt{2}}\cos\!\left(t - \frac{\pi}{4}\right)$$
+>     - Quem está multiplicando na frente? **$A = \dfrac{1}{\sqrt{2}}$**.
+>     - Quem está sendo subtraído de $t$ lá dentro? $-t_0 = -\dfrac{\pi}{4} \implies$ **$t_0 = +\dfrac{\pi}{4}\text{ s}$**.
+>   - **De onde vêm as fórmulas gerais $A = \lvert H(j\omega_0)\rvert$ e $t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0}$? (Quando $\omega_0 \ne 1$ — isso é exatamente o Ex. 6.1 da Lista 3!):**
+>     Se a entrada for um cosseno qualquer $x(t) = \cos(\omega_0 t + \phi_0)$, ao trocar $t$ por $(t - t_0)$ o $\omega_0$ multiplica os dois termos (distributiva!):
+>     $$A\,x(t - t_0) = A\cos\!\big(\omega_0(t - t_0) + \phi_0\big) = A\cos(\omega_0 t + \phi_0 \underbrace{-\,\omega_0 t_0}_{\text{fase do atraso}})$$
+>     Comparando com a saída do sistema LIT $y(t) = \lvert H(j\omega_0)\rvert\cos(\omega_0 t + \phi_0 \underbrace{+\,\measuredangle H(j\omega_0)}_{\text{fase do sistema}})$:
+>     - Na frente do cosseno: **$A = \lvert H(j\omega_0)\rvert$**.
+>     - Dentro do cosseno: $-\omega_0 t_0 = +\measuredangle H(j\omega_0) \implies$ passando $-\omega_0$ dividindo, **$t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0}$**.
+>     - *(Exemplo rápido para fixar o $\div\omega_0$: se $x(t) = \cos(2t)$ e a saída deu $3\cos(2t - \pi)$, colocamos o $2$ em evidência: $2t - \pi = 2\!\left(t - \frac{\pi}{2}\right)$, então o atraso é $t_0 = \frac{\pi}{2}$, e não $\pi$ — exatamente $t_0 = -\frac{-\pi}{2} = +\frac{\pi}{2}$!)*
 
 ---
 
@@ -647,9 +693,31 @@ Um sistema LIT discreto com $h[n]$ real tem fase linear contínua $\measuredangl
 > - **(b)** $y_2[n] = 2\operatorname{sen}\left(\dfrac{7\pi}{2}n - \dfrac{3\pi}{4}\right)$.
 
 > [!example]- Ver Resolução Passo a Passo (Q19)
-> - **(a)** Em $\Omega_0 = \frac{\pi}{2}$: ganho $= 2$ e fase $= -2(\frac{\pi}{2}) = -\pi \implies y_1[n] = 2\cos\left(\frac{\pi}{2}n - \pi\right)$.
-> - **(b)** Como $\frac{7\pi}{2} = 4\pi - \frac{\pi}{2} \equiv -\frac{\pi}{2}\pmod{2\pi}$, a frequência principal é $\Omega_0 = -\frac{\pi}{2}$, onde $\lvert H(e^{-j\pi/2})\rvert = 2$ e fase $= -2(-\frac{\pi}{2}) = +\pi$ (ou, equivalentemente, atraso puro de $n_0 = 2$ amostras):
->   $$y_2[n] = 2x_2[n-2] = 2\operatorname{sen}\left(\frac{7\pi}{2}(n-2) + \frac{\pi}{4}\right) = 2\operatorname{sen}\left(\frac{7\pi}{2}n - 7\pi + \frac{\pi}{4}\right) = 2\operatorname{sen}\left(\frac{7\pi}{2}n - \frac{3\pi}{4}\right)$$
+> - **Antes de começar — traduzindo o enunciado (é o gêmeo discreto da Q18!):**
+>   - **Ganho:** em $\Omega = \pm\frac{\pi}{2}$, o sistema multiplica a amplitude por **$2$** ($\lvert H(e^{\pm j\pi/2})\rvert = 2$, pois $h[n]$ é real e o módulo é par).
+>   - **Fase:** para qualquer frequência $\Omega$ dentro do intervalo principal $[-\pi, +\pi]$, a fase somada ao ângulo é **$-2\Omega$** *(o $\tau(\Omega) = 2$ significa simplesmente **atraso puro de $n_0 = 2$ amostras**!)*.
+>   - **Regra da saída (vale para $\cos$ e para $\operatorname{sen}$):** $y[n] = \lvert H(e^{j\Omega_0})\rvert\cos\!\big(\Omega_0 n + \phi_0 + \measuredangle H(e^{j\Omega_0})\big)$.
+> - **(a) Para $x_1[n] = \cos\!\left(\dfrac{\pi}{2}n\right)$ (3 passos):**
+>   1. **Ler a frequência da entrada:** $\Omega_0 = \dfrac{\pi}{2}$ *(já está dentro de $[-\pi, \pi]$!)*.
+>   2. **Pegar ganho e fase em $\Omega_0 = \frac{\pi}{2}$:**
+>      - Ganho: $\left\lvert H\left(e^{j\pi/2}\right)\right\rvert = 2$ *(dado no enunciado)*.
+>      - Fase: $\measuredangle H\!\left(e^{j\pi/2}\right) = -2\cdot\dfrac{\pi}{2} = -\pi$.
+>   3. **Montar a saída:**
+>      $$y_1[n] = 2\cos\!\left(\frac{\pi}{2}n - \pi\right) = -2\cos\!\left(\frac{\pi}{2}n\right)$$
+>      *(Tirar $\pi = 180^\circ$ de um cosseno apenas inverte o sinal dele!)*
+> - **(b) Para $x_2[n] = \operatorname{sen}\!\left(\dfrac{7\pi}{2}n + \dfrac{\pi}{4}\right)$ (pegadinha: $\frac{7\pi}{2} = 3{,}5\pi$ passou de $\pi$!):**
+>   - **Jeito 1 — Reduzir a frequência tirando voltas de $2\pi$ até cair em $[-\pi, +\pi]$:**
+>     1. Subtraímos $4\pi = \frac{8\pi}{2}$ (2 voltas completas, que não mudam nada no tempo discreto pois $n$ é inteiro!):
+>        $$\frac{7\pi}{2} - \frac{8\pi}{2} = -\frac{\pi}{2} \quad \text{(agora está dentro de } [-\pi, +\pi]\text{!)}$$
+>     2. Avaliamos ganho e fase em $\Omega_0 = -\dfrac{\pi}{2}$:
+>        - Ganho: $\left\lvert H\left(e^{-j\pi/2}\right)\right\rvert = \left\lvert H\left(e^{+j\pi/2}\right)\right\rvert = 2$ *(pois $h[n]$ é real)*.
+>        - Fase: $\measuredangle H\!\left(e^{-j\pi/2}\right) = -2\cdot\left(-\dfrac{\pi}{2}\right) = +\pi$.
+>     3. Montamos a saída somando $+\pi$ no ângulo *(lembrando que $+\pi$ e $-\pi$ são o mesmo giro de $180^\circ$, então $\frac{\pi}{4} + \pi$ equivale a $\frac{\pi}{4} - \pi = -\frac{3\pi}{4}$)*:
+>        $$y_2[n] = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n + \frac{\pi}{4} + \pi\right) = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n - \frac{3\pi}{4}\right)$$
+>   - **Jeito 2 — Atalho físico do atraso puro ($n_0 = 2$ amostras):** como a fase $-2\Omega$ atrasa $2$ amostras e o ganho é $2$, basta fazer $y_2[n] = 2\,x_2[n - 2]$ *(trocar $n$ por $n - 2$)*:
+>     $$y_2[n] = 2\operatorname{sen}\!\left(\frac{7\pi}{2}(n - 2) + \frac{\pi}{4}\right) = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n - 7\pi + \frac{\pi}{4}\right)$$
+>     Como $-7\pi = -6\pi - \pi$ e $-6\pi$ são $3$ voltas completas (somem!), resta $-\pi + \frac{\pi}{4} = -\frac{3\pi}{4}$:
+>     $$y_2[n] = 2\operatorname{sen}\!\left(\frac{7\pi}{2}n - \frac{3\pi}{4}\right)$$
 
 ---
 
@@ -664,8 +732,40 @@ Um filtro passa-baixas ideal tem $H(j\omega) = 1$ para $\lvert\omega\rvert \le 1
 > 2. $b_k = a_k H(j12k)$. Para $\lvert 12k\rvert > 100$, temos $H(j12k) = 0 \implies b_k = 0$.
 > 3. Como $y(t) = x(t)$ exige $b_k = a_k$, concluímos que $a_k = 0$ sempre que $\lvert k\rvert > \frac{100}{12} = 8{,}33\dots \implies \lvert k\rvert > 8$.
 
+---
+
+- [ ] **Questão 20B (Adicionada pelo Professor — Lista 3, Q8!)** *(Oppenheim 2ª ed., Cap. 5, Seção 5.4 — Propriedade da Convolução na DTFT)*  
+Mostre que a resposta de um sistema dada pela convolução, $y[n] = x[n] \ast h[n]$, equivale ao produto das respectivas Transformadas de Fourier de Tempo Discreto (DTFT):
+$$Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$$
+
+> [!success]- Conferir Apenas o Esqueleto Final (Q20B / Lista 3 Q8)
+> 1. $Y(e^{j\Omega}) = \sum_n y[n]e^{-j\Omega n}$
+> 2. Substituir $y[n] = \sum_k x[k]h[n-k]$
+> 3. Inverter os somatórios e puxar $x[k]$: $\sum_k x[k]\left(\sum_n h[n-k]e^{-j\Omega n}\right)$
+> 4. Trocar $m = n - k$ ($n = m + k$, limites $-\infty$ a $+\infty$): $\sum_k x[k]\left(\sum_m h[m]e^{-j\Omega(m+k)}\right)$
+> 5. Quebrar $e^{-j\Omega(m+k)} = e^{-j\Omega m}e^{-j\Omega k}$ e separar: $\left(\sum_k x[k]e^{-j\Omega k}\right)\left(\sum_m h[m]e^{-j\Omega m}\right) = X(e^{j\Omega})\cdot H(e^{j\Omega})$.
+
+> [!example]- Ver Resolução Passo a Passo em Câmera Lenta (Q20B / Lista 3 Q8)
+> - **Passo 1 — Escrever a definição da DTFT da saída $y[n]$:**
+>   $$Y(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty} y[n]\,e^{-j\Omega n}$$
+> - **Passo 2 — Substituir $y[n]$ pela definição da convolução discreta** ($y[n] = x[n] \ast h[n] = \sum_{k=-\infty}^{+\infty} x[k]\,h[n-k]$):
+>   $$Y(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty}\left(\sum_{k=-\infty}^{+\infty} x[k]\,h[n-k]\right)e^{-j\Omega n}$$
+> - **Passo 3 — Trocar a ordem dos somatórios e puxar $x[k]$ para fora do somatório em $n$:**
+>   Como no somatório interno a variável é **$n$**, o termo $x[k]$ **não depende de $n$** (é constante para o somatório em $n$!), então sai para fora:
+>   $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{n=-\infty}^{+\infty} h[n-k]\,e^{-j\Omega n}\right)$$
+> - **Passo 4 — Troca de variável $m = n - k$ no somatório interno:**
+>   - Definimos **$m = n - k$** para deixar $h[m]$ limpinho.
+>   - Isolando $n$: **$n = m + k$**.
+>   - **Limites:** com $k$ fixo, quando $n$ vai de $-\infty$ até $+\infty$, $m = n - k$ também percorre todos os inteiros de $-\infty$ até $+\infty$.
+>   $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega(m+k)}\right)$$
+> - **Passo 5 — Quebrar a exponencial e separar os dois somatórios:**
+>   Usando $e^{-j\Omega(m+k)} = e^{-j\Omega m}\cdot e^{-j\Omega k}$ e puxando $e^{-j\Omega k}$ para fora do somatório em $m$ *(pois não depende de $m$!)*:
+>   $$Y(e^{j\Omega}) = \underbrace{\left(\sum_{k=-\infty}^{+\infty} x[k]\,e^{-j\Omega k}\right)}_{=\,X(e^{j\Omega})}\cdot\underbrace{\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega m}\right)}_{=\,H(e^{j\Omega})} = X(e^{j\Omega})\cdot H(e^{j\Omega}) \qquad \text{(C.Q.D.)}$$
+>   *(A letra do índice — $n$, $k$ ou $m$ — é apenas uma **variável muda** de somatório; portanto os dois parênteses são exatamente as definições de $X(e^{j\Omega})$ e $H(e^{j\Omega})$!)*
+>   - **Bônus (Tempo Contínuo — CTFT):** se cair $y(t) = x(t) \ast h(t) \implies Y(j\omega) = X(j\omega)\cdot H(j\omega)$, são os **mesmos 5 passos**, trocando $\sum \to \int$, $n \to t$, $k \to \tau$, $m = t - \tau$ ($dt = dm$) e $\Omega \to \omega$!
+
 > [!important] Hora do Teste Sem Consulta da Parte Algébrica!
-> Vá agora resolver a **Questão 7 da 3ª Lista (Oppenheim Ex. 6.1)** numa folha em branco!
+> Vá agora resolver numa folha em branco a **Questão 7 (Ex. 6.1)** e a **Questão 8 (Demonstração da Convolução na DTFT)** da **3ª Lista**! Veja também o [[Aula_Preparacao_Unidade3_Fourier_Obsidian#TIPO 8 — Demonstração: Convolução Discreta Vira Produto na DTFT (Q8 da Lista 3)|TIPO 8 no Guia Completo]].
 
 ---
 
