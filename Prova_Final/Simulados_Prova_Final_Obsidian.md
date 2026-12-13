@@ -35,6 +35,134 @@ status: em-pratica
 
 ---
 
+# Guia de Revisão Pré-Simulado — Tudo que Cai nos 5 Simulados (Sem Spoiler!)
+
+> [!tip] Estude esta revisão antes de começar o Simulado 1!
+> Aqui estão reunidas **todas as fórmulas, conceitos, macetes de prova fechada e armadilhas** das **Unidades 1, 2 e 3** necessárias para resolver os 5 simulados (e a Prova Final) sem consultar nada.
+
+## 1. Unidade 1 — Sinais, Energia/Potência/RMS, Periodicidade e Sistemas
+
+### 1.1 Conceitos Fundamentais (Contínuo/Discreto vs. Analógico/Digital)
+- **Tempo Contínuo $x(t)$ vs. Tempo Discreto $x[n]$:** diferença no **eixo do tempo** ($t \in \mathbb{R}$ definido em todo instante vs. $n \in \mathbb{Z}$ definido apenas em instantes isolados).
+- **Analógico vs. Digital:** diferença no **eixo da amplitude** (infinitos valores contínuos vs. conjunto finito/quantizado de níveis, geralmente em bits e também discreto no tempo).
+
+### 1.2 Impulso, Degrau e Energia Total ($E_\infty$)
+- **Integral do impulso deslocado vira degrau:**
+  $$\int_{-\infty}^{t} \delta(\tau - t_0)\,d\tau = u(t - t_0)$$
+  *(Atenção ao sinal: $\delta(\tau + 3)$ liga em $t = -3$ virando $u(t + 3)$; $\delta(\tau - 1)$ liga em $t = +1$ virando $u(t - 1)$!)*
+- **Pulso retangular de altura $A$ em $[a, b]$:** $y(t) = A\big[u(t - a) - u(t - b)\big]$ tem energia total:
+  $$E_\infty = \int_{-\infty}^{+\infty} \lvert y(t)\rvert^2\,dt = \int_{a}^{b} A^2\,dt = A^2\,(b - a)$$
+  *(Pegadinha clássica: **nunca** esqueça de elevar a altura $A$ ao quadrado!)*
+- **Reescrever somatório de impulsos como $u[Mn - n_0]$:**
+  1. Descubra para quais valores de $n$ o somatório $\sum \delta[\dots]$ vale $1$ (igualando o argumento do $\delta$ a $0$ e usando o limite do índice $k$).
+  2. Se houver $1 - \sum$, inverta: onde a soma era $1$ vira $0$, e onde era $0$ vira $1$ (ex.: vale $1$ para $n \le d$).
+  3. Escreva a desigualdade como $\ge 0$: $n \le d \iff -n + d \ge 0 \implies u[-n + d]$. Comparando com $u[Mn - n_0]$, temos **$M = -1$** e **$-n_0 = +d \implies n_0 = -d$** *(cuidado com o sinal de menos na frente do $n_0$!)*.
+
+### 1.3 Potência Média ($P_\infty$) e Valor RMS
+- **Senoide isolada** $A\cos(2\pi f_0 t + \phi)$ ou $A\sin(2\pi f_0 t + \phi)$:
+  $$P_\infty = \frac{A^2}{2} \qquad\text{e}\qquad x_{\text{RMS}} = \sqrt{P_\infty} = \frac{A}{\sqrt{2}} \approx 0{,}707\,A$$
+  *(Independe da frequência $f_0$ e da fase $\phi$!)*
+- **Soma de componente DC ($A_0$) + senoides de frequências DISTINTAS ($A_1, A_2, \dots$):** como frequências diferentes são **ortogonais**, as potências somam-se diretamente:
+  $$P_\infty = A_0^2 + \frac{A_1^2}{2} + \frac{A_2^2}{2} + \dots \qquad\text{e}\qquad x_{\text{RMS}} = \sqrt{P_\infty}$$
+  *(Duas pegadinhas clássicas: (1) a constante DC entra como **$A_0^2$** — **NÃO** divide por $2$!; (2) **nunca** some valores RMS linearmente, sempre some as potências $P_\infty$ e tire a raiz só no final!)*
+
+### 1.4 Periodicidade em Tempo Discreto
+- Um sinal discreto $x[n]$ é periódico se existir um **inteiro positivo** $N$ tal que $x[n + N] = x[n]$ para todo $n$. O menor inteiro positivo é o **período fundamental $N_0$**.
+- **Para cosseno/seno discreto $\cos(\Omega_0 n)$ ou $\sin(\Omega_0 n)$:**
+  - Calcule $\dfrac{\Omega_0}{2\pi}$.
+  - Se for **racional**, simplifique até a fração irredutível $\dfrac{m}{N_0}$ $\implies$ **é periódico** com período fundamental igual ao denominador **$N_0$**!
+  - Se for **irracional** (ex.: $\cos(3n)$, onde $\frac{3}{2\pi}$ não cancela o $\pi$) $\implies$ **NÃO é periódico**!
+- **Para trens de impulsos $\sum_{k=-\infty}^{\infty} \{\dots\}$:** teste $x[n + N]$ fazendo a troca de índice $m = k - 1$ e confira listando as amostras de um ciclo se não existe período menor.
+
+### 1.5 As 5 Propriedades de Sistemas (Guia Relâmpago)
+
+| Propriedade | Como testar rapidamente | Armadilha clássica |
+| :--- | :--- | :--- |
+| **Memória** | Depende só do instante atual ($t$ ou $n$) $\to$ **sem memória**. Se usa outro instante ($t-1$, $2t$, $\sum_{k \le n}$) $\to$ **com memória**. | $y(t) = t\cdot x(t)$ é **sem memória** (só usa $x(t)$ agora!). |
+| **Causalidade** | Depende apenas do **presente e passado** ($\le t$ ou $\le n$). Se usar qualquer instante futuro ($t+1$, ou $2t$ para $t>0$) $\to$ **não causal**. | Todo sistema sem memória é causal; mas $y(t)=x(2t)$ usa $x(2)$ em $t=1$ (**não causal**!). |
+| **Linearidade** | $a x_1 + b x_2 \to a y_1 + b y_2$ (superposição). | Multiplicar por $t$ ($y(t)=t x(t)$) continua **linear**! Somar constante solta ($x(t)+1$) ou elevar ao quadrado ($x^2(t)$) quebra linearidade. |
+| **Invariância no Tempo** | Compare **saída para entrada atrasada** $y_1(t)$ com **saída atrasada** $y(t - t_0)$ (trocar todo $t$ por $t - t_0$). Só é invariante se $y_1(t) = y(t - t_0)$! | $t$ solto multiplicando ($t\cdot x(t)$) ou escalando o tempo ($x(2t)$) torna o sistema **variante no tempo**! |
+| **Estabilidade BIBO** | Toda entrada limitada ($\lvert x\rvert \le M$) gera saída limitada ($\lvert y\rvert \le M_y$). Para provar **instável**, basta 1 contraexemplo (teste $x(t) = 1$ ou $x[n] = u[n]$!). | Acumulador $\sum_{k=-\infty}^n x[k]$ e $y(t) = t\cdot x(t)$ são **instáveis**; $y(t) = x(2t)$ é **estável**! |
+
+---
+
+## 2. Unidade 2 — Sistemas LIT no Domínio do Tempo (Convolução e $h$)
+
+### 2.1 Causalidade e Estabilidade BIBO Direto de $h[n]$ ou $h(t)$
+- **Causalidade (SLIT):**
+  - Discreto: $h[n] = 0$ para todo $n < 0$.
+  - Contínuo: $h(t) = 0$ para todo $t < 0$.
+  - *(Armadilha da Prova 2 Q3: $h(t) = 0$ para $t > 0$ — ou seja, existente só para $t < 0$ — é **anticausal / não causal**, NÃO causal!)*
+- **Estabilidade BIBO (SLIT):**
+  - Discreto: $\displaystyle\sum_{n=-\infty}^{+\infty} \lvert h[n]\rvert < \infty$ (absolutamente somável).
+  - Contínuo: $\displaystyle\int_{-\infty}^{+\infty} \lvert h(t)\rvert\,dt < \infty$ (absolutamente integrável).
+  - *(Armadilha da exponencial à esquerda: sinais como $e^{+2t}u(-1 - t)$ ou $3^n u[-n - 1]$ têm base/expoente positivo, MAS como só existem para $t, n \to -\infty$, eles **decaem para zero** e são **estáveis**! Use PG infinita $\sum_{m=1}^{\infty} r^m = \frac{r}{1 - r}$ para $\lvert r\rvert < 1$.)*
+
+### 2.2 Convolução Discreta $y[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n - k]$
+- **Regra dos limites pelos degraus:** cada $u[\text{arg}]$ impõe $\text{arg} \ge 0$. Isole $k$ em cada desigualdade para achar $k_{\min} \le k \le k_{\max}$, e exija $k_{\min} \le k_{\max}$ para descobrir o degrau da saída $u[n - n_{\text{ini}}]$!
+- **PG finita começando em qualquer $k = a$ até $k = b$ ($M = b - a + 1$ termos):**
+  $$\sum_{k=a}^{b} r^k = r^a\cdot\frac{1 - r^M}{1 - r} = \frac{r^{b+1} - r^a}{r - 1} \qquad (r \ne 1)$$
+- **Macete de prova fechada (dois sinais finitos $[0, L_1] \ast [0, L_2]$):**
+  1. O suporte total é sempre **$[0,\, L_1 + L_2]$** (elimina alternativas com suporte errado na hora!).
+  2. Teste as **bordas**: em $n = 0$, $y[0] = x[0]h[0]$; na borda final $n = L_1 + L_2$, $y[L_1 + L_2] = x[L_1]h[L_2]$! Só isso já elimina quase todas as alternativas erradas em 10 segundos!
+
+### 2.3 Convolução Contínua $y(t) = \int_{-\infty}^{+\infty} x(\tau)\,h(t - \tau)\,d\tau$
+- **Comutatividade:** sempre deixe a função mais complicada ($h(\tau) = \tau$ ou $e^{-\tau}$) **parada** e deslize o pulso retangular!
+- **Suporte de $[a_1, b_1] \ast [a_2, b_2]$:** vai sempre de **$a_1 + a_2$** até **$b_1 + b_2$**.
+- **Macete de prova fechada (Continuidade nas bordas!):** a convolução de sinais limitados contínuos por partes é **sempre contínua**! Em cada fronteira entre intervalos (ex.: $t = T$, $t = 2T$, $t = 3T$), o valor vindo pela esquerda tem que ser **igual** ao valor vindo pela direita — e tem que **zerar** na borda final do suporte!
+
+### 2.4 Interconexões de SLITs (Série e Paralelo)
+- **Paralelo:** **soma** as respostas impulsivas ($h_p = h_2 + h_3$).
+- **Série (cascata):** **convolui** as respostas impulsivas ($h_{\text{eq}} = h_1 \ast h_p$), aplicando a propriedade distributiva!
+- **Identidades de bolso:**
+  $$x[n] \ast \delta[n - n_0] = x[n - n_0] \qquad\text{e}\qquad \big(\delta[n] - \delta[n - 1]\big) \ast u[n] = u[n] - u[n - 1] = \delta[n]$$
+  *(Importante: um sistema composto pode ser **estável** mesmo tendo um subsistema instável $u[n]$, se um diferenciador em série cancelar o degrau!)*
+
+---
+
+## 3. Unidade 3 — Fourier (Séries, Transformadas e Resposta em Frequência)
+
+### 3.1 Euler, MDC para $\omega_0$ e Forma Polar
+- **MDC para $\omega_0$:** coloque todas as frequências no mesmo denominador $\implies \omega_0 = \dfrac{\text{MDC}(\text{numeradores})}{\text{den. comum}}\pi$ *(constante DC não entra no MDC!)*.
+- **Euler:** $\cos\theta = \dfrac{e^{j\theta} + e^{-j\theta}}{2}$, $\;\sin\theta = \dfrac{e^{j\theta} - e^{-j\theta}}{2j}$ *(lembre: $\dfrac{1}{j} = -j$!)*.
+- **Módulo de exponencial complexa pura:** $\boxed{\lvert e^{j\theta}\rvert = 1}$ **SEMPRE** (para qualquer $\theta \in \mathbb{R}$) — exponencial complexa pura **nunca** altera o módulo!
+
+### 3.2 Série Compacta de Sinal Real & Operações no Tempo
+Para sinal periódico **real** $\tilde{x}(t) = \sum a_k e^{jk\omega_0 t}$, vale a **simetria conjugada $a_{-k} = a_k^*$** (exige apenas que $\tilde{x}(t)$ seja real — não precisa ser par!), gerando:
+$$\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k), \qquad A_0 = a_0 \in \mathbb{R},\;\; A_k = 2\lvert a_k\rvert,\;\; \theta_k = \measuredangle a_k$$
+- **Deslocamento no tempo $\tilde{y}(t) = \tilde{x}(t - \tau)$:** $b_k = a_k e^{-jk\omega_0\tau} \implies b_{-k} = b_k^*$ continua valendo, **$B_0 = A_0$**, **$B_k = A_k$** e **$\phi_k = \theta_k - k\omega_0\tau$** (atenção ao fator $k$ e ao sinal de menos!).
+- **Reversão temporal $\tilde{y}(t) = \tilde{x}(-t)$:** $b_k = a_{-k} = a_k^* \implies$ **$B_0 = A_0$**, **$B_k = A_k$** e **$\phi_k = -\theta_k$** (confere direto no cosseno: $\cos(-k\omega_0 t + \theta_k) = \cos(k\omega_0 t - \theta_k)$!).
+
+### 3.3 Pulso Retangular $\Pi(t/T)$ — CTFT vs. CTFS
+- **CTFT (aperiódico):** $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, pico $X(j0) = T$, zeros em $\omega = \dfrac{2\pi m}{T}$ ($m \in \mathbb{Z}^*$).
+- **CTFS (periódico com $T_0 > T$, $\omega_0 = \frac{2\pi}{T_0}$):**
+  $$a_0 = \frac{T}{T_0} \qquad\text{e}\qquad a_k = \frac{1}{T_0}X(jk\omega_0) = \frac{\sin(k\pi T/T_0)}{k\pi}$$
+- **Envoltória e Zeros:** $\frac{1}{T_0}\lvert X(j\omega)\rvert$ é a envoltória de $\lvert a_k\rvert$; zera quando $k\omega_0 = \frac{2\pi m}{T}$ (ou $\frac{kT}{T_0} = m$).
+- **Dualidade Tempo $\times$ Frequência:** diminuir $T$ (pulso mais estreito) **aumenta** $\frac{2\pi}{T}$ (espectro mais **largo**!). Aumentar $T_0$ **diminui** o espaçamento $\omega_0 = \frac{2\pi}{T_0}$ entre as hastes.
+- **Fase de real puro:** vale **$0$** onde $a_k > 0$ e **$\pm\pi$** onde $a_k < 0$ *(nunca é sempre $0$!)*.
+
+### 3.4 DTFT / Resposta em Frequência Discreta $H(e^{j\Omega})$ e Gráficos
+- **Definição:** $H(e^{j\Omega}) = \displaystyle\sum_{n=-\infty}^{+\infty} h[n]e^{-j\Omega n}$ *(sempre **periódica em $2\pi$**; quando $n < 0$, o expoente fica $+j\Omega\lvert n\rvert$!)*.
+- **Poucas amostras:** abra termo a termo e junte pares simétricos ($e^{j\theta} + e^{-j\theta} = 2\cos\theta$, $e^{j\theta} - e^{-j\theta} = 2j\sin\theta$).
+- **Pulso finito de $N$ amostras ($a \le n \le b$, $N = b - a + 1$):**
+  - Em $\Omega = 2\pi k$: $H(e^{j0}) = N$.
+  - Para $\Omega \ne 2\pi k$: PG geral $e^{-ja\Omega}\dfrac{1 - e^{-j\Omega N}}{1 - e^{-j\Omega}}$ + **metade do expoente** ($1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\sin(\theta/2)$):
+    $$H(e^{j\Omega}) = e^{-j\left(a + \frac{N-1}{2}\right)\Omega}\,\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}$$
+- **Gráficos de Magnitude e Fase (ex. $0 \le n \le N - 1$):**
+  - Magnitude $\lvert H(e^{j\Omega})\rvert = \left\lvert\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}\right\rvert \ge 0$ (sempre rebatida para cima!), pico $N$ em $\Omega = 0, \pm 2\pi$, zeros em $\Omega = \frac{2\pi m}{N}$ ($m$ não múltiplo de $N$), filtro **passa-baixas**.
+  - Fase: reta de inclinação $-\dfrac{N - 1}{2}$ (atraso constante de $\frac{N-1}{2}$ amostras) com **saltos de $\pm\pi$** em cada zero onde a fração real troca de sinal!
+
+### 3.5 SLIT com Entrada Senoidal ou Periódica + Demonstração da Convolução
+- **Achar $H(j\omega)$ de uma EDO:** troque $\dfrac{d}{dt} \to j\omega$ e isole $H(j\omega) = \dfrac{Y(j\omega)}{X(j\omega)}$.
+- **Entrada cosseno em SLIT real:** $x(t) = \cos(\omega_0 t + \phi_0) \implies y(t) = A\,x(t - t_0)$ com:
+  $$A = \lvert H(j\omega_0)\rvert \qquad\text{e}\qquad t_0 = -\frac{\measuredangle H(j\omega_0)}{\omega_0}$$
+  *(Atenção: **não** esqueça de dividir a fase por $\omega_0$!)*
+- **Entrada periódica em SLIT:** os coeficientes da saída são simplesmente **$b_k = a_k\cdot H(jk\omega_0)$** (contínuo) ou **$b_k = a_k\cdot H(e^{jk\Omega_0})$** (discreto).
+- **Esqueleto de 5 passos da Convolução (DTFT e CTFT):**
+  1. Definição da transformada de $y$ $\to$ 2. Substituir convolução $\to$ 3. Inverter ordem dos $\sum$/$\int$ e puxar $x[k]$ / $x(\tau)$ $\to$ 4. Trocar variável **$m = n - k$ ($n = m + k$)** ou **$m = t - \tau$ ($t = m + \tau$, $dt = dm$)**, mantendo os limites em **$(-\infty, +\infty)$** $\to$ 5. Quebrar $e^{-j\Omega(m+k)} = e^{-j\Omega m}e^{-j\Omega k}$ (ou $e^{-j\omega(m+\tau)}$) e separar em $X\cdot H$!
+
+---
+
 # Simulado 1 — Espelho Direto das 3 Provas
 
 - [ ] **S1 — Questão 1 (2,5 pts | Unidade 1 — Energia de Integral de Impulsos)**  
