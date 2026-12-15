@@ -496,6 +496,20 @@ Na prova de Sinais e Sistemas, calcular $y[n] = \sum_{k=-\infty}^{\infty} x[k]\,
 >    $$y[n] = \left(\frac{1}{3}\right)^2\cdot\frac{1 - (1/3)^{n+2}}{1 - 1/3}\,u[n + 1] = \frac{1}{9}\cdot\frac{3}{2}\left(1 - \left(\frac{1}{3}\right)^{n+2}\right)u[n + 1] = \mathbf{\frac{1}{6}\left(1 - \left(\frac{1}{3}\right)^{n+2}\right)u[n + 1]}$$
 > 5. **Conferência relâmpago no 1º ponto ($n = -1$):** só existe $k = 2$, logo $y[-1] = x[2]h[-3] = (1/3)^2\cdot 1 = \frac{1}{9}$. Na nossa fórmula: $\frac{1}{6}(1 - \frac{1}{3}) = \frac{1}{6}\cdot\frac{2}{3} = \frac{1}{9}$! **100% verificado!**
 
+> [!warning] ARMADILHA Nº 1 DE CONVOLUÇÃO DISCRETA — Não confunda o eixo $k$ com o eixo $n$ no degrau final!
+> Um erro super comum é pensar: *"a sobreposição só começa em $k = 2$, então o degrau no final deve ser $u[n - 2]$"*. **CUIDADO — isso só valeria se $h[n]$ começasse em $0$!**
+> - O degrau no final de $y[n]$ realmente indica onde começa a sobreposição — **mas no eixo de $n$, NÃO no eixo de $k$!**
+> - No Exemplo 2.3 acima, $x[k]$ está parado começando em **$k = 2$**, mas a janela deslizante $h[n - k] = u[n - k + 3]$ tem a ponta direita em **$k = n + 3$** (ou seja, $3$ passos **à frente** de $n$!).
+>   - Em $n = -2$: a ponta direita vai só até $k = -2 + 3 = 1$ (ainda não alcançou $k = 2 \implies y[-2] = 0$).
+>   - Em **$n = -1$**: a ponta direita chega em $k = -1 + 3 = 2$ (**ENCOSTOU EM $k = 2$!** $\implies y[-1] = x[2]h[-3] = \frac{1}{9} \ne 0$!).
+> - Portanto, o primeiro ponto de sobreposição ocorre em $k = 2$, mas isso já acontece quando **$n = -1$** $\implies$ o degrau final **tem** que ligar em $n \ge -1$, ou seja, **$u[n + 1]$**!
+>
+> **Atalho infalível — Regra da Soma dos Inícios (confira o degrau final em 3 segundos!):**
+> Se $x[n]$ começa em $n_1$ (fator $u[n - n_1]$) e $h[n]$ começa em $n_2$ (fator $u[n - n_2]$), então a convolução $y[n] = x[n] \ast h[n]$ começa **SEMPRE** em **$n_{\text{ini}} = n_1 + n_2$**, gerando o degrau **$u[n - (n_1 + n_2)]$**!
+> - No Exemplo 2.3: $u[n - 2]$ começa em $n_1 = +2$; $u[n + 3]$ começa em $n_2 = -3$ $\implies n_{\text{ini}} = 2 + (-3) = \mathbf{-1} \implies \mathbf{u[n + 1]}$!
+> - Na 2ª Prova Q1 ($u[n - 4] \ast u[n + 2]$): $n_1 = +4$, $n_2 = -2 \implies n_{\text{ini}} = 4 + (-2) = \mathbf{+2} \implies \mathbf{u[n - 2]}$!
+> *(A mesma regra vale no tempo contínuo: $u(t - 1) \ast u(t + 2) \implies 1 + (-2) = -1 \implies u(t + 1)$!)*
+
 > [!example] Exemplo Resolvido 2.4 — Modelo 2: Dois Sinais Finitos (Estilo Prova 2 Q2)
 > **Problema:** $x[n] = 1$ em $0 \le n \le 3$ ($0$ fora) e $h[n] = a^n$ em $0 \le n \le 3$ ($0$ fora), com $a > 1$. Calcule $y[n]$.
 > 1. **Escolha estratégica (Comutatividade):** deixe $h[k] = a^k$ ($0 \le k \le 3$) **parado** e deslize o pulso $x[n - k]$ ($0 \le n - k \le 3 \iff n - 3 \le k \le n$).
@@ -891,7 +905,7 @@ Antes de marcar a bolinha no gabarito oficial, passe a alternativa escolhida por
 
 # Simulado 1 — Espelho Direto das 3 Provas
 
-- [ ] **S1 — Questão 1 (2,5 pts | Unidade 1 — Energia de Integral de Impulsos)**  
+- [x] **S1 — Questão 1 (2,5 pts | Unidade 1 — Energia de Integral de Impulsos)**  
 Considere o sinal contínuo no tempo $x(t) = 2\delta(t + 3) - 2\delta(t - 1)$. Definindo o sinal $y(t) = \displaystyle\int_{-\infty}^{t} x(\tau)\,d\tau$, determine a expressão de $y(t)$ e o valor de sua energia total $E_\infty = \displaystyle\int_{-\infty}^{+\infty} \lvert y(t)\rvert^2\,dt$.
 - **A)** $y(t) = 2[u(t + 3) - u(t - 1)]$ e $E_\infty = 8$
 - **B)** $y(t) = 2[u(t - 3) - u(t + 1)]$ e $E_\infty = 16$
