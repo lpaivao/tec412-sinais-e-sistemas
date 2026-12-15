@@ -942,15 +942,20 @@ Um SLIT discreto possui resposta ao impulso $h[n] = u[n + 1]$ e recebe a entrada
 
 > [!example]- Ver Resolução Passo a Passo e Análise (S1-Q2)
 > 1. **Limites da soma de convolução** $y[n] = \sum_k (1/2)^k u[k - 3] u[n - k + 1]$:
->    - $k - 3 \ge 0 \implies \mathbf{k \ge 3}$
->    - $n - k + 1 \ge 0 \implies \mathbf{k \le n + 1}$
->    - Sobreposição existe quando $3 \le n + 1 \iff \mathbf{n \ge 2}$ (degrau **$u[n - 2]$**).
+>    - Do $u[k - 3]$: $k - 3 \ge 0 \implies \mathbf{k \ge 3}$ *(sinal $x[k]$ parado começando em $k = 3$)*.
+>    - Do $u[n - k + 1]$: $n - k + 1 \ge 0 \implies \mathbf{k \le n + 1}$ *(a ponta direita da janela está $1$ passo **à frente** de $n$!)*.
+>    - **Por que o degrau final é $u[n - 2]$ e NÃO $u[n - 3]$?** *(Não confunda o eixo $k$ com o eixo $n$!)*
+>      - Em $n = 1$, a ponta direita vai até $k = 1 + 1 = 2$ (ainda não encosta em $k = 3 \implies y[1] = 0$).
+>      - Já em **$n = 2$**, a ponta direita chega em $k = 2 + 1 = 3$ (**ENCOSTOU EM $k = 3$!** $\implies y[2] = x[3]h[-1] = \frac{1}{8} \ne 0$!).
+>      - Algebricamente: exigindo limite inferior $\le$ limite superior, $3 \le n + 1 \iff \mathbf{n \ge 2}$ $\implies$ degrau **$u[n - 2]$**!
+>      - *(Conferência pela **Regra da Soma dos Inícios**: $x[n]$ começa em $+3$, $h[n]$ começa em $-1$, logo $y[n]$ começa em $3 + (-1) = \mathbf{+2} \implies u[n - 2]$!)*
 > 2. **PG finita de $k = 3$ até $n + 1$:** primeiro termo $(1/2)^3 = \frac{1}{8}$, quantidade de termos $M = (n + 1) - 3 + 1 = \mathbf{n - 1}$, razão $r = \frac{1}{2}$:
 >    $$y[n] = \frac{1}{8}\cdot\frac{1 - (1/2)^{n-1}}{1 - 1/2}\,u[n - 2] = \frac{1}{8}\cdot 2\left(1 - \left(\frac{1}{2}\right)^{n-1}\right)u[n - 2] = \frac{1}{4}\left(1 - \left(\frac{1}{2}\right)^{n-1}\right)u[n - 2]$$
 > - **A) Incorreta:** esqueceu de dividir por $1 - \frac{1}{2} = \frac{1}{2}$ (que dobra $\frac{1}{8}$ para $\frac{1}{4}$).
 > - **B) Correta:** todos os fatores e suporte exatos (teste em $n = 2$: $y[2] = \frac{1}{4}(1 - \frac{1}{2}) = \frac{1}{8} = x[3]h[-1]$!).
-> - **C) e E) Incorretas:** erram o suporte ($u[n - 3]$) e/ou expoente/coeficiente.
+> - **C) Incorreta:** confunde o início em $k = 3$ com o degrau de $n$ (escreve $u[n - 3]$, zerando $y[2]$!) e erra o expoente ($n$ em vez de $n - 1$).
 > - **D) Incorreta:** conta $n + 1$ termos em vez de $n - 1$.
+> - **E) Incorreta (2 erros!):** usa $u[n - 3]$ (confundindo $k = 3$ com $n = 3$ e zerando $y[2] = \frac{1}{8}$!) **e** erra o coeficiente da frente ($\frac{1}{2}$ em vez de $\frac{1}{8}\div\frac{1}{2} = \frac{1}{4}$).
 
 ---
 
