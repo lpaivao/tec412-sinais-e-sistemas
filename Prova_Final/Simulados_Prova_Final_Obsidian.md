@@ -929,7 +929,7 @@ Considere o sinal contínuo no tempo $x(t) = 2\delta(t + 3) - 2\delta(t - 1)$. D
 
 ---
 
-- [ ] **S1 — Questão 2 (2,5 pts | Unidade 2 — Convolução Discreta Exponencial $\times$ Degrau)**  
+- [x] **S1 — Questão 2 (2,5 pts | Unidade 2 — Convolução Discreta Exponencial $\times$ Degrau)**  
 Um SLIT discreto possui resposta ao impulso $h[n] = u[n + 1]$ e recebe a entrada $x[n] = \left(\dfrac{1}{2}\right)^n u[n - 3]$. Determine a expressão analítica completa de $y[n] = x[n] \ast h[n]$.
 - **A)** $y[n] = \dfrac{1}{8}\left(1 - \left(\dfrac{1}{2}\right)^{n-1}\right)u[n - 2]$
 - **B)** $y[n] = \dfrac{1}{4}\left(1 - \left(\dfrac{1}{2}\right)^{n-1}\right)u[n - 2]$
@@ -971,15 +971,38 @@ Um pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), c
 > **Alternativa D**.
 
 > [!example]- Ver Resolução Passo a Passo e Análise (S1-Q3)
-> 1. **Componente DC:** $a_0 = \dfrac{T}{T_0} = \dfrac{0{,}4}{2} = \mathbf{0{,}2}$.
-> 2. **Relação com a CTFT:** $a_k = \dfrac{1}{T_0}X(jk\omega_0) = \dfrac{1}{2}\cdot\dfrac{2\sin(k\pi\cdot 0{,}4/2)}{k\pi} = \dfrac{\sin(0{,}2k\pi)}{k\pi} = \mathbf{\dfrac{\sin(k\pi/5)}{k\pi}}$.
-> 3. **Primeiro nulo ($k > 0$):** $\dfrac{k\pi}{5} = \pi \implies \mathbf{k = \pm 5}$.
-> 4. **Fase de $a_6$:** para $k = 6$, $\sin(6\pi/5) = \sin(216^\circ) < 0$, logo $a_6 < 0 \implies \mathbf{\angle a_6 = \pm\pi\text{ rad}}$.
-> - **A) Incorreta:** esqueceu de dividir por $T_0 = 2$.
-> - **B) Incorreta:** esquece que $a_k$ fica negativo em lóbulos secundários ($\angle a_k = \pm\pi$).
+> 1. **Componente DC ($k = 0$, ou seja, $a_0$):**
+>    - Na fórmula geral $a_k = \frac{1}{T_0}\int_{-T/2}^{T/2} 1\cdot e^{-jk\omega_0 t}\,dt$, **apenas quando $k = 0$** a exponencial vira $e^0 = 1$ e desaparece!
+>    - Sobra a área do retângulo de altura $1$ e largura $T$ dividida pelo período $T_0$:
+>      $$a_0 = \frac{1}{T_0}\int_{-T/2}^{T/2} 1\,dt = \frac{T}{T_0} = \frac{0{,}4}{2} = \mathbf{0{,}2}$$
+>    *(Atenção: não dá para jogar $k = 0$ na fórmula de $a_k$ abaixo porque dá $\frac{\sin(0)}{0} = \frac{0}{0}$ — por isso $a_0$ é sempre calculado separado!)*
+> 2. **Relação com a CTFT e expressão de $a_k$ (para $k \ne 0$):**
+>    - Comparando a integral da Série $a_k = \frac{1}{T_0}\int_{-T/2}^{T/2} e^{-j(k\omega_0)t}\,dt$ com a da Transformada $X(j\omega) = \int_{-T/2}^{T/2} e^{-j\omega t}\,dt$, vemos que é **exatamente a mesma integral**, só trocando $\omega \to k\omega_0$ e multiplicando por $\frac{1}{T_0}$:
+>      $$a_k = \frac{1}{T_0}\,X(jk\omega_0)$$
+>    - Substituindo $T_0 = 2$, $T = 0{,}4$, $\omega_0 = \pi$ e $X(j\omega) = \frac{2\sin(\omega T/2)}{\omega}$ (cortando o $2$ de $\frac{1}{2}$ com o $2$ de cima, e fazendo $0{,}4/2 = 0{,}2 = \frac{1}{5}$):
+>      $$a_k = \frac{1}{2}\,X(jk\pi) = \frac{1}{2}\cdot\frac{2\sin(k\pi\cdot 0{,}4/2)}{k\pi} = \frac{\sin(0{,}2\,k\pi)}{k\pi} = \mathbf{\frac{\sin(k\pi/5)}{k\pi}}$$
+> 3. **Como achar o 1º nulo espectral (passo a passo!):**
+>    - "Nulo espectral" significa o índice inteiro $k \ne 0$ que faz o coeficiente valer **zero** ($a_k = 0$).
+>    - Na fração $a_k = \dfrac{\sin(k\pi/5)}{k\pi}$, para a fração dar $0$, o **numerador precisa zerar**:
+>      $$\sin\!\left(\frac{k\pi}{5}\right) = 0$$
+>    - No círculo trigonométrico, o seno vale $0$ nos múltiplos inteiros de $\pi$: $\pm\pi, \pm 2\pi, \pm 3\pi, \dots$, isto é, $\text{ângulo} = m\pi$ ($m = \pm 1, \pm 2, \dots$; $m = 0$ não conta pois $k = 0$ é o pico $a_0 = 0{,}2$!):
+>      $$\frac{k\pi}{5} = m\pi \;\xRightarrow{\text{corta }\pi}\; \frac{k}{5} = m \implies \mathbf{k = 5m}$$
+>    - Testando um por um ($k = 1, 2, 3, 4, 5$):
+>      - $k = 1$: $\sin(\pi/5) = \sin(36^\circ) > 0$ (não zera)
+>      - $k = 2$: $\sin(2\pi/5) = \sin(72^\circ) > 0$ (não zera)
+>      - $k = 3$: $\sin(3\pi/5) = \sin(108^\circ) > 0$ (não zera)
+>      - $k = 4$: $\sin(4\pi/5) = \sin(144^\circ) > 0$ (não zera)
+>      - **$k = 5$ ($m = 1$):** $\sin(5\pi/5) = \sin(\pi) = \sin(180^\circ) = \mathbf{0} \implies \mathbf{a_5 = 0}$! (E por simetria, $k = -5 \implies a_{-5} = 0$.)
+>    - Logo, o **1º nulo espectral** ocorre em **$k = \pm 5$** (os próximos seriam $k = \pm 10, \pm 15, \dots$). *(Atalho: sempre $k = \pm\frac{T_0}{T} = \pm\frac{2}{0{,}4} = \pm 5$!)*
+> 4. **Fase do coeficiente $a_6$ (logo após o 1º nulo!):**
+>    - Para $k = 6$, o ângulo dentro do seno passa de $180^\circ$: $\frac{6\pi}{5} = 216^\circ$ (3º quadrante, onde o seno é **negativo**!).
+>    - Como $\sin(6\pi/5) < 0$ e o denominador $6\pi > 0$, temos **$a_6 < 0$** (número real negativo!).
+>    - Na Rosa dos Ventos, todo número real positivo tem fase $0$ e todo número **real negativo** ($-A = A\,e^{\pm j\pi}$) tem fase **$\angle a_6 = \pm\pi\text{ rad}$**!
+> - **A) Incorreta:** esqueceu de dividir por $T_0 = 2$ (colocou $a_0 = 0{,}4$ e $a_k = X(jk\pi)$).
+> - **B) Incorreta:** esquece que $a_k$ fica negativo após o 1º nulo (como em $a_6 < 0$, onde $\angle a_6 = \pm\pi$).
 > - **C) Incorreta:** erra o primeiro nulo ($k = \pm 5$, não $\pm 2$).
-> - **D) Correta:** todos os valores e a fase de $a_6$ estão exatos.
-> - **E) Incorreta:** reduzir $T$ pela metade ($0{,}2\text{ s}$) **dobra** o índice do primeiro nulo para $k = \pm 10$ (espectro mais largo!).
+> - **D) Correta:** todos os valores ($a_0 = 0{,}2$, $a_k$, 1º nulo em $k = \pm 5$ e fase de $a_6$ igual a $\pm\pi$) estão exatos.
+> - **E) Incorreta:** reduzindo $T$ para $0{,}2\text{ s}$, temos $k = \pm\frac{T_0}{T} = \pm\frac{2}{0{,}2} = \pm 10$ — o 1º nulo **dobra** (espectro fica mais **largo**, nunca mais estreito!).
 
 ---
 
