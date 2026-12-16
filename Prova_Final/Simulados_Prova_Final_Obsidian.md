@@ -1195,7 +1195,7 @@ Considere o sinal discreto $x[n] = 1 - \displaystyle\sum_{k=4}^{+\infty} \delta[
 
 ---
 
-- [ ] **S3 — Questão 2 (2,5 pts | Unidade 1 — Potência Média e Valor RMS)**  
+- [x] **S3 — Questão 2 (2,5 pts | Unidade 1 — Potência Média e Valor RMS)**  
 Considere o sinal contínuo periódico $x(t) = 3 + 4\cos(10\pi t) + 4\sin(30\pi t)$. Determine sua potência média $P_\infty$ e o seu valor RMS $x_{\text{RMS}}$:
 - **A)** $P_\infty = 41$ e $x_{\text{RMS}} = \sqrt{41}$
 - **B)** $P_\infty = 20{,}5$ e $x_{\text{RMS}} = \sqrt{20{,}5}$
@@ -1245,7 +1245,7 @@ Considere o sinal contínuo periódico $x(t) = 3 + 4\cos(10\pi t) + 4\sin(30\pi 
 
 ---
 
-- [ ] **S3 — Questão 3 (2,5 pts | Unidade 2 — Convolução Contínua Pulso $\times$ Exponencial)**  
+- [x] **S3 — Questão 3 (2,5 pts | Unidade 2 — Convolução Contínua Pulso $\times$ Exponencial)**  
 Um SLIT contínuo tem resposta ao impulso $h(t) = e^{-t}u(t)$ e entrada $x(t) = 1$ para $0 < t < 2$ ($0$ fora). Determine $y(t) = x(t) \ast h(t)$ em todos os intervalos de $t$:
 - **A)** $y(t) = \begin{cases} 0, & t \le 0 \\ 1 - e^{-t}, & 0 < t \le 2 \\ 1 - e^{-2}, & t > 2 \end{cases}$
 - **B)** $y(t) = \begin{cases} 0, & t \le 0 \\ 1 - e^{-t}, & 0 < t \le 2 \\ e^{-(t-2)} - e^{-t}, & t > 2 \end{cases}$
@@ -1269,7 +1269,7 @@ Um SLIT contínuo tem resposta ao impulso $h(t) = e^{-t}u(t)$ e entrada $x(t) = 
 
 ---
 
-- [ ] **S3 — Questão 4 (2,5 pts | Unidade 3 — Série de Fourier via Euler e MDC)**  
+- [x] **S3 — Questão 4 (2,5 pts | Unidade 3 — Série de Fourier via Euler e MDC)**  
 Para o sinal contínuo periódico $x(t) = 1 + 2\cos\!\left(\dfrac{3\pi}{2}t\right) + 6\sin\!\left(\dfrac{5\pi}{2}t\right)$, determine a frequência fundamental $\omega_0$ e todos os coeficientes não nulos $a_k$ da Série Exponencial de Fourier:
 - **A)** $\omega_0 = \dfrac{\pi}{2}\text{ rad/s}$; $\;a_0 = 1$, $a_{\pm 3} = 1$, $a_5 = +3j$, $a_{-5} = -3j$
 - **B)** $\omega_0 = \dfrac{15\pi}{2}\text{ rad/s}$; $\;a_0 = 1$, $a_{\pm 3} = 1$, $a_5 = -3j$, $a_{-5} = +3j$
@@ -1306,12 +1306,41 @@ Considere o sistema contínuo de compressão temporal definido por $y(t) = x(2t)
 > [!success]- Conferir Apenas o Gabarito (S4-Q1)
 > **Alternativa C**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S4-Q1)
-> - **Linearidade (SIM):** $a x_1(2t) + b x_2(2t) = a y_1(t) + b y_2(t)$.
-> - **Invariância no tempo (NÃO):** para $x_1(t) = x(t - t_0)$, a saída é $y_1(t) = x_1(2t) = x(2t - t_0)$, mas a saída atrasada é $y(t - t_0) = x\big(2(t - t_0)\big) = x(2t - 2t_0) \ne y_1(t)$.
-> - **Causalidade (NÃO):** para $t = 1$, $y(1) = x(2)$ depende de um instante **futuro** ($2 > 1$)!
-> - **Estabilidade BIBO (SIM):** se $\lvert x(t)\rvert \le M$ para todo $t$, então $\lvert y(t)\rvert = \lvert x(2t)\rvert \le M$ para todo $t$.
-> - **A), B), D), E) Incorretas:** falham em pelo menos uma das 4 propriedades. **C) Correta!**
+> [!example]- Ver Resolução Passo a Passo e Análise (S4-Q1 — Como Provar Cada Propriedade!)
+> 1. **Linearidade (Princípio da Superposição) $\to$ LINEAR (SIM)**
+>    - **Como provar em qualquer sistema:** pegue duas entradas genéricas $x_1(t) \to y_1(t)$ e $x_2(t) \to y_2(t)$; forme a entrada combinada $x_3(t) = a x_1(t) + b x_2(t)$, aplique a regra do sistema para achar $y_3(t)$ e verifique se $y_3(t) = a y_1(t) + b y_2(t)$ para quaisquer constantes $a, b$.
+>    - **Aplicando em $y(t) = x(2t)$:**
+>      - Saídas individuais: $y_1(t) = x_1(2t)$ e $y_2(t) = x_2(2t)$.
+>      - Aplicando a regra do sistema (trocar $t \to 2t$) na entrada combinada $x_3(t) = a x_1(t) + b x_2(t)$:
+>        $$y_3(t) = x_3(2t) = a x_1(2t) + b x_2(2t) = a y_1(t) + b y_2(t)$$
+>      - Bateu exatamente $\implies$ **LINEAR**!
+> 2. **Invariância no Tempo (Teste dos 2 Caminhos) $\to$ VARIANTE NO TEMPO (NÃO)**
+>    - **Como provar em qualquer sistema:** compare **2 caminhos** usando um atraso genérico $t_0$:
+>      - **Caminho 1 ($y_1(t)$ — atrasa a entrada PRIMEIRO, depois aplica o sistema):** defina $x_1(t) = x(t - t_0)$ (a função $x_1$ pega o que está dentro dos parênteses e subtrai $t_0$) e jogue $x_1$ na regra do sistema.
+>      - **Caminho 2 ($y(t - t_0)$ — aplica o sistema PRIMEIRO, depois atrasa a saída):** pegue a expressão pronta de $y(t)$ e troque **todo $t$** por $(t - t_0)$.
+>      - Se Caminho 1 $=$ Caminho 2 $\implies$ invariante; se forem diferentes $\implies$ **variante no tempo**!
+>    - **Aplicando em $y(t) = x(2t)$:**
+>      - **Caminho 1:** com $x_1(\text{arg}) = x(\text{arg} - t_0)$, aplicamos a regra do sistema ($\text{arg} = 2t$):
+>        $$y_1(t) = x_1(2t) = x(2t - t_0)$$
+>      - **Caminho 2:** pegamos $y(t) = x(2t)$ e trocamos $t$ por $(t - t_0)$:
+>        $$y(t - t_0) = x\big(2(t - t_0)\big) = x(2t - 2t_0)$$
+>      - Comparando: $x(2t - t_0) \ne x(2t - 2t_0)$ *(no Caminho 2 o atraso dobrou!)* $\implies$ **VARIANTE NO TEMPO**!
+> 3. **Causalidade (Passado/Presente vs. Futuro) $\to$ NÃO CAUSAL (NÃO)**
+>    - **Como provar em qualquer sistema:** para ser causal, a saída em **todo** instante $t$ só pode depender da entrada em instantes $\le t$. Para provar que **não é causal**, basta exibir **um único contraexemplo numérico $t$** que exija um instante futuro ($> t$)!
+>    - **Aplicando em $y(t) = x(2t)$:** teste $t = 1$:
+>      $$y(1) = x(2\cdot 1) = x(2)$$
+>      Como o instante $2$ está no **futuro** de $1$ ($2 > 1$), o sistema precisa "adivinhar o futuro" $\implies$ **NÃO CAUSAL**! *(Mesmo que em $t = -1$ dê $x(-2)$ que é passado, falhou em $t = 1$, logo não é causal!)*
+> 4. **Estabilidade BIBO (*Bounded-Input, Bounded-Output*) $\to$ ESTÁVEL BIBO (SIM)**
+>    - **Como provar em qualquer sistema:** suponha uma entrada limitada qualquer ($\lvert x(t)\rvert \le M < \infty$ para todo $t \in \mathbb{R}$) e mostre que existe um teto finito $M_y$ tal que $\lvert y(t)\rvert \le M_y < \infty$. *(Para provar que é instável, basta exibir uma entrada limitada — ex. $x(t) = 1$ — cuja saída vá para $\infty$.)*
+>    - **Aplicando em $y(t) = x(2t)$:** como $\lvert x(\tau)\rvert \le M$ para **todo** número real $\tau$, em particular para $\tau = 2t$:
+>      $$\lvert y(t)\rvert = \lvert x(2t)\rvert \le M < \infty \qquad (\text{para todo } t \in \mathbb{R})$$
+>      Comprimir o tempo (acelerar o sinal em 2x) nunca altera as alturas verticais $\implies$ **ESTÁVEL BIBO**!
+>    *(Bônus — Memória: é **com memória**, pois $y(1) = x(2)$ depende de um instante diferente do atual $t = 1$.)*
+> - **A) Incorreta:** diz invariante e causal (ambos falsos).
+> - **B) Incorreta:** diz causal (falso, pois $y(1) = x(2)$ usa o futuro).
+> - **C) Correta:** linear, variante no tempo, não causal e estável BIBO!
+> - **D) Incorreta:** diz não linear (falso, satisfaz superposição).
+> - **E) Incorreta:** diz instável BIBO (falso, $\lvert x(2t)\rvert \le M$).
 
 ---
 
