@@ -1307,22 +1307,15 @@ Considere o sistema contínuo de compressão temporal definido por $y(t) = x(2t)
 > **Alternativa C**.
 
 > [!example]- Ver Resolução Passo a Passo e Análise (S4-Q1 — Como Provar Cada Propriedade!)
-> 1. **Linearidade (Princípio da Superposição — Método das 4 Caixas!) $\to$ LINEAR (SIM)**
->    - **Intuição rápida (violão + voz em 2x):** linearidade pergunta se dá na mesma misturar dois áudios *antes* de acelerar em 2x, ou acelerar cada um separado e misturar *depois*. Se der igual $\implies$ linear; se der diferente $\implies$ não linear!
->    - **Onde termina o "arbitrar" e onde começa o "testar" (4 caixas independentes):**
->      - **Caixa 1 — Preparação (só arbitra/anota; ainda NÃO testou nada!):** pegue duas entradas genéricas $x_1(t)$ e $x_2(t)$ e anote a saída de cada uma sozinha no sistema:
->        - Em $y(t) = x(2t)$: $\;y_1(t) = x_1(2t)$ e $y_2(t) = x_2(2t)$.
->        - *(Compare ao lado com $y(t) = x(2t) + 3$: $\;y_1(t) = x_1(2t) + 3$ e $y_2(t) = x_2(2t) + 3$.)*
->      - **Caixa 2 — Resultado 1 (ESQUECE $y_1$ e $y_2$! Só joga $x_3 = a x_1 + b x_2$ na fórmula do sistema):**
->        - Em $y(t) = x(2t)$ (troca $t \to 2t$ em $x_3$): $\;\text{Resultado 1} = x_3(2t) = a\,x_1(2t) + b\,x_2(2t)$.
->        - *(Em $y(t) = x(2t) + 3$: soma $+3$ **uma única vez** $\implies \text{Resultado 1} = a\,x_1(2t) + b\,x_2(2t) + 3$.)*
->      - **Caixa 3 — Resultado 2 (ESQUECE $x_3$! Só pega $y_1$ e $y_2$ da Caixa 1 e faz $a\cdot[y_1] + b\cdot[y_2]$):**
->        - Em $y(t) = x(2t)$: $\;\text{Resultado 2} = a\cdot[x_1(2t)] + b\cdot[x_2(2t)] = a\,x_1(2t) + b\,x_2(2t)$.
->        - *(Em $y(t) = x(2t) + 3$: $\;\text{Resultado 2} = a\cdot[x_1(2t) + 3] + b\cdot[x_2(2t) + 3] = a\,x_1(2t) + b\,x_2(2t) + 3a + 3b$.)*
->      - **Caixa 4 — A HORA DO TESTE ($\text{Resultado 1} \stackrel{?}{=} \text{Resultado 2}$):**
->        - Para **$y(t) = x(2t)$**: $a\,x_1(2t) + b\,x_2(2t) = a\,x_1(2t) + b\,x_2(2t)$ $\implies$ **BATEU $\implies$ LINEAR!**
->        - *(Para $y(t) = x(2t) + 3$: $a\,x_1(2t) + b\,x_2(2t) + 3 \ne a\,x_1(2t) + b\,x_2(2t) + 3a + 3b$ $\implies$ **NÃO BATEU ($3 \ne 3a + 3b$) $\implies$ NÃO LINEAR!**)*
->    - **Macete de 2 segundos para prova fechada:** só mexeu no tempo dentro de $x(\cdot)$, multiplicou $x$ por constante/função do tempo, somou, derivou ou integrou $\to$ **LINEAR**; elevou $x$ a potência ($x^2$), tirou módulo ($\lvert x\rvert$), colocou em $\cos(x)$/$e^x$ ou somou constante solta ($+3$) $\to$ **NÃO LINEAR**!
+> 1. **Linearidade (Molde Mecânico de 3 Linhas) $\to$ LINEAR (SIM)**
+>    - **Como provar em qualquer sistema:**
+>      - **Linha 1:** na fórmula do sistema, substitua $x(\text{o que tiver})$ por $\big(a\,x_1(\text{o que tiver}) + b\,x_2(\text{o que tiver})\big)$.
+>      - **Linha 2:** escreva $a\cdot[\text{fórmula com } x_1] + b\cdot[\text{fórmula com } x_2]$ e abra os parênteses.
+>      - **Linha 3:** se **Linha 1 $=$ Linha 2** letra por letra $\implies$ **LINEAR**; se der diferente $\implies$ **NÃO LINEAR**.
+>    - **Aplicando em $y(t) = x(2t)$:**
+>      - **Linha 1** *(trocando $x(2t)$ por $a\,x_1(2t) + b\,x_2(2t)$)*: $\;a\,x_1(2t) + b\,x_2(2t)$.
+>      - **Linha 2** *($a\cdot[x_1(2t)] + b\cdot[x_2(2t)]$)*: $\;a\,x_1(2t) + b\,x_2(2t)$.
+>      - **Linha 3:** Linha 1 $=$ Linha 2 letra por letra $\implies$ **LINEAR**!
 > 2. **Invariância no Tempo (Teste dos 2 Caminhos) $\to$ VARIANTE NO TEMPO (NÃO)**
 >    - **Como provar em qualquer sistema:** compare **2 caminhos** usando um atraso genérico $t_0$:
 >      - **Caminho 1 ($y_1(t)$ — atrasa a entrada PRIMEIRO, depois aplica o sistema):** defina $x_1(t) = x(t - t_0)$ (a função $x_1$ pega o que está dentro dos parênteses e subtrai $t_0$) e jogue $x_1$ na regra do sistema.
