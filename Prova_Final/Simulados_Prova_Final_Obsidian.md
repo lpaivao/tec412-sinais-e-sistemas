@@ -1344,17 +1344,15 @@ Considere o sistema contínuo de compressão temporal definido por $y(t) = x(2t)
 >     out2 --> cmp
 >     cmp -->|"SIM (identicas!)"| res["LINEAR!"]
 > ```
-> 2. **Invariância no Tempo (Teste dos 2 Caminhos) $\to$ VARIANTE NO TEMPO (NÃO)**
->    - **Como provar em qualquer sistema:** compare **2 caminhos** usando um atraso genérico $t_0$:
->      - **Caminho 1 ($y_1(t)$ — atrasa a entrada PRIMEIRO, depois aplica o sistema):** defina $x_1(t) = x(t - t_0)$ (a função $x_1$ pega o que está dentro dos parênteses e subtrai $t_0$) e jogue $x_1$ na regra do sistema.
->      - **Caminho 2 ($y(t - t_0)$ — aplica o sistema PRIMEIRO, depois atrasa a saída):** pegue a expressão pronta de $y(t)$ e troque **todo $t$** por $(t - t_0)$.
->      - Se Caminho 1 $=$ Caminho 2 $\implies$ invariante; se forem diferentes $\implies$ **variante no tempo**!
+> 2. **Invariância no Tempo (Regra Direta em 3 Passos) $\to$ VARIANTE NO TEMPO (NÃO)**
+>    - **Como provar em qualquer sistema:**
+>      - **Passo 1 (atrasa só a entrada $x$):** onde aparecer $x(\text{algo})$, só coloca $-t_0$ lá dentro ($x(\text{algo} - t_0)$). Nada fora de $x$ muda!
+>      - **Passo 2 (atrasa a saída $y(t - t_0)$):** na fórmula original de $y(t)$, troca **todo $t$** (dentro e fora de $x$, com parênteses!) por $(t - t_0)$.
+>      - **Passo 3:** vê se o Passo 1 bate com o Passo 2. Igual $\implies$ **invariante**; diferente $\implies$ **variante no tempo**!
 >    - **Aplicando em $y(t) = x(2t)$:**
->      - **Caminho 1:** com $x_1(\text{arg}) = x(\text{arg} - t_0)$, aplicamos a regra do sistema ($\text{arg} = 2t$):
->        $$y_1(t) = x_1(2t) = x(2t - t_0)$$
->      - **Caminho 2:** pegamos $y(t) = x(2t)$ e trocamos $t$ por $(t - t_0)$:
->        $$y(t - t_0) = x\big(2(t - t_0)\big) = x(2t - 2t_0)$$
->      - Comparando: $x(2t - t_0) \ne x(2t - 2t_0)$ *(no Caminho 2 o atraso dobrou!)* $\implies$ **VARIANTE NO TEMPO**!
+>      - **Passo 1** *(só coloca $-t_0$ dentro de $x(2t)$)*: $\;x(2t - t_0)$.
+>      - **Passo 2** *(troca $t$ por $(t - t_0)$ em $y(t) = x(2t)$)*: $\;y(t - t_0) = x\big(2(t - t_0)\big) = x(2t - 2t_0)$.
+>      - **Passo 3:** $x(2t - t_0) \ne x(2t - 2t_0)$ $\implies$ **VARIANTE NO TEMPO**!
 > 3. **Causalidade (Passado/Presente vs. Futuro) $\to$ NÃO CAUSAL (NÃO)**
 >    - **Como provar em qualquer sistema:** para ser causal, a saída em **todo** instante $t$ só pode depender da entrada em instantes $\le t$. Para provar que **não é causal**, basta exibir **um único contraexemplo numérico $t$** que exija um instante futuro ($> t$)!
 >    - **Aplicando em $y(t) = x(2t)$:** teste $t = 1$:
