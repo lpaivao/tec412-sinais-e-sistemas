@@ -1101,7 +1101,10 @@ Um sinal contínuo, periódico e real $\tilde{x}(t)$ com frequência fundamental
 >    - **Por que ainda não dá para ler $b_k$?** Porque na definição $\tilde{y}(t) = \sum b_k e^{+jk\omega_0 t}$ o expoente precisa ter sinal **POSITIVO** ($+j$), e aqui está **negativo** ($-jk\omega_0 t$)!
 >    - **Fazemos a troca de índice $m = -k$** (logo $k = -m$, o expoente $-jk\omega_0 t$ vira $+jm\omega_0 t$, e os limites $-\infty$ a $+\infty$ continuam iguais porque somar todos os inteiros ao contrário dá o mesmo resultado):
 >      $$\tilde{y}(t) = \sum_{m=-\infty}^{+\infty} a_{-m}\,e^{+jm\omega_0 t}$$
->    - Renomeando a variável muda $m \to k$ e comparando com $\sum b_k e^{+jk\omega_0 t}$, obtemos:
+>    - Renomeando a variável muda $m \to k$ (como trocar o contador de um laço `for`), temos nossa expressão de $\tilde{y}(t)$: $\tilde{y}(t) = \sum_{k=-\infty}^{+\infty} a_{-k}\,e^{+jk\omega_0 t}$.
+>    - **Igualando as duas formas de escrever o MESMO $\tilde{y}(t)$** (a definição dada pelo enunciado $\sum b_k e^{+jk\omega_0 t}$ e a que acabamos de achar):
+>      $$\sum_{k=-\infty}^{+\infty} \mathbf{b_k}\,e^{+jk\omega_0 t} = \sum_{k=-\infty}^{+\infty} \mathbf{a_{-k}}\,e^{+jk\omega_0 t}$$
+>      Igualzinho ao que fazemos com polinômios (se $b_2 x^2 + b_1 x = 5x^2 + 3x$, então $b_2 = 5$ e $b_1 = 3$!): para duas Séries de Fourier representarem o mesmo sinal, **quem multiplica cada $e^{+jk\omega_0 t}$ de um lado ($b_k$) tem que ser igual a quem multiplica o mesmo $e^{+jk\omega_0 t}$ do outro lado ($a_{-k}$)**:
 >      $$\mathbf{b_k = a_{-k}}$$
 >    - Como $\tilde{x}(t)$ é **real**, já sabemos que $a_{-k} = a_k^{\ast}$, logo:
 >      $$\mathbf{b_k = a_{-k} = a_k^{\ast}}$$
