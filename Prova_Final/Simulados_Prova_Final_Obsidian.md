@@ -1308,12 +1308,20 @@ Considere o sistema contínuo de compressão temporal definido por $y(t) = x(2t)
 
 > [!example]- Ver Resolução Passo a Passo e Análise (S4-Q1 — Como Provar Cada Propriedade!)
 > 1. **Linearidade (Princípio da Superposição) $\to$ LINEAR (SIM)**
->    - **Como provar em qualquer sistema:** pegue duas entradas genéricas $x_1(t) \to y_1(t)$ e $x_2(t) \to y_2(t)$; forme a entrada combinada $x_3(t) = a x_1(t) + b x_2(t)$, aplique a regra do sistema para achar $y_3(t)$ e verifique se $y_3(t) = a y_1(t) + b y_2(t)$ para quaisquer constantes $a, b$.
->    - **Aplicando em $y(t) = x(2t)$:**
->      - Saídas individuais: $y_1(t) = x_1(2t)$ e $y_2(t) = x_2(2t)$.
->      - Aplicando a regra do sistema (trocar $t \to 2t$) na entrada combinada $x_3(t) = a x_1(t) + b x_2(t)$:
->        $$y_3(t) = x_3(2t) = a x_1(2t) + b x_2(2t) = a y_1(t) + b y_2(t)$$
->      - Bateu exatamente $\implies$ **LINEAR**!
+>    - **O que significa:** um sistema é linear quando obedece ao mesmo tempo à **aditividade** ($x_1 + x_2 \to y_1 + y_2$) e à **homogeneidade/escalamento** ($a x_1 \to a y_1$). Juntamos as duas num único **Teste dos 2 Lados**:
+>      - **Lado Esquerdo (combina as entradas PRIMEIRO, depois passa no sistema):** crie $x_3(t) = a\,x_1(t) + b\,x_2(t)$ e jogue $x_3$ na regra do sistema para achar $y_3(t)$.
+>      - **Lado Direito (passa cada entrada no sistema PRIMEIRO, depois combina as saídas):** calcule $a\,y_1(t) + b\,y_2(t)$ usando $y_1$ e $y_2$.
+>      - **Comparação:** se **Lado Esquerdo $=$ Lado Direito** para quaisquer constantes $a, b$ e quaisquer entradas $x_1, x_2$ $\implies$ **LINEAR**; se sobrar termo cruzado, potência em $a, b$ ou constante solta (ou se $x \equiv 0$ der $y \ne 0$) $\implies$ **NÃO LINEAR**!
+>    - **Aplicando passo a passo em $y(t) = x(2t)$:**
+>      - *Passo A (saídas individuais):* a regra do sistema pega a função de entrada e avalia em $2t$, logo $y_1(t) = x_1(2t)$ e $y_2(t) = x_2(2t)$.
+>      - *Passo B (Lado Esquerdo — jogar $x_3(t) = a\,x_1(t) + b\,x_2(t)$ no sistema, trocando $t \to 2t$):*
+>        $$y_3(t) = x_3(2t) = a\,x_1(2t) + b\,x_2(2t)$$
+>      - *Passo C (Lado Direito — combinar $y_1$ e $y_2$):*
+>        $$a\,y_1(t) + b\,y_2(t) = a\,x_1(2t) + b\,x_2(2t)$$
+>      - **Comparação:** Lado Esquerdo $=$ Lado Direito (expressões 100% idênticas!) $\implies$ **LINEAR**!
+>    - **Contraste rápido para enxergar quando FALHA (NÃO linear):**
+>      - Em $y(t) = x^2(t)$: Lado Esquerdo $= (a x_1 + b x_2)^2 = a^2 x_1^2 + 2ab x_1 x_2 + b^2 x_2^2 \;\ne\; a x_1^2 + b x_2^2 =$ Lado Direito (**NÃO linear!**).
+>      - Em $y(t) = x(2t) + 3$: Lado Esquerdo $= a x_1(2t) + b x_2(2t) + 3 \;\ne\; a x_1(2t) + b x_2(2t) + 3(a + b) =$ Lado Direito (**NÃO linear!**).
 > 2. **Invariância no Tempo (Teste dos 2 Caminhos) $\to$ VARIANTE NO TEMPO (NÃO)**
 >    - **Como provar em qualquer sistema:** compare **2 caminhos** usando um atraso genérico $t_0$:
 >      - **Caminho 1 ($y_1(t)$ — atrasa a entrada PRIMEIRO, depois aplica o sistema):** defina $x_1(t) = x(t - t_0)$ (a função $x_1$ pega o que está dentro dos parênteses e subtrai $t_0$) e jogue $x_1$ na regra do sistema.
