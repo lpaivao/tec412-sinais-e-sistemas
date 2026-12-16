@@ -959,7 +959,7 @@ Um SLIT discreto possui resposta ao impulso $h[n] = u[n + 1]$ e recebe a entrada
 
 ---
 
-- [ ] **S1 — Questão 3 (2,5 pts | Unidade 3 — Pulso Retangular CTFT vs. CTFS)**  
+- [x] **S1 — Questão 3 (2,5 pts | Unidade 3 — Pulso Retangular CTFT vs. CTFS)**  
 Um pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), com Transformada de Fourier $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, é tornado periódico com período $T_0 = 2\text{ s}$ e largura $T = 0{,}4\text{ s}$ (logo $\omega_0 = \pi\text{ rad/s}$). Sobre os coeficientes $a_k$ da Série Exponencial de Fourier desse sinal periódico, assinale a alternativa **correta**:
 - **A)** $a_0 = 0{,}4$, $a_k = X(jk\pi)$ e o primeiro nulo espectral ocorre em $k = \pm 5$.
 - **B)** $a_0 = 0{,}2$, $a_k = \dfrac{\sin(k\pi/5)}{k\pi}$ e todos os coeficientes $a_k$ não nulos possuem fase $\angle a_k = 0\text{ rad}$.
@@ -1006,7 +1006,7 @@ Um pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), c
 
 ---
 
-- [ ] **S1 — Questão 4 (2,5 pts | Unidade 3 — DTFT de Filtro FIR Atrasado)**  
+- [x] **S1 — Questão 4 (2,5 pts | Unidade 3 — DTFT de Filtro FIR Atrasado)**  
 Um SLIT discreto possui resposta ao impulso $h[n] = u[n - 2] - u[n - 6]$ (vale $1$ para $2 \le n \le 5$ e $0$ fora). Para $\Omega \ne 2\pi k$ ($k \in \mathbb{Z}$), determine a expressão simplificada de $H(e^{j\Omega})$:
 - **A)** $H(e^{j\Omega}) = e^{-j\frac{7}{2}\Omega}\,\dfrac{\sin(2\Omega)}{\sin(\Omega/2)}$
 - **B)** $H(e^{j\Omega}) = e^{-j\frac{3}{2}\Omega}\,\dfrac{\sin(2\Omega)}{\sin(\Omega/2)}$
@@ -1032,7 +1032,7 @@ Um SLIT discreto possui resposta ao impulso $h[n] = u[n - 2] - u[n - 6]$ (vale $
 
 # Simulado 2 — Demonstrações & Passos Intermediários
 
-- [ ] **S2 — Questão 1 (2,5 pts | Unidade 1 — Periodicidade em Tempo Discreto)**  
+- [x] **S2 — Questão 1 (2,5 pts | Unidade 1 — Periodicidade em Tempo Discreto)**  
 Analise a periodicidade dos três sinais discretos abaixo:
 - **(I)** $x_1[n] = \cos\!\left(\dfrac{3\pi}{4}n\right)$
 - **(II)** $x_2[n] = \cos(3n)$
@@ -1059,7 +1059,7 @@ Assinale a alternativa **correta**:
 
 ---
 
-- [ ] **S2 — Questão 2 (2,5 pts | Unidade 2 — Causalidade e Estabilidade BIBO em Tempo Discreto)**  
+- [x] **S2 — Questão 2 (2,5 pts | Unidade 2 — Causalidade e Estabilidade BIBO em Tempo Discreto)**  
 Considere o SLIT discreto com resposta ao impulso $h[n] = 3^n\,u[-n - 1]$. Assinale a alternativa **correta**:
 - **A)** O sistema é não causal e instável, pois $h[n] \ne 0$ para $n \le -1$ e a base $3 > 1$ faz a soma divergir.
 - **B)** O sistema é não causal e estável BIBO, pois $h[n] \ne 0$ para $n \le -1$ e $\displaystyle\sum_{n=-\infty}^{+\infty} \lvert h[n]\rvert = \dfrac{1}{2} < \infty$.
@@ -1093,12 +1093,37 @@ Um sinal contínuo, periódico e real $\tilde{x}(t)$ com frequência fundamental
 > [!success]- Conferir Apenas o Gabarito (S2-Q3)
 > **Alternativa D**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S2-Q3)
-> 1. **Pela série exponencial:** $\tilde{y}(t) = \tilde{x}(-t) = \sum_{k=-\infty}^{\infty} a_k e^{-jk\omega_0 t}$. Fazendo $m = -k$: $\tilde{y}(t) = \sum_{m=-\infty}^{\infty} a_{-m} e^{+jm\omega_0 t} \implies \mathbf{b_k = a_{-k}}$. Como $\tilde{x}(t)$ é real, $a_{-k} = a_k^* = \lvert a_k\rvert e^{-j\theta_k}$!
-> 2. Logo: $B_0 = b_0 = a_0 = A_0$, $B_k = 2\lvert b_k\rvert = 2\lvert a_k\rvert = A_k$ e $\phi_k = \measuredangle(a_k^*) = \mathbf{-\theta_k}$.
-> 3. **Conferência em 1 linha nos cossenos:** $\cos(k\omega_0(-t) + \theta_k) = \cos(-(k\omega_0 t - \theta_k)) = \cos(k\omega_0 t - \theta_k)$ (pois $\cos(-\alpha) = \cos(\alpha)$)!
-> - **A), B), C), E) Incorretas:** erram a relação $b_k = a_{-k} = a_k^*$, confundem reversão com deslocamento, ou esquecem que $B_k = 2\lvert b_k\rvert \ge 0$.
-> - **D) Correta:** todos os resultados exatos.
+> [!example]- Ver Resolução Passo a Passo e Análise (S2-Q3 — Em Câmera Lenta!)
+> 1. **O que o enunciado pede:** temos $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{+jk\omega_0 t}$ (com $a_{-k} = a_k^{\ast}$ e $a_k = \lvert a_k\rvert e^{+j\theta_k}$, gerando $A_0 = a_0$, $A_k = 2\lvert a_k\rvert$, fase $\theta_k$). Criamos o sinal espelhado no tempo $\tilde{y}(t) = \tilde{x}(-t)$ e queremos achar seus coeficientes $b_k$ (exponenciais) e $B_0, B_k, \phi_k$ (forma compacta).
+> 2. **Achar $b_k$ pela série exponencial (sem pular nada!):**
+>    - Substituímos $t$ por $(-t)$ na série de $\tilde{x}(t)$:
+>      $$\tilde{y}(t) = \tilde{x}(-t) = \sum_{k=-\infty}^{+\infty} a_k\,e^{+jk\omega_0(-t)} = \sum_{k=-\infty}^{+\infty} a_k\,e^{-jk\omega_0 t}$$
+>    - **Por que ainda não dá para ler $b_k$?** Porque na definição $\tilde{y}(t) = \sum b_k e^{+jk\omega_0 t}$ o expoente precisa ter sinal **POSITIVO** ($+j$), e aqui está **negativo** ($-jk\omega_0 t$)!
+>    - **Fazemos a troca de índice $m = -k$** (logo $k = -m$, o expoente $-jk\omega_0 t$ vira $+jm\omega_0 t$, e os limites $-\infty$ a $+\infty$ continuam iguais porque somar todos os inteiros ao contrário dá o mesmo resultado):
+>      $$\tilde{y}(t) = \sum_{m=-\infty}^{+\infty} a_{-m}\,e^{+jm\omega_0 t}$$
+>    - Renomeando a variável muda $m \to k$ e comparando com $\sum b_k e^{+jk\omega_0 t}$, obtemos:
+>      $$\mathbf{b_k = a_{-k}}$$
+>    - Como $\tilde{x}(t)$ é **real**, já sabemos que $a_{-k} = a_k^{\ast}$, logo:
+>      $$\mathbf{b_k = a_{-k} = a_k^{\ast}}$$
+> 3. **Por que a simetria conjugada $b_{-k} = b_k^{\ast}$ CONTINUA válida?**
+>    - **Intuitivamente:** espelhar um sinal real no tempo ($\tilde{x}(-t)$) gera outro sinal **real** — e todo sinal real obedece a $b_{-k} = b_k^{\ast}$ (**não** precisa ser par!).
+>    - **Algebricamente:** $b_{-k} = a_{-(-k)} = a_k$, e $b_k^{\ast} = (a_k^{\ast})^{\ast} = a_k \implies \mathbf{b_{-k} = b_k^{\ast}}$ sempre!
+> 4. **Achar $B_0$, $B_k$ e $\phi_k$ passando $b_k$ para forma polar:**
+>    - Como $a_k = \lvert a_k\rvert e^{+j\theta_k}$, tirar o conjugado só **troca o sinal do $j$**:
+>      $$b_k = a_k^{\ast} = \lvert a_k\rvert e^{-j\theta_k}$$
+>    - Lendo direto dessa expressão:
+>      - **Componente DC ($k = 0$):** $B_0 = b_0 = a_0 = \mathbf{A_0}$.
+>      - **Amplitude ($k \ge 1$):** como $\lvert a_k^{\ast}\rvert = \lvert a_k\rvert$, temos $B_k = 2\lvert b_k\rvert = 2\lvert a_k\rvert = \mathbf{A_k}$ *(não muda e é sempre $\ge 0$!)*.
+>      - **Fase ($k \ge 1$):** do expoente $e^{-j\theta_k}$, lemos $\mathbf{\phi_k = -\theta_k}$ *(inverte o sinal da fase!)*.
+> 5. **Atalho de 10 segundos direto nos cossenos (conferência infalível!):**
+>    Troque $t \to -t$ na forma compacta e use o fato de que o cosseno é função **par** ($\cos(-\alpha) = \cos(\alpha)$):
+>    $$\tilde{y}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos\!\big(k\omega_0(-t) + \theta_k\big) = A_0 + \sum_{k=1}^{\infty} A_k\cos\!\big(-(k\omega_0 t - \theta_k)\big) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t - \theta_k)$$
+>    Comparando diretamente com $B_0 + \sum B_k\cos(k\omega_0 t + \phi_k)$: **$B_0 = A_0$**, **$B_k = A_k$** e **$\phi_k = -\theta_k$**!
+> - **A) Incorreta:** $b_k = -a_k$ seria inverter na vertical ($-\tilde{x}(t)$), não no tempo ($\tilde{x}(-t)$).
+> - **B) Incorreta:** $b_k = a_k e^{-jk\omega_0}$ seria **atrasar** o sinal ($\tilde{x}(t - 1)$), não reverter!
+> - **C) Incorreta:** pegadinha clássica — a simetria conjugada $b_{-k} = b_k^{\ast}$ só exige que o sinal seja **real**, nunca exige que seja par!
+> - **D) Correta:** todos os resultados ($b_k = a_{-k} = a_k^{\ast}$, $b_{-k} = b_k^{\ast}$, $B_0 = A_0$, $B_k = A_k$ e $\phi_k = -\theta_k$) estão 100% exatos.
+> - **E) Incorreta:** $B_k = 2\lvert b_k\rvert \ge 0$ nunca fica negativo, e a fase inverte para $-\theta_k$ (não se mantém $\theta_k$).
 
 ---
 
