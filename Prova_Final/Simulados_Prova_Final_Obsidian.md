@@ -1130,7 +1130,7 @@ Um sinal contínuo, periódico e real $\tilde{x}(t)$ com frequência fundamental
 
 ---
 
-- [ ] **S2 — Questão 4 (2,5 pts | Unidade 3 — Demonstração da Convolução na CTFT)**  
+- [x] **S2 — Questão 4 (2,5 pts | Unidade 3 — Demonstração da Convolução na CTFT)**  
 Na demonstração da propriedade da convolução para a Transformada de Fourier de Tempo Contínuo (CTFT), $y(t) = x(t) \ast h(t) \implies Y(j\omega) = X(j\omega)H(j\omega)$, parte-se de $Y(j\omega) = \int_{-\infty}^{\infty}\left(\int_{-\infty}^{\infty} x(\tau)h(t - \tau)\,d\tau\right)e^{-j\omega t}\,dt$. Invertendo a ordem das integrais (para sinais absolutamente integráveis) e realizando a mudança de variável $m = t - \tau$, qual é a expressão obtida **imediatamente antes** de fatorar o termo independente de $m$ para fora da integral interna?
 - **A)** $Y(j\omega) = \displaystyle\int_{-\infty}^{\infty} x(\tau)\left(\int_{-\infty}^{\infty} h(m - \tau)\,e^{-j\omega m}\,dm\right)d\tau$
 - **B)** $Y(j\omega) = \displaystyle\int_{-\infty}^{\infty} x(\tau)\left(\int_{-\infty}^{\infty} h(m)\,e^{-j\omega(m - \tau)}\,dm\right)d\tau$
@@ -1165,14 +1165,33 @@ Considere o sinal discreto $x[n] = 1 - \displaystyle\sum_{k=4}^{+\infty} \delta[
 > [!success]- Conferir Apenas o Gabarito (S3-Q1)
 > **Alternativa A** ($M = -1$ e $n_0 = -4$).
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S3-Q1)
-> 1. **Avaliar o somatório:** $\delta[n - 1 - k] = 1 \iff k = n - 1$. Como $k \ge 4$, a soma vale $1$ quando $n - 1 \ge 4 \iff \mathbf{n \ge 5}$, e vale $0$ para $n \le 4$.
-> 2. **Subtrair de $1$:** $x[n] = 1$ para $n \le 4$ e $x[n] = 0$ para $n \ge 5$.
-> 3. **Reescrever como degrau invertido:** $n \le 4 \iff -n + 4 \ge 0$, logo $x[n] = u[-n + 4]$.
->    Comparando $-n + 4$ com $Mn - n_0$: **$M = -1$** e $-n_0 = +4 \implies \mathbf{n_0 = -4}$!
-> - **A) Correta:** $u[(-1)n - (-4)] = u[-n + 4]$, vale $1$ para $n \le 4$.
-> - **B) Incorreta:** pegadinha de sinal ($u[-n - 4]$ vale $1$ para $n \le -4$).
-> - **C), D), E) Incorretas:** erram o sinal de $M$ ou o deslocamento da borda ($n = 4$ vs $n = 5$).
+> [!example]- Ver Resolução Passo a Passo e Análise (S3-Q1 — Em Câmera Lenta!)
+> 1. **Descobrir o que o somatório $\displaystyle\sum_{k=4}^{+\infty} \delta[n - 1 - k]$ vale (abrindo os termos + álgebra):**
+>    - **Abrindo para $k = 4, 5, 6, 7, \dots$:**
+>      $$\sum_{k=4}^{+\infty} \delta[n - 1 - k] = \delta[n - 5] + \delta[n - 6] + \delta[n - 7] + \delta[n - 8] + \dots$$
+>      Cada termo acende ($= 1$) na sua própria posição: em $n = 5$, em $n = 6$, em $n = 7$, e assim até $+\infty$! *(Ou algebricamente: $\delta[n - 1 - k] = 1 \iff k = n - 1$; como o somatório só inclui $k \ge 4$, ele dispara se e somente se $n - 1 \ge 4 \iff \mathbf{n \ge 5}$!)*
+>    - Ou seja, o somatório inteiro nada mais é do que o degrau $u[n - 5]$: vale **$0$ para $n \le 4$** e vale **$1$ para $n \ge 5$**.
+> 2. **Fazer a subtração $x[n] = 1 - (\text{somatório})$:**
+>    - Para **$n \le 4$** (ex.: $n = 0, 1, 2, 3, 4$): o somatório vale $0 \implies x[n] = 1 - 0 = \mathbf{1}$.
+>    - Para **$n \ge 5$** (ex.: $n = 5, 6, 7, \dots$): o somatório vale $1 \implies x[n] = 1 - 1 = \mathbf{0}$.
+>    - Resumindo: $x[n]$ fica ligado ($= 1$) **à esquerda até $n = 4$** e desliga ($= 0$) a partir de $n = 5$.
+> 3. **Reescrever a região $n \le 4$ na forma de degrau $u[\text{arg}]$ (onde $\text{arg} \ge 0$!):**
+>    - Pela definição do degrau, $u[\text{arg}] = 1 \iff \text{arg} \ge 0$.
+>    - Queremos transformar $n \le 4$ numa inequação com **$\ge 0$**! Passando $n$ para a direita (ou multiplicando por $-1$ e invertendo $\le$ para $\ge$):
+>      $$n \le 4 \iff 4 - n \ge 0 \iff \mathbf{-n + 4 \ge 0} \implies x[n] = \mathbf{u[-n + 4]}$$
+> 4. **Extrair $M$ e $n_0$ comparando termo a termo com $u[Mn - n_0]$ (atenção ao sinal de menos!):**
+>    - Alinhando os dois argumentos:
+>      $$Mn - n_0 \;=\; (-1)n + 4 \;=\; (-1)n - (-4)$$
+>    - Coeficiente de $n$: **$M = -1$**.
+>    - Termo constante: $-n_0 = +4 \implies \mathbf{n_0 = -4}$!
+>    - **Conferência relâmpago na fronteira ($n = 4$ e $n = 5$):** substituindo em $u[(-1)n - (-4)] = u[-n + 4]$:
+>      - Em $n = 4$: $u[-4 + 4] = u[0] = 1$ (bate!).
+>      - Em $n = 5$: $u[-5 + 4] = u[-1] = 0$ (bate!).
+> - **A) Correta:** $u[(-1)n - (-4)] = u[-n + 4]$, vale $1$ para $n \le 4$ e $0$ para $n \ge 5$.
+> - **B) Incorreta:** pegadinha clássica de sinal! Daria $u[-n - 4]$, que só liga para $n \le -4$ (em $n = 4$ daria $u[-8] = 0$!).
+> - **C) Incorreta:** com $M = +1$, dá $u[n - 4]$ (liga para a **direita** $n \ge 4$, ao contrário de $x[n]$!).
+> - **D) Incorreta:** daria $u[-n + 5]$, que ainda vale $1$ em $n = 5$ (mas em $n = 5$ já temos $x[5] = 1 - 1 = 0$!).
+> - **E) Incorreta:** dá $u[n + 5]$ (liga para $n \ge -5$, sentido errado e borda errada).
 
 ---
 
