@@ -1316,6 +1316,34 @@ Considere o sistema contínuo de compressão temporal definido por $y(t) = x(2t)
 >      - **Linha 1** *(trocando $x(2t)$ por $a\,x_1(2t) + b\,x_2(2t)$)*: $\;a\,x_1(2t) + b\,x_2(2t)$.
 >      - **Linha 2** *($a\cdot[x_1(2t)] + b\cdot[x_2(2t)]$)*: $\;a\,x_1(2t) + b\,x_2(2t)$.
 >      - **Linha 3:** Linha 1 $=$ Linha 2 letra por letra $\implies$ **LINEAR**!
+>
+> ```mermaid
+> flowchart LR
+>     subgraph C1["Caminho 1: Mistura ANTES, depois passa no sistema"]
+>         direction LR
+>         x1a["x1(t)"] --> m1a["x a"]
+>         x2a["x2(t)"] --> m2a["x b"]
+>         m1a --> sum1["(+) Soma"]
+>         m2a --> sum1
+>         sum1 -->|"a·x1(t) + b·x2(t)"| sys1["Sistema: troca t por 2t"]
+>         sys1 --> out1["Saida 1: a·x1(2t) + b·x2(2t)"]
+>     end
+>
+>     subgraph C2["Caminho 2: Passa no sistema ANTES, depois mistura"]
+>         direction LR
+>         x1b["x1(t)"] --> sys2a["Sistema: troca t por 2t"]
+>         x2b["x2(t)"] --> sys2b["Sistema: troca t por 2t"]
+>         sys2a -->|"x1(2t)"| m1b["x a"]
+>         sys2b -->|"x2(2t)"| m2b["x b"]
+>         m1b --> sum2["(+) Soma"]
+>         m2b --> sum2
+>         sum2 --> out2["Saida 2: a·x1(2t) + b·x2(2t)"]
+>     end
+>
+>     out1 --> cmp{"Saida 1 == Saida 2?"}
+>     out2 --> cmp
+>     cmp -->|"SIM (identicas!)"| res["LINEAR!"]
+> ```
 > 2. **Invariância no Tempo (Teste dos 2 Caminhos) $\to$ VARIANTE NO TEMPO (NÃO)**
 >    - **Como provar em qualquer sistema:** compare **2 caminhos** usando um atraso genérico $t_0$:
 >      - **Caminho 1 ($y_1(t)$ — atrasa a entrada PRIMEIRO, depois aplica o sistema):** defina $x_1(t) = x(t - t_0)$ (a função $x_1$ pega o que está dentro dos parênteses e subtrai $t_0$) e jogue $x_1$ na regra do sistema.
