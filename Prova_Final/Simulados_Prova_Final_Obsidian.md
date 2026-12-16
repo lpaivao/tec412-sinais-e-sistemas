@@ -1154,7 +1154,7 @@ Na demonstração da propriedade da convolução para a Transformada de Fourier 
 
 # Simulado 3 — Foco U1 + Convolução Contínua
 
-- [ ] **S3 — Questão 1 (2,5 pts | Unidade 1 — Soma de Impulsos $\to u[Mn - n_0]$)**  
+- [x] **S3 — Questão 1 (2,5 pts | Unidade 1 — Soma de Impulsos $\to u[Mn - n_0]$)**  
 Considere o sinal discreto $x[n] = 1 - \displaystyle\sum_{k=4}^{+\infty} \delta[n - 1 - k]$. Escrevendo $x[n]$ na forma $x[n] = u[Mn - n_0]$, determine os valores de $M$ e $n_0$:
 - **A)** $M = -1$ e $n_0 = -4$
 - **B)** $M = -1$ e $n_0 = +4$
@@ -1206,14 +1206,34 @@ Considere o sinal contínuo periódico $x(t) = 3 + 4\cos(10\pi t) + 4\sin(30\pi 
 > [!success]- Conferir Apenas o Gabarito (S3-Q2)
 > **Alternativa D** ($P_\infty = 25$ e $x_{\text{RMS}} = 5$).
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S3-Q2)
-> Como as frequências ($0$, $10\pi$ e $30\pi$) são distintas, os termos são **ortogonais** em um período ($T_0 = \frac{2\pi}{10\pi} = 0{,}2\text{ s}$) e as potências se somam (atenção: constante DC entra como $A_0^2$, e cada senoide entra como $\frac{A_k^2}{2}$!):
-> $$P_\infty = 3^2 + \frac{4^2}{2} + \frac{4^2}{2} = 9 + 8 + 8 = \mathbf{25} \implies x_{\text{RMS}} = \sqrt{P_\infty} = \sqrt{25} = \mathbf{5}$$
-> - **A) Incorreta:** esqueceu o divisor $2$ nas senoides ($9 + 16 + 16 = 41$).
-> - **B) Incorreta:** dividiu o termo DC $3^2$ por $2$ indevidamente!
-> - **C) Incorreta:** omitiu um dos termos senoidais ($9 + 8 = 17$).
+> [!example]- Ver Resolução Passo a Passo e Análise (S3-Q2 — Em Câmera Lenta!)
+> 1. **Achar o período fundamental $T_0$ e montar a definição de potência média:**
+>    - As frequências presentes são $\omega = 0$ (constante DC $3$), $\omega_1 = 10\pi\text{ rad/s}$ ($T_1 = \frac{2\pi}{10\pi} = 0{,}2\text{ s}$) e $\omega_2 = 30\pi\text{ rad/s}$ ($T_2 = \frac{2\pi}{30\pi} = \frac{0{,}2}{3}\text{ s}$).
+>    - Em $T_0 = 0{,}2\text{ s}$, o 1º termo completa $1$ ciclo e o 2º termo completa $3$ ciclos $\implies$ período fundamental **$T_0 = 0{,}2\text{ s}$**.
+>    - Pela definição, $P_\infty = \dfrac{1}{T_0}\displaystyle\int_{0}^{T_0} \lvert x(t)\rvert^2\,dt$ e $x_{\text{RMS}} = \sqrt{P_\infty}$.
+> 2. **Abrir o quadrado $x^2(t) = (a + b + c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$:**
+>    $$x^2(t) = \underbrace{3^2}_{=\,9} + \underbrace{16\cos^2(10\pi t)}_{\text{termo 2}} + \underbrace{16\sin^2(30\pi t)}_{\text{termo 3}} + \underbrace{24\cos(10\pi t) + 24\sin(30\pi t) + 32\cos(10\pi t)\sin(30\pi t)}_{\text{termos cruzados (ortogonais!)}}$$
+> 3. **Por que TODOS os 3 termos cruzados integram para ZERO em $[0, T_0]$?**
+>    - $\cos(10\pi t)$ completa $1$ ciclo inteiro em $T_0 = 0{,}2\text{ s}$ $\implies$ área positiva cancela área negativa $\implies$ integral $= 0$.
+>    - $\sin(30\pi t)$ completa $3$ ciclos inteiros em $T_0 = 0{,}2\text{ s}$ $\implies$ integral $= 0$.
+>    - Pelo produto-em-soma ($\cos\alpha\sin\beta = \frac{1}{2}[\sin(\beta+\alpha) + \sin(\beta-\alpha)]$), temos:
+>      $$32\cos(10\pi t)\sin(30\pi t) = 16\sin(40\pi t) + 16\sin(20\pi t)$$
+>      Como $40\pi$ e $20\pi$ completam $4$ e $2$ ciclos inteiros em $T_0 = 0{,}2\text{ s}$ (nenhum vira constante porque $10\pi \ne 30\pi$!), ambos integram para **$0$**! *(É exatamente isso que significa dizer que frequências distintas são **ortogonais**!)*
+> 4. **Calcular a média de cada um dos 3 quadrados individuais (atenção ao $\div 2$!):**
+>    - **Termo DC ($3^2 = 9$):** constante **NÃO oscila**, logo **NÃO divide por $2$**:
+>      $$P_{\text{DC}} = \frac{1}{T_0}\int_{0}^{T_0} 9\,dt = \frac{9\cdot T_0}{T_0} = \mathbf{9}$$
+>    - **Termo $4\cos(10\pi t)$:** usando $\cos^2\theta = \dfrac{1 + \cos(2\theta)}{2}$ (a parte $\cos(20\pi t)$ integra a $0$!):
+>      $$P_1 = \frac{1}{T_0}\int_{0}^{T_0} 16\cdot\frac{1 + \cos(20\pi t)}{2}\,dt = \frac{16}{2} = \frac{4^2}{2} = \mathbf{8}$$
+>    - **Termo $4\sin(30\pi t)$:** usando $\sin^2\theta = \dfrac{1 - \cos(2\theta)}{2}$ (a parte $\cos(60\pi t)$ integra a $0$!):
+>      $$P_2 = \frac{1}{T_0}\int_{0}^{T_0} 16\cdot\frac{1 - \cos(60\pi t)}{2}\,dt = \frac{16}{2} = \frac{4^2}{2} = \mathbf{8}$$
+> 5. **Somar as potências e tirar a raiz quadrada SÓ NO FINAL:**
+>    $$P_\infty = P_{\text{DC}} + P_1 + P_2 = 9 + 8 + 8 = \mathbf{25} \implies x_{\text{RMS}} = \sqrt{P_\infty} = \sqrt{25} = \mathbf{5}$$
+>    *(Conferência bônus por Parseval da Unidade 3: $a_0 = 3$, $a_{\pm 1} = 2$, $a_{\pm 3} = \mp 2j \implies P_\infty = \lvert 3\rvert^2 + 2\lvert 2\rvert^2 + 2\lvert 2j\rvert^2 = 9 + 8 + 8 = 25$!)*
+> - **A) Incorreta:** esqueceu o divisor $2$ nas duas senoides ($9 + 16 + 16 = 41$).
+> - **B) Incorreta:** dividiu a constante DC $3^2$ por $2$ indevidamente ($\frac{9}{2} + 8 + 8 = 20{,}5$)!
+> - **C) Incorreta:** esqueceu uma das duas senoides ($9 + 8 = 17$).
 > - **D) Correta:** $P_\infty = 25$ e $x_{\text{RMS}} = 5$.
-> - **E) Incorreta:** somou valores RMS linearmente em vez de somar potências (quadrados).
+> - **E) Incorreta:** somou os valores RMS linearmente ($3 + \frac{4}{\sqrt{2}} + \frac{4}{\sqrt{2}} = 3 + 4\sqrt{2}$), erro clássico porque $\sqrt{a + b + c} \ne \sqrt{a} + \sqrt{b} + \sqrt{c}$!
 
 ---
 
