@@ -1206,7 +1206,15 @@ Considere o sinal contínuo periódico $x(t) = 3 + 4\cos(10\pi t) + 4\sin(30\pi 
 > [!success]- Conferir Apenas o Gabarito (S3-Q2)
 > **Alternativa D** ($P_\infty = 25$ e $x_{\text{RMS}} = 5$).
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S3-Q2 — Em Câmera Lenta!)
+> [!example]- Ver Resolução Passo a Passo e Análise (S3-Q2 — Atalho + Explicação Completa!)
+> **Forma Simplificada (Atalho de 10 segundos na Prova — sem integral!):**
+> 1. **Checar as frequências:** $0$ (constante DC $3$), $10\pi$ (no $\cos$) e $30\pi$ (no $\sin$). Como são **todas diferentes**, não há produtos cruzados!
+> 2. **Somar as potências direto** *(DC é **ele ao quadrado**, sem $\div 2$; cada senoide é a **amplitude ao quadrado $\div 2$**)*:
+>    $$P_\infty = \underbrace{3^2}_{\text{DC}} + \underbrace{\frac{4^2}{2}}_{P_1} + \underbrace{\frac{4^2}{2}}_{P_2} = 9 + 8 + 8 = \mathbf{25}$$
+> 3. **Tirar a raiz só no final:** $x_{\text{RMS}} = \sqrt{25} = \mathbf{5}$!
+>
+> ---
+> **Por que o atalho funciona? (Explicação em Câmera Lenta pela Integral):**
 > 1. **Achar o período fundamental $T_0$ e montar a definição de potência média:**
 >    - As frequências presentes são $\omega = 0$ (constante DC $3$), $\omega_1 = 10\pi\text{ rad/s}$ ($T_1 = \frac{2\pi}{10\pi} = 0{,}2\text{ s}$) e $\omega_2 = 30\pi\text{ rad/s}$ ($T_2 = \frac{2\pi}{30\pi} = \frac{0{,}2}{3}\text{ s}$).
 >    - Em $T_0 = 0{,}2\text{ s}$, o 1º termo completa $1$ ciclo e o 2º termo completa $3$ ciclos $\implies$ período fundamental **$T_0 = 0{,}2\text{ s}$**.
