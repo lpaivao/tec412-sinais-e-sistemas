@@ -1591,7 +1591,7 @@ Um SLIT contínuo possui entrada $x(t) = 2$ para $0 < t < T$ ($0$ fora) e respos
 
 ---
 
-- [ ] **S5 — Questão 3 (2,5 pts | Unidade 3 — DTFT Poucas Amostras + Saída Periódica)**  
+- [x] **S5 — Questão 3 (2,5 pts | Unidade 3 — DTFT Poucas Amostras + Saída Periódica)**  
 Um SLIT discreto possui resposta ao impulso $h[-1] = 1$, $h[0] = 2$, $h[1] = 1$ ($0$ fora). Quando aplicamos na entrada um sinal periódico $x[n]$ de período $N = 4$ com coeficientes da Série de Fourier Discreta $a_0 = 1$, $a_1 = a_3 = \dfrac{1}{2}$ e $a_2 = 1$, quais são $H(e^{j\Omega})$ e os coeficientes $b_k$ ($k = 0, 1, 2, 3$) da saída $y[n]$?
 - **A)** $H(e^{j\Omega}) = 2 + 2\cos(\Omega)$; $\;b_0 = 4$, $b_1 = 1$, $b_2 = 0$, $b_3 = 1$
 - **B)** $H(e^{j\Omega}) = 2 + 2\cos(\Omega)$; $\;b_0 = 4$, $b_1 = 2$, $b_2 = 0$, $b_3 = 2$
@@ -1695,7 +1695,7 @@ Considere o filtro FIR discreto $h[n] = 1$ para $0 \le n \le 7$ ($N = 8$, $0$ fo
 
 # Simulado 6 — Par/Ímpar, Convolução Esquerda, Onda Quadrada e Blocos
 
-- [ ] **S6 — Questão 1 (2,5 pts | Unidade 1 — Decomposição Par/Ímpar e Energia)**  
+- [x] **S6 — Questão 1 (2,5 pts | Unidade 1 — Decomposição Par/Ímpar e Energia)**  
 Considere o pulso contínuo causal definido por $x(t) = 4$ para $0 < t < 2$ ($0$ fora desse intervalo). Decompondo $x(t)$ em sua parte par $x_e(t)$ e sua parte ímpar $x_o(t)$, determine $x_e(t)$, $x_o(t)$ e as energias totais $E_{x_e}$, $E_{x_o}$ e $E_x$:
 - **A)** $x_e(t) = 4$ em $(-2, 2)$, $x_o(t) = 0$ e $E_{x_e} = E_x = 32$.
 - **B)** $x_e(t) = 2$ em $(-2, 2)$; $x_o(t) = +2$ em $(0, 2)$ e $-2$ em $(-2, 0)$; com $E_{x_e} = 16$, $E_{x_o} = 16$ e $E_x = 32$.
@@ -1732,19 +1732,39 @@ Um SLIT discreto recebe a entrada $x[n] = 2^n\,u[-n]$ e possui resposta ao impul
 > [!success]- Conferir Apenas o Gabarito (S6-Q2)
 > **Alternativa C**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S6-Q2)
-> 1. **Montar a soma:** $y[n] = \sum_{k=-\infty}^{+\infty} 2^k\,u[-k]\,u[n - k - 1]$.
-> 2. **Limites de $k$ pelos degraus:**
->    - $-k \ge 0 \implies \mathbf{k \le 0}$
->    - $n - k - 1 \ge 0 \implies \mathbf{k \le n - 1}$
->    Como ambos impõem limites superiores, $k$ vai de $-\infty$ até $\min(0,\; n - 1)$!
-> 3. **Aplicar a PG infinita à esquerda** ($\sum_{k=-\infty}^{b} 2^k = \frac{2^b}{1 - 1/2} = 2\cdot 2^b = 2^{b+1}$):
->    - **Região 1 ($n - 1 \le 0 \iff n \le 1$):** teto $b = n - 1 \implies y[n] = 2^{(n-1)+1} = \mathbf{2^n}$.
->    - **Região 2 ($n - 1 > 0 \iff n > 1$):** teto $b = 0 \implies y[n] = 2^{0+1} = \mathbf{2}$.
->    *(Conferência na fronteira $n = 1$: $2^1 = 2$! Empata perfeitamente!)*
-> - **A) e E) Incorretas:** erram o fator $2$ da razão $1 - \frac{1}{2} = \frac{1}{2}$ (em $n = 1$, $y[1] = \sum_{k=-\infty}^{0} 2^k = 1 + \frac{1}{2} + \frac{1}{4} + \dots = 2$, nem $1$ nem $4$!).
+> [!example]- Ver Resolução Passo a Passo e Análise (S6-Q2 — Com Fórmulas Gerais de PG Infinita!)
+> **Regra universal de qualquer PG infinita convergente:**
+> $$\text{Soma} = \frac{\text{primeiro (maior) termo}}{1 - \text{razão de decaimento}} \qquad (\text{com } \lvert\text{razão de decaimento}\rvert < 1)$$
+> - **Indo para a DIREITA** ($k$ de $a$ até $+\infty$, com $\lvert r\rvert < 1$):
+>   $$\sum_{k=a}^{+\infty} r^k = \frac{r^a}{1 - r}$$
+> - **Indo para a ESQUERDA** ($k$ de $-\infty$ até $b$, com $\lvert r\rvert > 1$ — os termos diminuem multiplicando por $1/r$!):
+>   $$\sum_{k=-\infty}^{b} r^k = \frac{r^b}{1 - 1/r} = \frac{r^{b+1}}{r - 1}$$
+>
+> ---
+>
+> **Passo 1 — Montar a soma de convolução:**
+> $$y[n] = \sum_{k=-\infty}^{+\infty} 2^k\,u[-k]\,u[n - k - 1]$$
+>
+> **Passo 2 — Achar os limites de $k$ pelos dois degraus:**
+> - Do $u[-k]$: $-k \ge 0 \implies \mathbf{k \le 0}$
+> - Do $u[n - k - 1]$: $n - k - 1 \ge 0 \implies \mathbf{k \le n - 1}$
+> - Como **ambos** impõem limites superiores, $k$ vai de $-\infty$ até o **menor** dos dois tetos: $\min(0,\; n - 1)$!
+>
+> **Passo 3 — Aplicar a PG infinita à esquerda ($r = 2$):**
+> $$\sum_{k=-\infty}^{b} 2^k = \frac{2^b}{1 - 1/2} = \frac{2^{b+1}}{2 - 1} = \mathbf{2^{b+1}}$$
+>
+> - **Região 1 ($n - 1 \le 0 \iff n \le 1$):** o teto mais apertado é $b = n - 1$:
+>   $$y[n] = 2^{(n - 1) + 1} = \mathbf{2^n}$$
+> - **Região 2 ($n - 1 > 0 \iff n > 1$):** o teto mais apertado é $b = 0$:
+>   $$y[n] = 2^{0 + 1} = \mathbf{2}$$
+> - **Conferência na fronteira ($n = 1$):** pela Região 1, $2^1 = 2$ — empata perfeitamente com a Região 2!
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) e E) Incorretas:** erram o fator $2$ da divisão por $1 - \frac{1}{2} = \frac{1}{2}$ (em $n = 1$, $y[1] = \sum_{k=-\infty}^{0} 2^k = 1 + \frac{1}{2} + \frac{1}{4} + \dots = 2$, nem $1$ nem $4$!).
 > - **B) Incorreta:** deslocou a fronteira para $n = 0$ e errou a soma total ($1$ em vez de $2$).
-> - **C) Correta.**
+> - **C) Correta:** $2^n$ para $n \le 1$ e $2$ para $n > 1$.
 > - **D) Incorreta:** achou erroneamente que a saída zera para $n < 1$ (mas $x[n]$ existe até $-\infty$!).
 
 ---
