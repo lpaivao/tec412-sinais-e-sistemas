@@ -1531,12 +1531,17 @@ Considere o sistema acumulador discreto definido por $y[n] = \displaystyle\sum_{
 >   $$y_1[n] = \sum_{k=-\infty}^{n} x[k - n_0]$$
 > - **Passo 2** *(atrasa a saída $y[n - n_0]$: na fórmula original, troca $n$ por $n - n_0$)*:
 >   $$y[n - n_0] = \sum_{k=-\infty}^{n - n_0} x[k]$$
-> - **Passo 3** *(comparar Passo 1 e Passo 2 fazendo a troca de variável $m = k - n_0$ no Passo 1)*:
->   - Quando $k = -\infty \implies m = -\infty$.
->   - Quando $k = n \implies m = n - n_0$.
->   - O Passo 1 vira:
+> - **Passo 3 — Limpar o Passo 1 trocando $m = k - n_0$ (peça por peça!):**
+>   *(Por que $m = k - n_0$? Porque no Passo 2 dentro de $x[\cdot]$ há uma letra só, e no Passo 1 há $k - n_0$ — então batizamos tudo que está lá dentro de $m$ e trocamos os **3 lugares** onde aparece $k$:)*
+>   - **Lugar 1 (dentro de $x[\cdot]$):** $x[k - n_0]$ vira **$x[m]$**.
+>   - **Lugar 2 (limite inferior $k = -\infty$):** $m = -\infty - n_0 = \mathbf{-\infty}$.
+>   - **Lugar 3 (limite superior $k = n$):** $m = \mathbf{n - n_0}$.
+>   - Montando o Passo 1 com os 3 pedaços trocados:
 >     $$y_1[n] = \sum_{m=-\infty}^{n - n_0} x[m]$$
 >   - Como $m$ é só o nome do contador (variável muda, igual ao $k$ do Passo 2!), **Passo 1 $=$ Passo 2** $\implies$ **INVARIANTE NO TEMPO!**
+> - **Conferência com números ($n = 5$, $n_0 = 2$):**
+>   - Passo 1 ($\sum_{k=-\infty}^{5} x[k - 2]$): para $k = 5, 4, 3, \dots$ dá $\dots + x[1] + x[2] + x[3]$.
+>   - Passo 2 ($\sum_{k=-\infty}^{3} x[k]$): para $k = 3, 2, 1, \dots$ dá $\dots + x[1] + x[2] + x[3]$ *(exatamente os mesmos termos!)*.
 >
 > ---
 >
