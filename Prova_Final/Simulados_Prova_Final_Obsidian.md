@@ -1467,7 +1467,7 @@ Um sistema composto discreto é formado pela ligação em **série (cascata)** d
 
 ---
 
-- [ ] **S4 — Questão 4 (2,5 pts | Unidade 3 — EDO + Entrada Cosseno em SLIT Real)**  
+- [x] **S4 — Questão 4 (2,5 pts | Unidade 3 — EDO + Entrada Cosseno em SLIT Real)**  
 Um SLIT contínuo causal é descrito pela equação diferencial $\dfrac{dy(t)}{dt} + 2y(t) = 2x(t)$. Aplicando a entrada $x(t) = \cos(2t)$, a saída assume a forma $y(t) = A\,x(t - t_0)$. Determine os valores de $A$ e $t_0$:
 - **A)** $A = \dfrac{1}{\sqrt{2}}$ e $t_0 = \dfrac{\pi}{4}\text{ s}$
 - **B)** $A = \dfrac{1}{\sqrt{2}}$ e $t_0 = \dfrac{\pi}{8}\text{ s}$
@@ -1503,12 +1503,65 @@ Considere o sistema acumulador discreto definido por $y[n] = \displaystyle\sum_{
 > [!success]- Conferir Apenas o Gabarito (S5-Q1)
 > **Alternativa B**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S5-Q1)
-> - **Memória:** depende de todos os instantes passados $k \le n$ $\implies$ **com memória**.
-> - **Causalidade:** usa apenas $k \le n$ (passado e presente, nunca $k > n$) $\implies$ **causal**.
-> - **Linearidade e Invariância no tempo:** o acumulador é o SLIT clássico com resposta ao impulso $h[n] = u[n]$ $\implies$ **linear e invariante no tempo**.
-> - **Estabilidade BIBO:** para a entrada limitada $x[n] = u[n]$ ($\lvert x[n]\rvert \le 1$), a saída é $y[n] = (n + 1)u[n] \to \infty$ (e $\sum \lvert h[n]\rvert = \sum_{n=0}^{\infty} 1 = \infty$) $\implies$ **instável BIBO**.
-> - **B) Correta!** Todas as demais falham em memória, causalidade, invariância ou estabilidade.
+> [!example]- Ver Resolução Passo a Passo e Análise (S5-Q1 — Em Câmera Lenta!)
+> **O que o acumulador faz:** em cada instante $n$, ele **soma todas as amostras que já chegaram até hoje** ($k \le n$):
+> $$y[n] = \dots + x[n - 2] + x[n - 1] + x[n]$$
+>
+> ---
+>
+> **1. Memória $\to$ COM MEMÓRIA**
+> - Para calcular $y[n]$, precisa guardar todos os valores passados ($x[n-1], x[n-2], \dots$), não usa apenas $x[n]$.
+>
+> **2. Causalidade $\to$ CAUSAL**
+> - O somatório para em $k = n$ (usa apenas o passado e o presente $k \le n$, nunca olha para o futuro $k > n$).
+>
+> ---
+>
+> **3. Linearidade (Molde Mecânico de 3 Linhas) $\to$ LINEAR**
+> - **Linha 1** *(troca $x[k]$ por $a\,x_1[k] + b\,x_2[k]$ dentro do somatório e separa a soma)*:
+>   $$\sum_{k=-\infty}^{n} \big(a\,x_1[k] + b\,x_2[k]\big) = a\sum_{k=-\infty}^{n} x_1[k] + b\sum_{k=-\infty}^{n} x_2[k]$$
+> - **Linha 2** *($a\cdot[y_1] + b\cdot[y_2]$)*:
+>   $$a\sum_{k=-\infty}^{n} x_1[k] + b\sum_{k=-\infty}^{n} x_2[k]$$
+> - **Linha 3:** Linha 1 $=$ Linha 2 letra por letra $\implies$ **LINEAR!**
+>
+> ---
+>
+> **4. Invariância no Tempo (Regra Direta em 3 Passos) $\to$ INVARIANTE NO TEMPO**
+> - **Passo 1** *(atrasa só a entrada: troca $x[k]$ por $x[k - n_0]$; o limite superior $n$ não muda!)*:
+>   $$y_1[n] = \sum_{k=-\infty}^{n} x[k - n_0]$$
+> - **Passo 2** *(atrasa a saída $y[n - n_0]$: na fórmula original, troca $n$ por $n - n_0$)*:
+>   $$y[n - n_0] = \sum_{k=-\infty}^{n - n_0} x[k]$$
+> - **Passo 3** *(comparar Passo 1 e Passo 2 fazendo a troca de variável $m = k - n_0$ no Passo 1)*:
+>   - Quando $k = -\infty \implies m = -\infty$.
+>   - Quando $k = n \implies m = n - n_0$.
+>   - O Passo 1 vira:
+>     $$y_1[n] = \sum_{m=-\infty}^{n - n_0} x[m]$$
+>   - Como $m$ é só o nome do contador (variável muda, igual ao $k$ do Passo 2!), **Passo 1 $=$ Passo 2** $\implies$ **INVARIANTE NO TEMPO!**
+>
+> ---
+>
+> **5. Estabilidade BIBO (Testando com entrada limitada!) $\to$ INSTÁVEL BIBO**
+> - **Passo 1 — Jogar uma entrada limitada:** escolha o degrau **$x[n] = u[n]$** (só vale $0$ ou $1$, então tem teto vertical $\lvert x[n]\rvert \le 1$).
+> - **Passo 2 — Ver o que sai na mão:**
+>   - Para $n < 0$: só soma zeros $\implies y[n] = 0$.
+>   - Em $n = 0$: $y[0] = 1$.
+>   - Em $n = 1$: $y[1] = 1 + 1 = 2$.
+>   - Em $n = 2$: $y[2] = 1 + 1 + 1 = 3$.
+>   - Em geral ($n \ge 0$): soma o número $1$ um total de $(n + 1)$ vezes:
+>     $$y[n] = (n + 1)\,u[n]$$
+> - **Passo 3 — Conferir se estoura verticalmente:**
+>   - Em $n = 1000$, $y[1000] = 1001$; quando $n \to +\infty$, **$y[n] \to +\infty$**!
+>   - Como uma entrada presa no teto $1$ gerou uma saída que sobe **sem teto vertical**, o sistema é **INSTÁVEL BIBO!**
+> - *(Conferência bônus pela resposta ao impulso: com $x[n] = \delta[n]$, sai $h[n] = u[n]$, e $\sum_{n=0}^{+\infty} \lvert u[n]\rvert = 1 + 1 + 1 + \dots = \infty \implies$ instável!)*
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Incorreta:** diz "sem memória" (falso, depende de todo o passado $k \le n$).
+> - **B) Correta:** com memória, causal, linear, invariante no tempo e instável BIBO!
+> - **C) Incorreta:** diz "estável BIBO" (falso, com $x[n] = u[n]$ a saída vai para $+\infty$).
+> - **D) Incorreta:** diz "não causal" (falso, só usa $k \le n$).
+> - **E) Incorreta:** diz "variante no tempo" (falso, Passo 1 $=$ Passo 2!).
 
 ---
 
