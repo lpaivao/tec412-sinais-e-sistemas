@@ -1295,7 +1295,7 @@ Para o sinal contínuo periódico $x(t) = 1 + 2\cos\!\left(\dfrac{3\pi}{2}t\righ
 
 # Simulado 4 — SLITs, Interconexões & Cosseno
 
-- [ ] **S4 — Questão 1 (2,5 pts | Unidade 1 — Propriedades de $y(t) = x(2t)$)**  
+- [x] **S4 — Questão 1 (2,5 pts | Unidade 1 — Propriedades de $y(t) = x(2t)$)**  
 Considere o sistema contínuo de compressão temporal definido por $y(t) = x(2t)$. Assinale a alternativa que classifica **corretamente** suas propriedades:
 - **A)** Linear, invariante no tempo, causal e estável BIBO.
 - **B)** Linear, variante no tempo, causal e estável BIBO.
@@ -1403,14 +1403,47 @@ Um sistema composto discreto é formado pela ligação em **série (cascata)** d
 > [!success]- Conferir Apenas o Gabarito (S4-Q3)
 > **Alternativa D**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S4-Q3)
-> 1. **Paralelo (soma):** $h_p[n] = h_2[n] + h_3[n] = u[n] + \delta[n - 2]$.
-> 2. **Série (convolução + propriedade distributiva):**
+> [!example]- Ver Resolução Passo a Passo e Análise (S4-Q3 — Em Câmera Lenta + Diagrama!)
+> **Como enxergar a rede do enunciado:** $h_1[n]$ está em **série (cascata)** com o **paralelo** de $h_2[n]$ e $h_3[n]$:
+>
+> ```mermaid
+> flowchart LR
+>     X["x[n]"] --> H1["h1[n] = delta[n] - delta[n-1]"]
+>     H1 --> SP((" "))
+>     SP --> H2["h2[n] = u[n]"]
+>     SP --> H3["h3[n] = delta[n-2]"]
+>     H2 --> SUM["(+) Soma"]
+>     H3 --> SUM
+>     SUM --> Y["y[n]"]
+> ```
+>
+> **As 2 regras de interconexão + 2 atalhos que resolvem tudo (sem somatório!):**
+> - **Paralelo = SOMA** ($h_p = h_2 + h_3$); **Série = CONVOLUÇÃO** ($h_{\text{eq}} = h_1 \ast h_p$).
+> - **Atalho 1 (convolução com impulso só desloca):** $f[n] \ast \delta[n] = f[n]$, $\;f[n] \ast \delta[n - n_0] = f[n - n_0]$, e $\delta[n - a] \ast \delta[n - b] = \delta[n - (a + b)]$ *(soma os atrasos!)*.
+> - **Atalho 2 (diferença de degraus):** $u[n] - u[n - 1] = \delta[n]$ *(os $1$s de $n \ge 1$ se cancelam e sobra apenas o $1$ em $n = 0$!)*.
+>
+> 1. **Passo 1 — Reduzir o PARALELO (somar $h_2$ e $h_3$):**
+>    $$h_p[n] = h_2[n] + h_3[n] = u[n] + \delta[n - 2]$$
+> 2. **Passo 2 — Reduzir a SÉRIE (convoluir $h_1 \ast h_p$ fazendo o "chuveirinho" / distributiva):**
 >    $$h_{\text{eq}}[n] = h_1[n] \ast h_p[n] = \big(\delta[n] - \delta[n - 1]\big) \ast \big(u[n] + \delta[n - 2]\big)$$
->    $$= \underbrace{\big(u[n] - u[n - 1]\big)}_{=\,\delta[n]} + \big(\delta[n - 2] - \delta[n - 3]\big) = \mathbf{\delta[n] + \delta[n - 2] - \delta[n - 3]}$$
-> 3. **Propriedades:** $h_{\text{eq}}[n] = 0$ para $n < 0 \implies$ **causal**; e $\sum \lvert h_{\text{eq}}[n]\rvert = 1 + 1 + 1 = 3 < \infty \implies$ **estável BIBO**! *(O diferenciador cancelou a instabilidade do degrau $u[n]$!)*
-> - **A) e C) Incorretas:** não simplificaram $u[n] - u[n-1] = \delta[n]$ (ou somaram em vez de convoluir na série).
-> - **B) e E) Incorretas:** erram causalidade ou sinais dos impulsos. **D) Correta!**
+>    Abrindo os **4 produtos da distributiva** um por um usando o Atalho 1:
+>    - 1º termo: $\delta[n] \ast u[n] = \mathbf{u[n]}$
+>    - 2º termo: $\delta[n] \ast \delta[n - 2] = \mathbf{\delta[n - 2]}$
+>    - 3º termo: $-\delta[n - 1] \ast u[n] = \mathbf{-u[n - 1]}$
+>    - 4º termo: $-\delta[n - 1] \ast \delta[n - 2] = \mathbf{-\delta[n - 3]}$ *(somou os atrasos: $-1 - 2 = -3$!)*
+> 3. **Passo 3 — Agrupar e simplificar usando o Atalho 2 ($u[n] - u[n - 1] = \delta[n]$):**
+>    $$h_{\text{eq}}[n] = \underbrace{\big(u[n] - u[n - 1]\big)}_{=\,\delta[n]} + \delta[n - 2] - \delta[n - 3] = \mathbf{\delta[n] + \delta[n - 2] - \delta[n - 3]}$$
+> 4. **Passo 4 — Classificar Causalidade e Estabilidade BIBO direto de $h_{\text{eq}}[n]$:**
+>    As únicas amostras não nulas de $h_{\text{eq}}[n]$ são: $h_{\text{eq}}[0] = +1$, $h_{\text{eq}}[2] = +1$ e $h_{\text{eq}}[3] = -1$ (todas as outras são $0$!).
+>    - **Causalidade:** como $h_{\text{eq}}[n] = 0$ para todo $n < 0 \implies$ **CAUSAL!**
+>    - **Estabilidade BIBO:** somando os **módulos** (atenção: $\lvert -1\rvert = +1$):
+>      $$\sum_{n=-\infty}^{+\infty} \lvert h_{\text{eq}}[n]\rvert = \lvert +1\rvert + \lvert +1\rvert + \lvert -1\rvert = 1 + 1 + 1 = \mathbf{3} < \infty \implies \textbf{ESTÁVEL BIBO!}$$
+>      *(Note que mesmo $h_2[n] = u[n]$ sendo instável sozinho, o diferenciador $h_1[n] = \delta[n] - \delta[n - 1]$ em série **cancelou** a cauda infinita do degrau!)*
+> - **A) Incorreta:** esqueceu de simplificar $u[n] - u[n - 1] = \delta[n]$ (e classificou como instável por causa do $u[n]$).
+> - **B) Incorreta:** acertou $h_{\text{eq}}[n]$, mas disse "não causal" (errado, pois $h_{\text{eq}}[n] = 0$ para todo $n < 0$!).
+> - **C) Incorreta:** somou $h_1 + h_2 + h_3$ em vez de **convoluir** $h_1$ com o paralelo!
+> - **D) Correta:** $h_{\text{eq}}[n] = \delta[n] + \delta[n - 2] - \delta[n - 3]$, causal e estável BIBO!
+> - **E) Incorreta:** inverteu os sinais de $+\delta[n - 2]$ e $-\delta[n - 3]$.
 
 ---
 
