@@ -2342,6 +2342,23 @@ Considere um SLIT discreto com resposta ao impulso $h[n] = \left(\dfrac{1}{3}\ri
 >
 > Ele está dividido em **6 Blocos de Raciocínio (12 questões fechadas A–E)**. Antes de cada bloco existe uma caixa **"Quando reconhecer + Qual método e fórmulas usar"** explicando exatamente como identificar o padrão na hora da prova e qual receita aplicar!
 
+### Mapa de Origem das 12 Questões (3ª Prova vs. 3ª Lista)
+
+| Questão | Bloco | Origem Exata | Referência Oficial |
+| :---: | :---: | :---: | :--- |
+| **S11-Q1** | A | **`[3ª LISTA]`** | 3ª Lista — Q5 (Oppenheim Ex. 3.3: MDC + Euler) |
+| **S11-Q2** | A | **`[3ª LISTA]`** | 3ª Lista — Q5 (Oppenheim Ex. 3.1 e 3.21: $a_k \to$ cossenos) |
+| **S11-Q3** | B | **`[3ª LISTA]`** | 3ª Lista — Q5 (Oppenheim Ex. 3.4: integral da onda quadrada) |
+| **S11-Q4** | C | **`[3ª PROVA + 3ª LISTA]`** | **3ª Prova Q2** + 3ª Lista Q3 (pulso $\Pi$: $a_0$, $a_k$, 1º nulo e fase) |
+| **S11-Q5** | C | **`[3ª PROVA]`** | **3ª Prova Q2** (conceitual de envoltória e efeito de $T$ e $T_0$) |
+| **S11-Q6** | D | **`[3ª PROVA]`** | **3ª Prova Q3** (série compacta de sinal real sob deslocamento temporal) |
+| **S11-Q7** | D | **`[3ª LISTA]`** | 3ª Lista — Q4 / Prova Antiga Q1 (demonstração da forma compacta real) |
+| **S11-Q8** | E | **`[3ª LISTA]`** | 3ª Lista — Q6 (Oppenheim Ex. 3.38: DTFT de 5 amostras sem PG) |
+| **S11-Q9** | E | **`[3ª PROVA + 3ª LISTA]`** | **3ª Prova Q1** + 3ª Lista Q2 (DTFT por PG finita + metade do expoente) |
+| **S11-Q10** | E | **`[3ª LISTA]`** | 3ª Lista — Q2 (gráficos de magnitude/fase e conclusões para $N = 5$) |
+| **S11-Q11** | F | **`[3ª LISTA]`** | 3ª Lista — Q7 (Oppenheim Ex. 6.1: ganho $A$ e atraso $t_0$ em SLIT real) |
+| **S11-Q12** | F | **`[3ª PROVA + 3ª LISTA]`** | **3ª Prova Q4** + 3ª Lista Q8 nova (demonstração da convolução na DTFT) |
+
 ---
 
 ## Bloco A — Série de Fourier por Euler (SEM Integral!) *(Lista 3 Q5: Ex. 3.3, Ex. 3.1 e Ex. 3.21)*
@@ -2364,7 +2381,7 @@ Considere um SLIT discreto com resposta ao impulso $h[n] = \left(\dfrac{1}{3}\ri
 >   4. **Cada $k > 0$ não nulo:** passe $a_k$ para forma polar (Rosa dos Ventos: $+A \to 0$, $+Aj \to +\frac{\pi}{2}$, $-A \to \pi$, $-Aj \to -\frac{\pi}{2}$) e jogue direto em:
 >      $$2\lvert a_k\rvert\cos(k\omega_0 t + \phi_k)$$
 
-- [ ] **S11 — Questão 1 (Bloco A — Ida: MDC + Euler | Estilo Lista 3 Q5 — Ex. 3.3)**  
+- [ ] **S11 — Questão 1 ([3ª LISTA] Bloco A — Ida: MDC + Euler | Lista 3 Q5 — Ex. 3.3)**  
 Para o sinal contínuo periódico $x(t) = 3 + 4\cos\!\left(\dfrac{4\pi}{5}t\right) + 2\sin\!\left(\dfrac{6\pi}{5}t\right)$, determine a frequência fundamental $\omega_0$ e todos os coeficientes não nulos $a_k$ da Série Exponencial de Fourier:
 - **A)** $\omega_0 = \dfrac{\pi}{5}\text{ rad/s}$; $\;a_0 = 3$, $a_{\pm 4} = 2$, $a_6 = -j$, $a_{-6} = +j$
 - **B)** $\omega_0 = \dfrac{2\pi}{5}\text{ rad/s}$; $\;a_0 = 3$, $a_{\pm 2} = 2$, $a_3 = +j$, $a_{-3} = -j$
@@ -2409,7 +2426,7 @@ Para o sinal contínuo periódico $x(t) = 3 + 4\cos\!\left(\dfrac{4\pi}{5}t\righ
 
 ---
 
-- [ ] **S11 — Questão 2 (Bloco A — Volta: Coeficientes $\to$ Cossenos | Estilo Lista 3 Q5 — Ex. 3.1 / 3.21)**  
+- [ ] **S11 — Questão 2 ([3ª LISTA] Bloco A — Volta: Coeficientes $\to$ Cossenos | Lista 3 Q5 — Ex. 3.1 / 3.21)**  
 Um sinal contínuo periódico real $x(t)$ possui período fundamental $T = 10\text{ s}$ e seus únicos coeficientes não nulos da Série Exponencial de Fourier são:
 $$a_0 = 1, \qquad a_1 = a_{-1}^{\ast} = -3j, \qquad a_4 = a_{-4} = 5$$
 Expresse $x(t)$ na forma $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omega_k t + \phi_k)$:
@@ -2471,7 +2488,7 @@ Expresse $x(t)$ na forma $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omeg
 >    $$e^{-j2k\pi} = +1 \qquad\text{e}\qquad e^{-jk\pi} = (-1)^k$$
 >    Depois separar **$k$ par** ($(-1)^k = +1 \implies a_k = 0$) e **$k$ ímpar** ($(-1)^k = -1$) e lembrar de **$\dfrac{1}{j} = -j$**!
 
-- [ ] **S11 — Questão 3 (Bloco B — Integral da CTFS de Onda Quadrada | Estilo Lista 3 Q5 — Ex. 3.4)**  
+- [ ] **S11 — Questão 3 ([3ª LISTA] Bloco B — Integral da CTFS de Onda Quadrada | Lista 3 Q5 — Ex. 3.4)**  
 Use a equação de análise da Série de Fourier $a_k = \dfrac{1}{T_0}\displaystyle\int_{T_0} x(t)\,e^{-jk\omega_0 t}\,dt$ para o sinal contínuo periódico com frequência fundamental $\omega_0 = \pi\text{ rad/s}$ ($T_0 = 2\text{ s}$) definido por:
 $$x(t) = \begin{cases} +2, & 0 \le t < 1 \\ -2, & 1 \le t < 2 \end{cases}$$
 Determine os coeficientes $a_k$ de $x(t)$:
@@ -2533,7 +2550,7 @@ Determine os coeficientes $a_k$ de $x(t)$:
 >    - **Diminuir $T$** (pulso mais fino no tempo) $\implies$ **AUMENTA** a frequência do 1º zero $\frac{2\pi}{T}$ (**alarga** o espectro para frequências mais altas!).
 >    - **Aumentar $T_0$** (afastar os pulsos) $\implies$ **DIMINUI** o espaçamento $\omega_0 = \frac{2\pi}{T_0}$ entre hastes (**não** muda os zeros em $\omega$!).
 
-- [ ] **S11 — Questão 4 (Bloco C — Cálculo Numérico + 1º Nulo + Fase | Estilo Lista 3 Q3 e Prova 3 Q2)**  
+- [ ] **S11 — Questão 4 ([3ª PROVA + 3ª LISTA] Bloco C — Cálculo Numérico + 1º Nulo + Fase | Prova 3 Q2 + Lista 3 Q3)**  
 O pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), cuja CTFT é $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, é tornado periódico com **$T_0 = 1\text{ s}$** ($\omega_0 = 2\pi\text{ rad/s}$) e largura **$T = 0{,}25\text{ s}$**. Sobre os coeficientes $a_k$ da Série de Fourier, assinale a alternativa **correta**:
 - **A)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 2$ e $\angle a_5 = 0\text{ rad}$.
 - **B)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = 0\text{ rad}$.
@@ -2576,7 +2593,7 @@ O pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), cu
 
 ---
 
-- [ ] **S11 — Questão 5 (Bloco C — Conceitual: Envoltória, Efeito de $T$ e $T_0$ | Estilo Prova 3 Q2)**  
+- [ ] **S11 — Questão 5 ([3ª PROVA] Bloco C — Conceitual: Envoltória, Efeito de $T$ e $T_0$ | Prova 3 Q2)**  
 Sobre a comparação espectral entre o pulso retangular isolado $x(t) = \Pi(t/T)$ (transformada $X(j\omega)$) e sua repetição periódica $\tilde{x}(t)$ com período $T_0 > T$ (coeficientes $a_k$, $\omega_0 = 2\pi/T_0$), assinale a única alternativa **correta**:
 - **A)** Como $x(t)$ é par e real, $X(j\omega)$ nunca assume valores negativos e sua fase é nula ($\angle X(j\omega) = 0$) para todo $\omega \in \mathbb{R}$.
 - **B)** Diminuir a largura $T$ do pulso pela metade (mantendo $T_0$ fixo) faz o 1º cruzamento por zero em $\omega$ cair pela metade, tornando o espectro mais estreito.
@@ -2611,7 +2628,7 @@ Sobre a comparação espectral entre o pulso retangular isolado $x(t) = \Pi(t/T)
 >    - **Adiantamento $\tilde{x}(t + \tau)$:** $b_k = a_k e^{+jk\omega_0\tau} \implies \mathbf{\phi_k = \theta_k + k\omega_0\tau}$
 >    - **Reversão $\tilde{x}(-t)$:** $b_k = a_{-k} = a_k^{\ast} \implies \mathbf{\phi_k = -\theta_k}$
 
-- [ ] **S11 — Questão 6 (Bloco D — Adiantamento na Série Compacta | Variação Direta da Prova 3 Q3)**  
+- [ ] **S11 — Questão 6 ([3ª PROVA] Bloco D — Adiantamento na Série Compacta | Prova 3 Q3)**  
 Um sinal contínuo, periódico e real $\tilde{x}(t)$ possui Série Exponencial $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$ (com $a_{-k} = a_k^{\ast}$ e $a_k = \lvert a_k\rvert e^{j\theta_k}$) e forma compacta $\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k)$. Definindo o sinal **adiantado** no tempo $\tilde{y}(t) = \tilde{x}(t + \tau)$ (com $\tau > 0$), com coeficientes $b_k$ e forma compacta $\tilde{y}(t) = B_0 + \sum_{k=1}^{\infty} B_k\cos(k\omega_0 t + \phi_k)$, assinale a alternativa **correta**:
 - **A)** $b_k = a_k e^{-jk\omega_0\tau}$, mantendo $b_{-k} = b_k^{\ast}$, com $B_0 = A_0$, $B_k = A_k$ e $\phi_k = \theta_k - k\omega_0\tau$.
 - **B)** $b_k = a_k e^{+jk\omega_0\tau}$, mantendo $b_{-k} = b_k^{\ast}$, com $B_0 = A_0$, $B_k = A_k$ e $\phi_k = \theta_k + k\omega_0\tau$ para todo $k \ge 1$.
@@ -2650,7 +2667,7 @@ Um sinal contínuo, periódico e real $\tilde{x}(t)$ possui Série Exponencial $
 
 ---
 
-- [ ] **S11 — Questão 7 (Bloco D — Demonstração da Forma Compacta Real | Estilo Lista 3 Q4 / Prova Antiga Q1)**  
+- [ ] **S11 — Questão 7 ([3ª LISTA] Bloco D — Demonstração da Forma Compacta Real | Lista 3 Q4 / Prova Antiga Q1)**  
 Na demonstração de que qualquer sinal contínuo periódico real $x(t) = \sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$ pode ser escrito como $x(t) = a_0 + \sum_{k=1}^{+\infty} A_k\cos(k\omega_0 t + \theta_k)$, qual passo algébrico justifica **simultaneamente** o desaparecimento da parte imaginária e o aparecimento do fator $2$ em $A_k = 2\lvert a_k\rvert$?
 - **A)** Como $x(t)$ é real, $a_k = 0$ para todo $k < 0$, restando apenas o somatório de $k = 1$ até $+\infty$.
 - **B)** A partir de $x(t) = x^{\ast}(t)$ obtém-se $a_{-k} = a_k^{\ast}$; escrevendo $a_k = \lvert a_k\rvert e^{j\theta_k}$ e $a_{-k} = \lvert a_k\rvert e^{-j\theta_k}$, cada par simétrico $(+k, -k)$ combina-se como $\lvert a_k\rvert\big(e^{j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\big) = 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$ pela fórmula de Euler.
@@ -2701,7 +2718,7 @@ Na demonstração de que qualquer sinal contínuo periódico real $x(t) = \sum_{
 >     - **Magnitude:** $\lvert H\rvert \ge 0$ sempre; pico $N$ em $\Omega = 0$ (**passa-baixas!**); zeros em **$\Omega = \pm\frac{2\pi m}{N}$** ($m$ não múltiplo de $N$).
 >     - **Fase:** reta de inclinação **$-\dfrac{N - 1}{2}$** no lóbulo central, com **saltos verticais de $\pm\pi$** em cada zero!
 
-- [ ] **S11 — Questão 8 (Bloco E1 — Poucas Amostras Sem PG | Espelho Direto da Lista 3 Q6 — Ex. 3.38)**  
+- [ ] **S11 — Questão 8 ([3ª LISTA] Bloco E1 — Poucas Amostras Sem PG | Lista 3 Q6 — Ex. 3.38)**  
 Considere o SLIT discreto com resposta ao impulso:
 $$h[n] = \begin{cases} +2, & 0 \le n \le 2 \\ -2, & -2 \le n \le -1 \\ 0, & \text{caso contrário} \end{cases}$$
 Determine a expressão simplificada de sua resposta em frequência $H(e^{j\Omega})$:
@@ -2744,7 +2761,7 @@ Determine a expressão simplificada de sua resposta em frequência $H(e^{j\Omega
 
 ---
 
-- [ ] **S11 — Questão 9 (Bloco E2 — PG Finita + Metade do Expoente | Variação Direta da Prova 3 Q1)**  
+- [ ] **S11 — Questão 9 ([3ª PROVA + 3ª LISTA] Bloco E2 — PG Finita + Metade do Expoente | Prova 3 Q1 + Lista 3 Q2)**  
 Um filtro de média móvel **normalizado** (SLIT discreto) possui resposta ao impulso:
 $$h[n] = \begin{cases} \dfrac{1}{N}, & \text{para } 0 \le n \le N - 1 \\ 0, & \text{caso contrário} \end{cases}$$
 Determine o valor de $H(e^{j0})$ e a expressão simplificada de $H(e^{j\Omega})$ para $\Omega \ne 2\pi k$ ($k \in \mathbb{Z}$):
@@ -2780,7 +2797,7 @@ Determine o valor de $H(e^{j0})$ e a expressão simplificada de $H(e^{j\Omega})$
 
 ---
 
-- [ ] **S11 — Questão 10 (Bloco E2 — Leitura de Gráficos e Conclusões | Espelho Direto da Lista 3 Q2 com $N = 5$)**  
+- [ ] **S11 — Questão 10 ([3ª LISTA] Bloco E2 — Leitura de Gráficos e Conclusões | Lista 3 Q2 com $N = 5$)**  
 Considere o filtro FIR discreto $h[n] = 1$ para $0 \le n \le 4$ ($N = 5$, $0$ fora), cuja resposta em frequência é $H(e^{j\Omega}) = e^{-j2\Omega}\,\dfrac{\sin(5\Omega/2)}{\sin(\Omega/2)}$ para $\Omega \ne 2\pi k$. Analisando os gráficos de magnitude $\lvert H(e^{j\Omega})\rvert$ e fase $\measuredangle H(e^{j\Omega})$ no intervalo fundamental $[-\pi, +\pi]$, assinale a alternativa **correta**:
 - **A)** O filtro é **passa-baixas** (pico $5$ em $\Omega = 0$), periódico de período $2\pi$, zera em $\Omega = \pm\dfrac{2\pi}{5}$ e $\pm\dfrac{4\pi}{5}$, e sua fase tem inclinação constante $-2$ no lóbulo principal $\left(-\dfrac{2\pi}{5}, +\dfrac{2\pi}{5}\right)$ com saltos de $\pm\pi$ nos cruzamentos por zero.
 - **B)** O filtro tem pico $5$ em $\Omega = 0$, zera em $\Omega = \pm\dfrac{2\pi}{5}$ e $\pm\dfrac{4\pi}{5}$, mas sua fase é a reta contínua $-2\Omega$ em todo $[-\pi, +\pi]$, sem nenhum salto.
@@ -2826,7 +2843,7 @@ Considere o filtro FIR discreto $h[n] = 1$ para $0 \le n \le 4$ ($N = 5$, $0$ fo
 >        $$\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
 >     5. Quebrar $e^{-j\Omega(m+k)} = e^{-j\Omega m}\cdot e^{-j\Omega k}$ e puxar $e^{-j\Omega k}$ para fora do $\sum_m \implies X(e^{j\Omega})\cdot H(e^{j\Omega})$!
 
-- [ ] **S11 — Questão 11 (Bloco F1 — Ganho $A$ e Atraso $t_0$ em SLIT Real | Espelho Direto da Lista 3 Q7 — Ex. 6.1)**  
+- [ ] **S11 — Questão 11 ([3ª LISTA] Bloco F1 — Ganho $A$ e Atraso $t_0$ em SLIT Real | Lista 3 Q7 — Ex. 6.1)**  
 Um SLIT contínuo com resposta ao impulso **real** $h(t)$ e resposta em frequência $H(j\omega) = \lvert H(j\omega)\rvert e^{j\measuredangle H(j\omega)}$ recebe a entrada $x(t) = \cos(4t + \phi_0)$, produzindo a saída $y(t) = A\,x(t - t_0)$. Sabendo que em $\omega_0 = 4\text{ rad/s}$ o sistema apresenta $H(j4) = 3\,e^{-j\pi/3}$, assinale a alternativa que traz as expressões gerais de $A$ e $t_0$ e seus respectivos valores numéricos:
 - **A)** $A = \lvert H(j\omega_0)\rvert = 3$ e $t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0} = +\dfrac{\pi}{3}\text{ s}$
 - **B)** $A = \lvert H(j\omega_0)\rvert = 3$ e $t_0 = +\dfrac{\measuredangle H(j\omega_0)}{\omega_0} = -\dfrac{\pi}{12}\text{ s}$
@@ -2862,7 +2879,7 @@ Um SLIT contínuo com resposta ao impulso **real** $h(t)$ e resposta em frequên
 
 ---
 
-- [ ] **S11 — Questão 12 (Bloco F2 — Demonstração da Convolução na DTFT | Espelho Direto da Lista 3 Q8 e Prova 3 Q4)**  
+- [ ] **S11 — Questão 12 ([3ª PROVA + 3ª LISTA] Bloco F2 — Demonstração da Convolução na DTFT | Prova 3 Q4 + Lista 3 Q8)**  
 Na demonstração da propriedade da convolução para a DTFT ($y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$), após inverter a ordem dos somatórios chega-se a:
 $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{n=-\infty}^{+\infty} h[n - k]\,e^{-j\Omega n}\right)$$
 Assinale a alternativa que executa **corretamente** a mudança de variável $m = n - k$ e a fatoração final que conclui a demonstração:
