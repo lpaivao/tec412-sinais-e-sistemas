@@ -2525,7 +2525,7 @@ Um sinal contínuo, periódico e real $\tilde{x}(t)$ possui Série Exponencial $
 >        $$\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
 >     5. Quebrar $e^{-j\Omega(m+k)} = e^{-j\Omega m}\cdot e^{-j\Omega k}$ e puxar $e^{-j\Omega k}$ para fora do $\sum_m \implies X(e^{j\Omega})\cdot H(e^{j\Omega})$!
 
-- [ ] **S11 — Questão 4 ([OFICIAL — 3ª PROVA Q4 + LISTA 3 Q8] Demonstração da Convolução na DTFT)**  
+- [x] **S11 — Questão 4 ([OFICIAL — 3ª PROVA Q4 + LISTA 3 Q8] Demonstração da Convolução na DTFT)**  
 Na demonstração da propriedade da convolução para a DTFT ($y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$), após inverter a ordem dos somatórios chega-se a:
 $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{n=-\infty}^{+\infty} h[n - k]\,e^{-j\Omega n}\right)$$
 Assinale a alternativa que executa **corretamente** a mudança de variável $m = n - k$ e a fatoração final que conclui a demonstração:
@@ -2560,7 +2560,7 @@ Assinale a alternativa que executa **corretamente** a mudança de variável $m =
 
 ## PARTE II — Questões OFICIAIS da 3ª Lista de Exercícios (Exatas!)
 
-- [ ] **S11 — Questão 5 ([OFICIAL — 3ª LISTA Q3] Pulso Retangular Numérico ($T_0 = 1	ext{{ s}}, T = 0{{,}}25	ext{{ s}}$): $a_0$, $a_k$, 1º Nulo e Fase)**  
+- [x] **S11 — Questão 5 ([OFICIAL — 3ª LISTA Q3] Pulso Retangular Numérico ($T_0 = 1	ext{{ s}}, T = 0{{,}}25	ext{{ s}}$): $a_0$, $a_k$, 1º Nulo e Fase)**  
 O pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), cuja CTFT é $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, é tornado periódico com **$T_0 = 1\text{ s}$** ($\omega_0 = 2\pi\text{ rad/s}$) e largura **$T = 0{,}25\text{ s}$**. Sobre os coeficientes $a_k$ da Série de Fourier, assinale a alternativa **correta**:
 - **A)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 2$ e $\angle a_5 = 0\text{ rad}$.
 - **B)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = 0\text{ rad}$.
