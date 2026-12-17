@@ -1417,28 +1417,48 @@ Um sistema composto discreto é formado pela ligação em **série (cascata)** d
 >     SUM --> Y["y[n]"]
 > ```
 >
-> **As 2 regras de interconexão + 2 atalhos que resolvem tudo (sem somatório!):**
-> - **Paralelo = SOMA** ($h_p = h_2 + h_3$); **Série = CONVOLUÇÃO** ($h_{\text{eq}} = h_1 \ast h_p$).
-> - **Atalho 1 (convolução com impulso só desloca):** $f[n] \ast \delta[n] = f[n]$, $\;f[n] \ast \delta[n - n_0] = f[n - n_0]$, e $\delta[n - a] \ast \delta[n - b] = \delta[n - (a + b)]$ *(soma os atrasos!)*.
-> - **Atalho 2 (diferença de degraus):** $u[n] - u[n - 1] = \delta[n]$ *(os $1$s de $n \ge 1$ se cancelam e sobra apenas o $1$ em $n = 0$!)*.
+> ---
 >
-> 1. **Passo 1 — Reduzir o PARALELO (somar $h_2$ e $h_3$):**
->    $$h_p[n] = h_2[n] + h_3[n] = u[n] + \delta[n - 2]$$
-> 2. **Passo 2 — Reduzir a SÉRIE (convoluir $h_1 \ast h_p$ fazendo o "chuveirinho" / distributiva):**
->    $$h_{\text{eq}}[n] = h_1[n] \ast h_p[n] = \big(\delta[n] - \delta[n - 1]\big) \ast \big(u[n] + \delta[n - 2]\big)$$
->    Abrindo os **4 produtos da distributiva** um por um usando o Atalho 1:
->    - 1º termo: $\delta[n] \ast u[n] = \mathbf{u[n]}$
->    - 2º termo: $\delta[n] \ast \delta[n - 2] = \mathbf{\delta[n - 2]}$
->    - 3º termo: $-\delta[n - 1] \ast u[n] = \mathbf{-u[n - 1]}$
->    - 4º termo: $-\delta[n - 1] \ast \delta[n - 2] = \mathbf{-\delta[n - 3]}$ *(somou os atrasos: $-1 - 2 = -3$!)*
-> 3. **Passo 3 — Agrupar e simplificar usando o Atalho 2 ($u[n] - u[n - 1] = \delta[n]$):**
->    $$h_{\text{eq}}[n] = \underbrace{\big(u[n] - u[n - 1]\big)}_{=\,\delta[n]} + \delta[n - 2] - \delta[n - 3] = \mathbf{\delta[n] + \delta[n - 2] - \delta[n - 3]}$$
-> 4. **Passo 4 — Classificar Causalidade e Estabilidade BIBO direto de $h_{\text{eq}}[n]$:**
->    As únicas amostras não nulas de $h_{\text{eq}}[n]$ são: $h_{\text{eq}}[0] = +1$, $h_{\text{eq}}[2] = +1$ e $h_{\text{eq}}[3] = -1$ (todas as outras são $0$!).
->    - **Causalidade:** como $h_{\text{eq}}[n] = 0$ para todo $n < 0 \implies$ **CAUSAL!**
->    - **Estabilidade BIBO:** somando os **módulos** (atenção: $\lvert -1\rvert = +1$):
->      $$\sum_{n=-\infty}^{+\infty} \lvert h_{\text{eq}}[n]\rvert = \lvert +1\rvert + \lvert +1\rvert + \lvert -1\rvert = 1 + 1 + 1 = \mathbf{3} < \infty \implies \textbf{ESTÁVEL BIBO!}$$
->      *(Note que mesmo $h_2[n] = u[n]$ sendo instável sozinho, o diferenciador $h_1[n] = \delta[n] - \delta[n - 1]$ em série **cancelou** a cauda infinita do degrau!)*
+> **Regras e atalhos usados (sem precisar fazer somatório!):**
+> - **Paralelo = SOMA:**
+>   $$h_p[n] = h_2[n] + h_3[n]$$
+> - **Série (cascata) = CONVOLUÇÃO:**
+>   $$h_{\text{eq}}[n] = h_1[n] \ast h_p[n]$$
+> - **Atalho 1 — Convolução com impulso só desloca:**
+>   - $f[n] \ast \delta[n] = f[n]$
+>   - $f[n] \ast \delta[n - n_0] = f[n - n_0]$
+>   - $\delta[n - a] \ast \delta[n - b] = \delta[n - (a + b)]$ *(soma os atrasos!)*
+> - **Atalho 2 — Diferença de degraus vira impulso:**
+>   - $u[n] - u[n - 1] = \delta[n]$ *(os $1$s de $n \ge 1$ se cancelam e sobra apenas o $1$ em $n = 0$!)*
+>
+> ---
+>
+> **Passo 1 — Reduzir o PARALELO (somar $h_2$ e $h_3$):**
+> $$h_p[n] = h_2[n] + h_3[n] = u[n] + \delta[n - 2]$$
+>
+> **Passo 2 — Reduzir a SÉRIE (convoluir $h_1 \ast h_p$ pela distributiva):**
+> $$h_{\text{eq}}[n] = \big(\delta[n] - \delta[n - 1]\big) \ast \big(u[n] + \delta[n - 2]\big)$$
+>
+> Abrindo os **4 termos do "chuveirinho"** um em cada linha (usando o Atalho 1):
+> - **1º termo:** $\delta[n] \ast u[n] = \mathbf{u[n]}$
+> - **2º termo:** $\delta[n] \ast \delta[n - 2] = \mathbf{\delta[n - 2]}$
+> - **3º termo:** $-\delta[n - 1] \ast u[n] = \mathbf{-u[n - 1]}$
+> - **4º termo:** $-\delta[n - 1] \ast \delta[n - 2] = \mathbf{-\delta[n - 3]}$ *(atrasos: $-1 - 2 = -3$)*
+>
+> **Passo 3 — Juntar os 4 termos e simplificar (usando o Atalho 2):**
+> $$h_{\text{eq}}[n] = \underbrace{\big(u[n] - u[n - 1]\big)}_{=\,\delta[n]} + \delta[n - 2] - \delta[n - 3]$$
+> $$h_{\text{eq}}[n] = \mathbf{\delta[n] + \delta[n - 2] - \delta[n - 3]}$$
+>
+> **Passo 4 — Classificar Causalidade e Estabilidade BIBO direto de $h_{\text{eq}}[n]$:**
+> - **Amostras não nulas:** $h_{\text{eq}}[0] = +1$, $\;h_{\text{eq}}[2] = +1$, $\;h_{\text{eq}}[3] = -1$ *(todas as demais são $0$)*.
+> - **Causalidade:** como $h_{\text{eq}}[n] = 0$ para todo $n < 0 \implies$ **CAUSAL!**
+> - **Estabilidade BIBO** *(somar os módulos; lembre que $\lvert -1\rvert = +1$)*:
+>   $$\sum_{n=-\infty}^{+\infty} \lvert h_{\text{eq}}[n]\rvert = \lvert +1\rvert + \lvert +1\rvert + \lvert -1\rvert = 1 + 1 + 1 = \mathbf{3} < \infty \implies \textbf{ESTÁVEL BIBO!}$$
+>   *(Mesmo $h_2[n] = u[n]$ sendo instável sozinho, o diferenciador $h_1[n] = \delta[n] - \delta[n - 1]$ em série **cancelou** a cauda infinita do degrau!)*
+>
+> ---
+>
+> **Análise das alternativas:**
 > - **A) Incorreta:** esqueceu de simplificar $u[n] - u[n - 1] = \delta[n]$ (e classificou como instável por causa do $u[n]$).
 > - **B) Incorreta:** acertou $h_{\text{eq}}[n]$, mas disse "não causal" (errado, pois $h_{\text{eq}}[n] = 0$ para todo $n < 0$!).
 > - **C) Incorreta:** somou $h_1 + h_2 + h_3$ em vez de **convoluir** $h_1$ com o paralelo!
