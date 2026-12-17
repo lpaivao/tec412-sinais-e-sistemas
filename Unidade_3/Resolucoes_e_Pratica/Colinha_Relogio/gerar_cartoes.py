@@ -83,12 +83,19 @@ CARDS = [
         f"Σ{b('n=−∞')}{s('B')} r{s('n')} = r{s('B+1')}/(r − 1)",
         "B = −1: 1/(r − 1) ;  B = 0: r/(r − 1)",
     ]),
-    ("Série de Fourier", [
+    ("Série contínua", [
         "ω₀ = 2π/T₀",
         f"x(t) = Σ{b('k')} a{b('k')} {EJ('jkω₀t')}",
         f"a{b('k')} = (1/T₀) ∫{b('T₀')} x(t) {EJ('−jkω₀t')} dt",
         "a₀ = (1/T₀) ∫ x dt = valor médio",
         "<i>integra em qualquer período de T₀</i>",
+    ]),
+    ("Série discreta", [
+        "período N ;  Ω₀ = 2π/N",
+        f"x[n] = Σ{b('k=⟨N⟩')} a{b('k')} {EJ('jkΩ₀n')}",
+        f"a{b('k')} = (1/N) Σ{b('n=⟨N⟩')} x[n] {EJ('−jkΩ₀n')}",
+        f"a{b('k+N')} = a{b('k')} ;  a₀ = valor médio",
+        "<i>⟨N⟩: quaisquer N valores seguidos</i>",
     ]),
     ("Transformada contínua", [
         f"X(jω) = ∫ x(t) {EJ('−jωt')} dt",
@@ -97,13 +104,14 @@ CARDS = [
         "x real ⇒ X(−jω) = X*(jω)",
         "<i>espectro contínuo em ω</i>",
     ]),
-    ("H(e" + s("jΩ") + ") discreto", [
-        f"H(e{s('jΩ')}) = Σ{b('n')} h[n] {EJ('−jΩn')}",
+    ("Transformada discreta", [
+        f"X(e{s('jΩ')}) = Σ{b('n')} x[n] {EJ('−jΩn')}",
+        f"x[n] = (1/2π) ∫{b('2π')} X(e{s('jΩ')}) {EJ('jΩn')} dΩ",
         "período 2π: desenhe de −π a π",
-        "Ω = 0: H = Σ h[n]",
-        "Ω = π: H = Σ (−1)" + s("n") + " h[n]",
-        "h[±n] = a ⇒ 2a cos Ωn",
-        "h[n] = a, h[−n] = −a ⇒ −2ja sen Ωn",
+        "Ω = 0: Σ x[n] ;  Ω = π: Σ (−1)" + s("n") + " x[n]",
+        "x[±n] = a ⇒ 2a cos Ωn",
+        "x[n] = a, x[−n] = −a ⇒ −2ja sen Ωn",
+        f"<i>igual para h[n] → H(e{s('jΩ')})</i>",
     ]),
     ("a" + b("k") + " ↔ cossenos", [
         f"x = a₀ + Σ{b('k≥1')} 2|a{b('k')}| cos(kω₀t + ∠a{b('k')})",
