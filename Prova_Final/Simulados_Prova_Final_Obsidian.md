@@ -41,7 +41,7 @@ status: em-pratica
 | [[#Simulado 8 — Conceitos A/D, BIBO Contínuo, CTFT e Parseval\|Simulado 8]] | Conceitual + Teoremas | **U1:** Contínuo/Discreto, A/D, Energia/Potência | **U2:** Causalidade e BIBO em 3 SLITs contínuos | **U3:** CTFT de exponencial deslocada | **U3:** Teorema de Parseval ($P_\infty$ e RMS) |
 | [[#Simulado 9 — Sistema Afim, Teste LIT, Demonstração Real e Cosseno Discreto\|Simulado 9]] | Pegadinhas + Provas | **U1:** Propriedades de $y(t) = x(t - 2) + 3$ | **U2:** Teste LIT + superposição de impulsos | **U3:** Passos da demonstração da série real | **U3:** SLIT discreto com entrada cosseno |
 | [[#Simulado 10 — Maratona Final Oficial (Mix dos 4 Grandes Clássicos)\|Simulado 10]] | Prova Final completa | **U1:** Soma de senoides ($T_0$, $P_\infty$ e RMS) | **U2:** Convolução contínua $e^{-2t}u(t-1) \ast u(t+2)$ | **U3:** DTFT de pulso simétrico (fase zero) | **U3:** Convolução via produto na DTFT |
-| [[#Simulado 11 — Revisão Final Especial da Unidade 3 (Somente 3ª Lista + 3ª Prova, por Blocos!)\|Simulado 11 ★]] | **Especial U3 (12 questões / 6 blocos)** | **Blocos A–B:** Euler (ida/volta) + Integral onda quadrada | **Bloco C:** Pulso $\Pi(t/T)$ (CTFT $\leftrightarrow$ CTFS, nulos, fase) | **Bloco D:** Série compacta real + atraso $\tilde{x}(t - \tau)$ | **Blocos E–F:** DTFT (poucas/PG/gráficos) + Ex. 6.1 + Demo DTFT |
+| [[#Simulado 11 — Revisão Final Especial da Unidade 3 (Separado por Origem + Blocos!)\|Simulado 11 ★]] | **Especial U3 (3 Partes / 12 questões)** | **Parte I (Q1–Q4):** 4 questões OFICIAIS da 3ª Prova | **Parte II (Q5–Q7):** 3 questões OFICIAIS da 3ª Lista | **Parte III (Q8–Q12):** 5 variações adaptadas (números novos) | **Guias de método** em todos os blocos |
 
 ---
 
@@ -2335,33 +2335,338 @@ Considere um SLIT discreto com resposta ao impulso $h[n] = \left(\dfrac{1}{3}\ri
 
 ---
 
-# Simulado 11 — Revisão Final Especial da Unidade 3 (Somente 3ª Lista + 3ª Prova, por Blocos!)
+# Simulado 11 — Revisão Final Especial da Unidade 3 (Separado por Origem + Blocos!)
 
-> [!info] Como usar este Simulado 11 (Último Treino Focado para a Prova!)
-> Este simulado especial reúne **EXCLUSIVAMENTE** os tipos de questão que estiveram na **3ª Lista de Exercícios (Q2 a Q8)** e na **3ª Avaliação real (Q1 a Q4)** — **sem nenhuma questão fora da lista/prova**!
->
-> Ele está dividido em **6 Blocos de Raciocínio (12 questões fechadas A–E)**. Antes de cada bloco existe uma caixa **"Quando reconhecer + Qual método e fórmulas usar"** explicando exatamente como identificar o padrão na hora da prova e qual receita aplicar!
+> [!info] Organização Clara do Simulado 11 (Zero Confusão entre Oficial vs. Treino Adaptado!)
+> Para você saber **exatamente** o que veio direto do professor e o que foi adaptado para treino, o Simulado 11 está separado em **3 Partes**:
+> - **PARTE I — Questões OFICIAIS da 3ª Prova (4 questões: Q1 a Q4):** exatamente na ordem e no formato da sua **3ª Avaliação real**.
+> - **PARTE II — Questões OFICIAIS da 3ª Lista (3 questões: Q5 a Q7):** os exercícios literais da **3ª Lista** que não estavam repetidos na Parte I (Pulso com $T_0=1, T=0{,}25$, Demonstração Q4 e Gráficos $N=5$ da Q2).
+> - **PARTE III — Variações Adaptadas da 3ª Lista — Criadas para Treino (5 questões: Q8 a Q12):** questões feitas com **números novos** no mesmo molde dos exercícios do Oppenheim da 3ª Lista (Ex. 3.3, Ex. 3.1/3.21, Ex. 3.4, Ex. 3.38 e Ex. 6.1), cada bloco com seu guia **"Quando reconhecer + Qual método e fórmulas usar"**!
 
-### Mapa de Origem das 12 Questões (3ª Prova vs. 3ª Lista)
+### Mapa Geral do Simulado 11 (Oficiais vs. Adaptadas)
 
-| Questão | Bloco | Origem Exata | Referência Oficial |
+| Parte | Questão | Selo de Origem | Referência Exata |
 | :---: | :---: | :---: | :--- |
-| **S11-Q1** | A | **`[3ª LISTA]`** | 3ª Lista — Q5 (Oppenheim Ex. 3.3: MDC + Euler) |
-| **S11-Q2** | A | **`[3ª LISTA]`** | 3ª Lista — Q5 (Oppenheim Ex. 3.1 e 3.21: $a_k \to$ cossenos) |
-| **S11-Q3** | B | **`[3ª LISTA]`** | 3ª Lista — Q5 (Oppenheim Ex. 3.4: integral da onda quadrada) |
-| **S11-Q4** | C | **`[3ª PROVA + 3ª LISTA]`** | **3ª Prova Q2** + 3ª Lista Q3 (pulso $\Pi$: $a_0$, $a_k$, 1º nulo e fase) |
-| **S11-Q5** | C | **`[3ª PROVA]`** | **3ª Prova Q2** (conceitual de envoltória e efeito de $T$ e $T_0$) |
-| **S11-Q6** | D | **`[3ª PROVA]`** | **3ª Prova Q3** (série compacta de sinal real sob deslocamento temporal) |
-| **S11-Q7** | D | **`[3ª LISTA]`** | 3ª Lista — Q4 / Prova Antiga Q1 (demonstração da forma compacta real) |
-| **S11-Q8** | E | **`[3ª LISTA]`** | 3ª Lista — Q6 (Oppenheim Ex. 3.38: DTFT de 5 amostras sem PG) |
-| **S11-Q9** | E | **`[3ª PROVA + 3ª LISTA]`** | **3ª Prova Q1** + 3ª Lista Q2 (DTFT por PG finita + metade do expoente) |
-| **S11-Q10** | E | **`[3ª LISTA]`** | 3ª Lista — Q2 (gráficos de magnitude/fase e conclusões para $N = 5$) |
-| **S11-Q11** | F | **`[3ª LISTA]`** | 3ª Lista — Q7 (Oppenheim Ex. 6.1: ganho $A$ e atraso $t_0$ em SLIT real) |
-| **S11-Q12** | F | **`[3ª PROVA + 3ª LISTA]`** | **3ª Prova Q4** + 3ª Lista Q8 nova (demonstração da convolução na DTFT) |
+| **I — 3ª Prova Real** | **S11-Q1** | **`[OFICIAL — 3ª PROVA Q1 + LISTA 3 Q2]`** | $h[n] = 1$ em $0 \le n \le N - 1$ (PG finita + metade do expoente) |
+| **I — 3ª Prova Real** | **S11-Q2** | **`[OFICIAL — 3ª PROVA Q2]`** | Pulso $\Pi(t/T)$: envoltória $\frac{1}{T_0}\lvert X(j\omega)\rvert$, zeros e efeito de $T$ e $T_0$ |
+| **I — 3ª Prova Real** | **S11-Q3** | **`[OFICIAL — 3ª PROVA Q3]`** | Série compacta de sinal real sob atraso $\tilde{y}(t) = \tilde{x}(t - \tau)$ |
+| **I — 3ª Prova Real** | **S11-Q4** | **`[OFICIAL — 3ª PROVA Q4 + LISTA 3 Q8]`** | Demonstração da convolução na DTFT ($m = n - k \implies n = m + k$) |
+| **II — 3ª Lista Exata** | **S11-Q5** | **`[OFICIAL — 3ª LISTA Q3]`** | Pulso $\Pi(t/T)$ numérico com $T_0 = 1\text{ s}$ e $T = 0{,}25\text{ s}$ ($a_0, a_k$, 1º nulo e fase) |
+| **II — 3ª Lista Exata** | **S11-Q6** | **`[OFICIAL — 3ª LISTA Q4 / PROVA ANTIGA Q1]`** | Demonstração da forma compacta de sinal real ($a_{-k} = a_k^{\ast}$ e fator $2$) |
+| **II — 3ª Lista Exata** | **S11-Q7** | **`[OFICIAL — 3ª LISTA Q2]`** | Gráficos de magnitude/fase e conclusões para $N = 5$ |
+| **III — Treino Adaptado** | **S11-Q8** | **`[ADAPTADA — LISTA 3 Q5 / EX. 3.3]`** | Números novos: MDC + Euler ($3 + 4\cos(\frac{4\pi}{5}t) + 2\sin(\frac{6\pi}{5}t)$) |
+| **III — Treino Adaptado** | **S11-Q9** | **`[ADAPTADA — LISTA 3 Q5 / EX. 3.1 e 3.21]`** | Números novos: coeficientes $a_k \to$ soma de cossenos ($T = 10$) |
+| **III — Treino Adaptado** | **S11-Q10** | **`[ADAPTADA — LISTA 3 Q5 / EX. 3.4]`** | Números novos: integral direta da onda quadrada $+2/-2$ |
+| **III — Treino Adaptado** | **S11-Q11** | **`[ADAPTADA — LISTA 3 Q6 / EX. 3.38]`** | Números novos: DTFT de 5 amostras sem PG ($h[n] = \pm 2$) |
+| **III — Treino Adaptado** | **S11-Q12** | **`[ADAPTADA — LISTA 3 Q7 / EX. 6.1]`** | Fórmulas exatas do Ex. 6.1 ($A$ e $t_0$) + aplicação numérica ($H(j4) = 3e^{-j\pi/3}$) |
 
 ---
 
-## Bloco A — Série de Fourier por Euler (SEM Integral!) *(Lista 3 Q5: Ex. 3.3, Ex. 3.1 e Ex. 3.21)*
+## PARTE I — Questões OFICIAIS da 3ª Prova (Idênticas à Prova Real!)
+
+### Bloco 1 (3ª Prova Q1 + Lista 3 Q2) — DTFT por PG Finita + Metade do Expoente
+
+> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
+> **Você reconhece este bloco quando:** é dado um sistema SLIT **discreto** pela sua resposta ao impulso **$h[n]$** e pede-se a resposta em frequência **$H(e^{j\Omega})$** (ou seus gráficos de magnitude e fase!).
+>
+> **Decisão imediata em 2 segundos — qual dos 2 caminhos usar?**
+> - **Caminho E1 — POUCAS amostras (3 a 5 amostras, estilo Lista 3 Q6 / Ex. 3.38):**
+>   - **NÃO use PG!** Liste os valores de $h[n]$ e abra $H(e^{j\Omega}) = \sum h[n]\,e^{-j\Omega n}$ termo a termo!
+>   - Cuidado com $n < 0$: menos com menos dá **mais** ($e^{-j\Omega(-2)} = e^{+j2\Omega}$)!
+>   - Agrupe os pares simétricos e feche com:
+>     $$e^{+j\theta} + e^{-j\theta} = 2\cos\theta \qquad\text{ou}\qquad e^{-j\theta} - e^{+j\theta} = -2j\sin\theta$$
+> - **Caminho E2 — PULSO DE $N$ AMOSTRAS IGUAIS (ou $N$ genérico, estilo Lista 3 Q2 e Prova 3 Q1):**
+>   - **Em $\Omega = 2\pi m$:** volte ao somatório original ($e^0 = 1$) e some todas as amostras!
+>   - **Em $\Omega \ne 2\pi m$:** aplique **PG finita** $\sum_{n=0}^{N-1} r^n = \dfrac{1 - r^N}{1 - r}$ + **Macete da Metade do Expoente** ($1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\sin(\theta/2)$):
+>     $$\sum_{n=0}^{N-1} e^{-j\Omega n} = e^{-j\frac{N - 1}{2}\Omega}\,\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}$$
+>   - **Leitura dos gráficos em $[-\pi, +\pi]$ (sempre periódico em $2\pi$!):**
+>     - **Magnitude:** $\lvert H\rvert \ge 0$ sempre; pico $N$ em $\Omega = 0$ (**passa-baixas!**); zeros em **$\Omega = \pm\frac{2\pi m}{N}$** ($m$ não múltiplo de $N$).
+>     - **Fase:** reta de inclinação **$-\dfrac{N - 1}{2}$** no lóbulo central, com **saltos verticais de $\pm\pi$** em cada zero!
+
+- [ ] **S11 — Questão 1 ([OFICIAL — 3ª PROVA Q1 + LISTA 3 Q2] DTFT por PG Finita + Metade do Expoente)**  
+Um SLIT de tempo discreto possui resposta ao impulso:
+$$h[n] = \begin{cases} 1, & \text{para } 0 \le n \le N - 1 \\ 0, & \text{caso contrário} \end{cases}$$
+Determine o valor de $H(e^{j0})$ e a expressão simplificada de $H(e^{j\Omega})$ na forma de magnitude e fase para $\Omega \ne 2\pi k$ ($k \in \mathbb{Z}$):
+- **A)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\Omega/2}\,e^{-j\Omega(N-1)/2}$
+- **B)** $H(e^{j0}) = N + 1$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega(N+1)/2)}{\sin(\Omega/2)}\,e^{-j\Omega N/2}$
+- **C)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{+j\Omega(N-1)/2}$
+- **D)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}$
+- **E)** $H(e^{j0}) = 1$ e $H(e^{j\Omega}) = \dfrac{1}{N}\dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}$
+
+> [!success]- Conferir Apenas o Gabarito (S11-Q1)
+> **Alternativa D**.
+
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q1)
+> **Passo 1 — Caso especial $\Omega = 0$ (voltar ao somatório original!):**
+> $$H(e^{j0}) = \sum_{n=0}^{N-1} 1\cdot e^{0} = \mathbf{N}$$
+>
+> ---
+>
+> **Passo 2 — Caso geral $\Omega \ne 2\pi k$ (PG finita + metade do expoente):**
+> $$H(e^{j\Omega}) = \sum_{n=0}^{N-1} \left(e^{-j\Omega}\right)^n = \frac{1 - e^{-j\Omega N}}{1 - e^{-j\Omega}}$$
+> Aplicando $1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\sin(\theta/2)$ em cima e embaixo e cortando $2j$:
+> $$H(e^{j\Omega}) = \frac{e^{-j\Omega N/2}\cdot 2j\sin(\Omega N/2)}{e^{-j\Omega/2}\cdot 2j\sin(\Omega/2)} = \mathbf{\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}}$$
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Incorreta:** trocou $\sin(\Omega/2)$ por $\Omega/2$ no denominador!
+> - **B) Incorreta:** contou $N + 1$ amostras em vez de $N$ (de $0$ até $N - 1$ há exatamente $N$ termos!).
+> - **C) Incorreta:** sinal errado na fase exponencial ($+j$ em vez de $-j$).
+> - **D) Correta:** exatamente igual à 3ª Prova Q1 e Lista 3 Q2!
+> - **E) Incorreta:** colocou fator $\frac{1}{N}$ que só existiria se $h[n] = \frac{1}{N}$, mas aqui $h[n] = 1$!
+
+---
+
+### Bloco 2 (3ª Prova Q2) — Pulso Retangular $\Pi(t/T)$: Ponte CTFT $\leftrightarrow$ CTFS, Zeros e Efeito de $T$ e $T_0$
+
+> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
+> **Você reconhece este bloco quando:** aparece um **pulso retangular centrado na origem** ($x(t) = 1$ em $-T/2 \le t \le +T/2$) e a questão compara a **Transformada $X(j\omega)$** com a **Série de Fourier $a_k$** do pulso repetido com período $T_0 > T$.
+>
+> **As 5 fórmulas/regras que matam 100% das questões deste bloco:**
+> 1. **CTFT (1 pulso isolado):** $X(j0) = T$, e para $\omega \ne 0$: $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, com zeros em **$\omega = \dfrac{2\pi m}{T}$** ($m \in \mathbb{Z}^{\ast}$).
+> 2. **Ponte CTFT $\leftrightarrow$ CTFS:**
+>    $$a_0 = \frac{T}{T_0} \qquad\text{e}\qquad a_k = \frac{1}{T_0}\,X(jk\omega_0) = \frac{\sin(k\pi T/T_0)}{k\pi} \qquad \left(\omega_0 = \frac{2\pi}{T_0}\right)$$
+>    A curva contínua **$\dfrac{1}{T_0}\lvert X(j\omega)\rvert$** é a **envoltória** que passa exatamente sobre as hastes $\lvert a_k\rvert$ em $\omega = k\omega_0$!
+> 3. **Como achar o 1º nulo espectral:** pergunte *"qual o menor inteiro $k > 0$ que faz o que está dentro do seno virar um múltiplo inteiro de $\pi$?"* (atalho quando $T_0/T$ é inteiro: **$k = \pm\dfrac{T_0}{T}$**!).
+> 4. **Fase de real puro:** como $X(j\omega)$ e $a_k$ são reais que **trocam de sinal** nos cruzamentos por zero, a fase é **$0$** onde o valor é positivo e **$\pm\pi\text{ rad}$** onde o valor é negativo!
+> 5. **Efeito de mexer em $T$ ou $T_0$:**
+>    - **Diminuir $T$** (pulso mais fino no tempo) $\implies$ **AUMENTA** a frequência do 1º zero $\frac{2\pi}{T}$ (**alarga** o espectro para frequências mais altas!).
+>    - **Aumentar $T_0$** (afastar os pulsos) $\implies$ **DIMINUI** o espaçamento $\omega_0 = \frac{2\pi}{T_0}$ entre hastes (**não** muda os zeros em $\omega$!).
+
+- [ ] **S11 — Questão 2 ([OFICIAL — 3ª PROVA Q2] Pulso Retangular: Envoltória, Zeros e Efeito de $T$ e $T_0$)**  
+Sobre a comparação espectral entre o pulso retangular isolado $x(t) = \Pi(t/T)$ (transformada $X(j\omega)$) e sua repetição periódica $\tilde{x}(t)$ com período $T_0 > T$ (coeficientes $a_k$, $\omega_0 = 2\pi/T_0$), assinale a única alternativa **correta**:
+- **A)** Como $x(t)$ é par e real, $X(j\omega)$ nunca assume valores negativos e sua fase é nula ($\angle X(j\omega) = 0$) para todo $\omega \in \mathbb{R}$.
+- **B)** Diminuir a largura $T$ do pulso pela metade (mantendo $T_0$ fixo) faz o 1º cruzamento por zero em $\omega$ cair pela metade, tornando o espectro mais estreito.
+- **C)** Aumentar o período de repetição $T_0$ (mantendo a largura $T$ fixa) **diminui** o espaçamento $\omega_0 = 2\pi/T_0$ entre as hastes discretas $\lvert a_k\rvert$, mantendo inalteradas as posições em $\omega = 2\pi m/T$ dos zeros da envoltória $\frac{1}{T_0}\lvert X(j\omega)\rvert$.
+- **D)** Aumentar $T_0$ afasta as hastes do espectro discreto e desloca os zeros da envoltória $\frac{1}{T_0}\lvert X(j\omega)\rvert$ para frequências mais altas.
+- **E)** A relação entre os coeficientes da série e a transformada é $a_k = T_0\,X(jk\omega_0)$, fazendo o pico $a_0$ crescer proporcionalmente a $T_0$.
+
+> [!success]- Conferir Apenas o Gabarito (S11-Q2)
+> **Alternativa C**.
+
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q2)
+> **Análise item por item (usando as 5 regras do Bloco C):**
+> - **A) Incorreta:** embora $X(j\omega)$ seja real puro, a função $\frac{2\sin(\omega T/2)}{\omega}$ **alterna entre valores positivos e negativos** — onde é negativa, a fase vale **$\pm\pi\text{ rad}$**!
+> - **B) Incorreta:** o 1º zero é $\omega_1 = \frac{2\pi}{T}$; reduzir $T$ pela metade **DOBRA** $\omega_1$ para $\frac{4\pi}{T}$ (espectro fica mais **largo**, nunca mais estreito!).
+> - **C) Correta:** aumentar $T_0$ reduz $\omega_0 = \frac{2\pi}{T_0}$ (hastes ficam mais próximas/densas!), e os zeros da envoltória $\omega = \frac{2\pi m}{T}$ dependem **apenas de $T$**, não mudam com $T_0$!
+> - **D) Incorreta:** inverte o efeito de $T_0$ sobre $\omega_0$ e diz falsamente que $T_0$ move os zeros em $\omega$.
+> - **E) Incorreta:** o fator é $\frac{1}{T_0}$ (não $T_0$), logo $a_0 = \frac{T}{T_0}$ **diminui** quando $T_0$ aumenta!
+
+---
+
+### Bloco 3 (3ª Prova Q3) — Série Compacta de Sinal Real sob Atraso $\tilde{x}(t - \tau)$
+
+> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
+> **Você reconhece este bloco quando:** a questão fala de um **sinal contínuo, periódico e REAL** $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$, usa a **forma compacta em cossenos** $\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k)$, e pergunta sobre os passos da demonstração **ou** sobre o que acontece quando deslocamos ($\tilde{x}(t \pm \tau)$) ou revertemos ($\tilde{x}(-t)$) o sinal!
+>
+> **Os 4 pilares que resolvem 100% deste bloco:**
+> 1. **Simetria conjugada $a_{-k} = a_k^{\ast}$:** depende **EXCLUSIVAMENTE** de o sinal ser **REAL** — **NUNCA** exige que seja par! (Logo, se deslocarmos ou revertermos um sinal real, ele continua real e $b_{-k} = b_k^{\ast}$ **continua valendo**!)
+> 2. **Fórmulas da forma compacta:** $A_0 = a_0 \in \mathbb{R}$, $\;A_k = 2\lvert a_k\rvert \ge 0$ (fator $2$ vem da fusão de $+k$ com $-k$ via Euler!), e $\theta_k = \measuredangle a_k$.
+> 3. **Módulo unitário:** $\lvert e^{\pm jk\omega_0\tau}\rvert = \mathbf{1}$ sempre! Portanto, deslocar ou reverter um sinal **NUNCA altera $A_0$ nem as amplitudes $A_k$** ($B_0 = A_0$ e $B_k = A_k$ sempre!).
+> 4. **Conferência de fase em 1 linha direto no cosseno:**
+>    - **Atraso $\tilde{x}(t - \tau)$:** $b_k = a_k e^{-jk\omega_0\tau} \implies \mathbf{\phi_k = \theta_k - k\omega_0\tau}$
+>    - **Adiantamento $\tilde{x}(t + \tau)$:** $b_k = a_k e^{+jk\omega_0\tau} \implies \mathbf{\phi_k = \theta_k + k\omega_0\tau}$
+>    - **Reversão $\tilde{x}(-t)$:** $b_k = a_{-k} = a_k^{\ast} \implies \mathbf{\phi_k = -\theta_k}$
+
+- [ ] **S11 — Questão 3 ([OFICIAL — 3ª PROVA Q3] Deslocamento $	ilde{{x}}(t - 	au)$ na Série Compacta Real)**  
+Um sinal contínuo, periódico e real $\tilde{x}(t)$ possui Série Exponencial $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$ (com $a_{-k} = a_k^{\ast}$ e $a_k = \lvert a_k\rvert e^{j\theta_k}$) e forma compacta $\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k)$. Considere o sinal deslocado no tempo $\tilde{y}(t) = \tilde{x}(t - \tau)$ (com $\tau \in \mathbb{R}$), com coeficientes $b_k$ e forma compacta $\tilde{y}(t) = B_0 + \sum_{k=1}^{\infty} B_k\cos(k\omega_0 t + \phi_k)$. Assinale a alternativa **correta**:
+- **A)** Como $b_k = a_k e^{-jk\omega_0\tau}$, o fator exponencial complexo altera o módulo de $b_k$, de modo que $B_k = A_k\cos(k\omega_0\tau)$ e $\phi_k = \theta_k - k\omega_0\tau$ para todo $k \ge 1$.
+- **B)** A simetria conjugada $b_{-k} = b_k^{\ast}$ deixa de ser válida para $\tau \ne 0$ caso $\tilde{x}(t)$ não seja uma função par, exigindo uma série adicional de senos.
+- **C)** Como $b_k = a_k e^{-jk\omega_0\tau}$, a condição de sinal real $b_{-k} = b_k^{\ast}$ permanece válida, resultando em $B_0 = A_0$, $B_k = A_k$ e $\phi_k = \theta_k - k\omega_0\tau$ para todo $k \ge 1$.
+- **D)** Para manter $B_k = A_k$, a nova fase deve ser independente de $k$, dada por $\phi_k = \theta_k - \omega_0\tau$.
+- **E)** O deslocamento preserva $B_0 = A_0$ e $B_k = A_k$, mas a fase resultante passa a ser $\phi_k = \theta_k + k\omega_0\tau$.
+
+> [!success]- Conferir Apenas o Gabarito (S11-Q3)
+> **Alternativa C**.
+
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q3)
+> **Passo 1 — Pela Série Exponencial (substituindo $t \to t - \tau$):**
+> $$\tilde{y}(t) = \tilde{x}(t - \tau) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0(t - \tau)} = \sum_{k=-\infty}^{\infty} \underbrace{\left(a_k\,e^{-jk\omega_0\tau}\right)}_{=\,b_k}\,e^{jk\omega_0 t} \implies \mathbf{b_k = a_k\,e^{-jk\omega_0\tau}}$$
+>
+> ---
+>
+> **Passo 2 — Simetria conjugada, módulo e fase:**
+> - Como $\tilde{y}(t) = \tilde{x}(t - \tau)$ continua sendo **real**, $b_{-k} = b_k^{\ast}$ **permanece válida** (não exige paridade!).
+> - Para $k = 0$: $B_0 = b_0 = a_0 e^0 = A_0$.
+> - Para $k \ge 1$: $b_k = \lvert a_k\rvert e^{j\theta_k}\cdot e^{-jk\omega_0\tau} = \lvert a_k\rvert e^{j(\theta_k - k\omega_0\tau)}$. Como $\lvert e^{-jk\omega_0\tau}\rvert = 1$:
+>   $$B_k = 2\lvert b_k\rvert = 2\lvert a_k\rvert = \mathbf{A_k} \qquad\text{e}\qquad \mathbf{\phi_k = \theta_k - k\omega_0\tau}$$
+>
+> ---
+>
+> **Passo 3 — Conferência em 1 linha direto no cosseno:**
+> $$\cos\!\big(k\omega_0(t - \tau) + \theta_k\big) = \cos\!\big(k\omega_0 t + (\theta_k - k\omega_0\tau)\big)$$
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Incorreta:** $\lvert e^{-jk\omega_0\tau}\rvert = 1$ nunca altera $B_k$!
+> - **B) Incorreta:** simetria conjugada exige apenas que o sinal seja **real**, nunca exige paridade!
+> - **C) Correta:** exatamente igual à 3ª Prova Q3!
+> - **D) Incorreta:** esqueceu o fator $k$ em $-k\omega_0\tau$.
+> - **E) Incorreta:** errou o sinal da fase ($+k\omega_0\tau$ seria adiantamento $\tilde{x}(t + \tau)$, não atraso $\tilde{x}(t - \tau)$!).
+
+---
+
+### Bloco 4 (3ª Prova Q4 + Lista 3 Q8) — Demonstração da Convolução na DTFT
+
+> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
+> **Aqui moram as duas últimas peças oficiais da 3ª Lista e da 3ª Prova:**
+> - **Tipo F1 — Entrada cosseno em SLIT real (Lista 3 Q7 / Ex. 6.1):**
+>   - Quando entrar $x(t) = \cos(\omega_0 t + \phi_0)$ num SLIT real com resposta em frequência $H(j\omega) = \lvert H(j\omega)\rvert e^{j\measuredangle H(j\omega)}$, a saída é $y(t) = A\,x(t - t_0)$ onde:
+>     $$A = \lvert H(j\omega_0)\rvert \qquad\text{e}\qquad t_0 = -\frac{\measuredangle H(j\omega_0)}{\omega_0}$$
+>   - **Nunca esqueça os 2 cuidados em $t_0$:** o sinal de **MENOS** na frente e a **DIVISÃO por $\omega_0$**!
+> - **Tipo F2 — Demonstração da Convolução na DTFT (Lista 3 Q8 + Prova 3 Q4):**
+>   - Os **5 passos fixos** de $y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})H(e^{j\Omega})$:
+>     1. $Y(e^{j\Omega}) = \sum_{n=-\infty}^{\infty} y[n]e^{-j\Omega n}$
+>     2. Substituir $y[n] = \sum_{k=-\infty}^{\infty} x[k]h[n - k]$
+>     3. Inverter a ordem dos somatórios e puxar $x[k]$ para fora do $\sum_n$
+>     4. **Mudança de variável $m = n - k$** $\implies$ **$n = m + k$** (sinal de **MAIS**!) e limites continuam **$-\infty$ até $+\infty$** (nunca $-k$!):
+>        $$\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
+>     5. Quebrar $e^{-j\Omega(m+k)} = e^{-j\Omega m}\cdot e^{-j\Omega k}$ e puxar $e^{-j\Omega k}$ para fora do $\sum_m \implies X(e^{j\Omega})\cdot H(e^{j\Omega})$!
+
+- [ ] **S11 — Questão 4 ([OFICIAL — 3ª PROVA Q4 + LISTA 3 Q8] Demonstração da Convolução na DTFT)**  
+Na demonstração da propriedade da convolução para a DTFT ($y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$), após inverter a ordem dos somatórios chega-se a:
+$$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{n=-\infty}^{+\infty} h[n - k]\,e^{-j\Omega n}\right)$$
+Assinale a alternativa que executa **corretamente** a mudança de variável $m = n - k$ e a fatoração final que conclui a demonstração:
+- **A)** Com $m = n - k$, temos $n = m - k$, obtendo $\displaystyle\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m - k)}\right) = X(e^{j\Omega})\,H(e^{j\Omega})$.
+- **B)** Com $m = n - k$, o limite inferior muda para $m = -k$, obtendo $\displaystyle\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-k}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$.
+- **C)** Com $m = n - k$, temos $n = m + k$ e os limites permanecem de $-\infty$ até $+\infty$, obtendo $\displaystyle\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$; quebrando $e^{-j\Omega(m+k)} = e^{-j\Omega m}e^{-j\Omega k}$ e puxando $e^{-j\Omega k}$ para fora do somatório em $m$, conclui-se $Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$.
+- **D)** Com $m = n - k$, mantém-se $h[m - k]\,e^{-j\Omega m}$ dentro do somatório interno, fatorando $e^{-j\Omega m}$ para fora do somatório em $k$.
+- **E)** Com $m = n - k$, obtém-se $Y(e^{j\Omega}) = X(e^{j\Omega}) + H(e^{j\Omega})$, pois os dois somatórios se somam após a separação das exponenciais.
+
+> [!success]- Conferir Apenas o Gabarito (S11-Q4)
+> **Alternativa C**.
+
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q4)
+> **Passo 4 e Passo 5 em câmera lenta (Lista 3 Q8 + Prova 3 Q4):**
+> - **Mudança de variável $m = n - k$:**
+>   - Isolando $n$: **$n = m + k$** *(atenção: passa o $-k$ para o outro lado virando **$+k$**!)*.
+>   - Limites: com $k$ fixo, quando $n$ vai de $-\infty$ até $+\infty$, $m = n - k$ continua indo de **$-\infty$ até $+\infty$**!
+>   $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
+> - **Quebrar a exponencial e puxar $e^{-j\Omega k}$ para fora do $\sum_m$** (pois $e^{-j\Omega k}$ não depende de $m$!):
+>   $$Y(e^{j\Omega}) = \underbrace{\left(\sum_{k=-\infty}^{+\infty} x[k]\,e^{-j\Omega k}\right)}_{=\,X(e^{j\Omega})} \cdot \underbrace{\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega m}\right)}_{=\,H(e^{j\Omega})} = X(e^{j\Omega})\cdot H(e^{j\Omega}) \qquad \text{(C.Q.D.)}$$
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Incorreta:** errou o sinal ao isolar $n$ ($m - k$ em vez de $m + k$).
+> - **B) Incorreta:** alterou erroneamente o limite inferior para $m = -k$ (em vez de $-\infty$).
+> - **C) Correta:** todos os detalhes de $n = m + k$, limites $(-\infty, +\infty)$, quebra da exponencial e fatoração estão 100% exatos!
+> - **D) Incorreta:** não substituiu $n - k = m$ dentro de $h[\cdot]$.
+> - **E) Incorreta:** os dois somatórios se **multiplicam** ($X\cdot H$), não se somam!
+
+---
+
+## PARTE II — Questões OFICIAIS da 3ª Lista de Exercícios (Exatas!)
+
+- [ ] **S11 — Questão 5 ([OFICIAL — 3ª LISTA Q3] Pulso Retangular Numérico ($T_0 = 1	ext{{ s}}, T = 0{{,}}25	ext{{ s}}$): $a_0$, $a_k$, 1º Nulo e Fase)**  
+O pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), cuja CTFT é $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, é tornado periódico com **$T_0 = 1\text{ s}$** ($\omega_0 = 2\pi\text{ rad/s}$) e largura **$T = 0{,}25\text{ s}$**. Sobre os coeficientes $a_k$ da Série de Fourier, assinale a alternativa **correta**:
+- **A)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 2$ e $\angle a_5 = 0\text{ rad}$.
+- **B)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = 0\text{ rad}$.
+- **C)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = \pm\pi\text{ rad}$.
+- **D)** $a_0 = 0{,}5$, $a_k = \dfrac{1}{4}X(j2\pi k)$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = \pm\pi\text{ rad}$.
+- **E)** $a_0 = 0{,}25$, $a_k = \dfrac{\sin(k\pi/2)}{k\pi}$, o 1º nulo ocorre em $k = \pm 2$ e $\angle a_5 = \pm\pi\text{ rad}$.
+
+> [!success]- Conferir Apenas o Gabarito (S11-Q5)
+> **Alternativa C**.
+
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q5)
+> **Passo 1 — Componente DC ($k = 0$):**
+> $$a_0 = \frac{T}{T_0} = \frac{0{,}25}{1} = \mathbf{0{,}25}$$
+>
+> ---
+>
+> **Passo 2 — Relação com a CTFT ($T_0 = 1$, $\omega_0 = 2\pi$, $T = 0{,}25 = \frac{1}{4}$):**
+> $$a_k = \frac{1}{T_0}\,X(jk\omega_0) = \frac{1}{1}\,X(j2\pi k) = \frac{2\sin\!\left(2\pi k\cdot\frac{1/4}{2}\right)}{2\pi k} = \mathbf{\frac{\sin(k\pi/4)}{k\pi}}$$
+>
+> ---
+>
+> **Passo 3 — Achar o 1º nulo espectral:**
+> - Qual o menor inteiro $k > 0$ que faz $\dfrac{k\pi}{4}$ virar um múltiplo inteiro de $\pi$?
+> - Testando: $k = 1, 2, 3$ dão frações quebradas; em **$k = 4$**, $\dfrac{4\pi}{4} = \pi \implies \sin(\pi) = 0 \implies \mathbf{k = \pm 4}$! *(Atalho: $T_0 / T = 1 / 0{,}25 = 4$!)*
+>
+> ---
+>
+> **Passo 4 — Fase de $a_5$ (logo após cruzar o 1º nulo $k = 4$!):**
+> - Para $k = 5$: o ângulo dentro do seno é $\dfrac{5\pi}{4} = 225^\circ$ (3º quadrante $\implies \sin(5\pi/4) < 0$).
+> - Como o denominador $5\pi > 0$, temos **$a_5 < 0$** (real negativo!) $\implies \mathbf{\angle a_5 = \pm\pi\text{ rad}}$!
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Incorreta:** errou o 1º nulo ($k = \pm 2$ em vez de $\pm 4$) e a fase de $a_5$.
+> - **B) Incorreta:** esqueceu que depois do 1º nulo ($k = 4$), $a_5$ fica negativo e a fase salta para $\pm\pi$!
+> - **C) Correta:** todos os 4 itens 100% exatos!
+> - **D) Incorreta:** errou $a_0$ e dividiu por $4$ em vez de $T_0 = 1$.
+> - **E) Incorreta:** esqueceu de dividir $T$ por $2$ dentro do seno ($\omega T/2$, não $\omega T$!).
+
+---
+
+- [ ] **S11 — Questão 6 ([OFICIAL — 3ª LISTA Q4 / PROVA ANTIGA Q1] Demonstração da Forma Compacta de Sinal Real)**  
+Na demonstração de que qualquer sinal contínuo periódico real $x(t) = \sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$ pode ser escrito como $x(t) = a_0 + \sum_{k=1}^{+\infty} A_k\cos(k\omega_0 t + \theta_k)$, qual passo algébrico justifica **simultaneamente** o desaparecimento da parte imaginária e o aparecimento do fator $2$ em $A_k = 2\lvert a_k\rvert$?
+- **A)** Como $x(t)$ é real, $a_k = 0$ para todo $k < 0$, restando apenas o somatório de $k = 1$ até $+\infty$.
+- **B)** A partir de $x(t) = x^{\ast}(t)$ obtém-se $a_{-k} = a_k^{\ast}$; escrevendo $a_k = \lvert a_k\rvert e^{j\theta_k}$ e $a_{-k} = \lvert a_k\rvert e^{-j\theta_k}$, cada par simétrico $(+k, -k)$ combina-se como $\lvert a_k\rvert\big(e^{j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\big) = 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$ pela fórmula de Euler.
+- **C)** Assume-se obrigatoriamente que $x(t)$ é par, tornando $a_k$ real positivo ($\theta_k = 0$) e duplicando cada termo para $2a_k\cos(k\omega_0 t)$.
+- **D)** O fator $2$ vem de multiplicar toda a série por $2$ e dividir o período $T_0$ por $2$, de modo que $A_0 = 2a_0$ e $A_k = 2\lvert a_k\rvert$.
+- **E)** Substitui-se $e^{jk\omega_0 t} = \cos(k\omega_0 t)$ diretamente, desprezando o termo $j\sin(k\omega_0 t)$ sem usar os índices negativos $k < 0$.
+
+> [!success]- Conferir Apenas o Gabarito (S11-Q6)
+> **Alternativa B**.
+
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q6)
+> **Os 6 passos da demonstração (Lista 3 Q4):**
+> 1. $x(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$
+> 2. Como $x(t)$ é real: $x^{\ast}(t) = x(t) \implies \sum_k a_k^{\ast} e^{-jk\omega_0 t} = \sum_k a_k e^{jk\omega_0 t}$.
+> 3. Trocando $m = -k$ no lado esquerdo e comparando coeficientes: **$a_{-k} = a_k^{\ast}$** (e $a_0 \in \mathbb{R}$).
+> 4. Quebrando em $k = 0$ + pares $(+k, -k)$ para $k \ge 1$: $a_0 + \sum_{k=1}^{\infty}(a_k e^{jk\omega_0 t} + a_k^{\ast} e^{-jk\omega_0 t})$.
+> 5. Passando para forma polar ($a_k = \lvert a_k\rvert e^{j\theta_k}$ e $a_k^{\ast} = \lvert a_k\rvert e^{-j\theta_k}$):
+>    $$\lvert a_k\rvert\Big(e^{+j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\Big)$$
+> 6. Fechando por Euler ($e^{+j\alpha} + e^{-j\alpha} = 2\cos\alpha$): **$= 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$** (real puro e com o fator $2$!).
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Incorreta:** os coeficientes para $k < 0$ **não** são zero — são justamente os conjugados $a_k^{\ast}$ necessários para cancelar a parte imaginária!
+> - **B) Correta:** descreve exatamente a fusão do par $(+k, -k)$ em $2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$!
+> - **C) Incorreta:** não exige que $x(t)$ seja par nem que $\theta_k = 0$.
+> - **D) Incorreta:** $A_0 = a_0$ (o termo $k = 0$ não tem par negativo, logo **não** ganha fator $2$!).
+> - **E) Incorreta:** descartar $j\sin$ sem somar $+k$ e $-k$ está matematicamente errado!
+
+---
+
+- [ ] **S11 — Questão 7 ([OFICIAL — 3ª LISTA Q2] Gráficos de Magnitude/Fase e Conclusões ($N = 5$))**  
+Considere o filtro FIR discreto $h[n] = 1$ para $0 \le n \le 4$ ($N = 5$, $0$ fora), cuja resposta em frequência é $H(e^{j\Omega}) = e^{-j2\Omega}\,\dfrac{\sin(5\Omega/2)}{\sin(\Omega/2)}$ para $\Omega \ne 2\pi k$. Analisando os gráficos de magnitude $\lvert H(e^{j\Omega})\rvert$ e fase $\measuredangle H(e^{j\Omega})$ no intervalo fundamental $[-\pi, +\pi]$, assinale a alternativa **correta**:
+- **A)** O filtro é **passa-baixas** (pico $5$ em $\Omega = 0$), periódico de período $2\pi$, zera em $\Omega = \pm\dfrac{2\pi}{5}$ e $\pm\dfrac{4\pi}{5}$, e sua fase tem inclinação constante $-2$ no lóbulo principal $\left(-\dfrac{2\pi}{5}, +\dfrac{2\pi}{5}\right)$ com saltos de $\pm\pi$ nos cruzamentos por zero.
+- **B)** O filtro tem pico $5$ em $\Omega = 0$, zera em $\Omega = \pm\dfrac{2\pi}{5}$ e $\pm\dfrac{4\pi}{5}$, mas sua fase é a reta contínua $-2\Omega$ em todo $[-\pi, +\pi]$, sem nenhum salto.
+- **C)** O filtro é **passa-altas** com pico em $\Omega = \pm\pi$, e aumentar $N$ torna o lóbulo principal mais **largo**.
+- **D)** A magnitude $\lvert H(e^{j\Omega})\rvert$ assume valores negativos entre $\dfrac{2\pi}{5}$ e $\dfrac{4\pi}{5}$, e o atraso de grupo é de $2{,}5$ amostras.
+- **E)** O espectro não é periódico em $\Omega$, possui pico $4$ em $\Omega = 0$ e zeros apenas em $\Omega = \pm\dfrac{\pi}{2}$.
+
+> [!success]- Conferir Apenas o Gabarito (S11-Q7)
+> **Alternativa A**.
+
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q7)
+> **Conferência dos 4 pontos dos gráficos (Lista 3 Q2 com $N = 5$):**
+> - **Pico em $\Omega = 0$ e periodicidade:** $H(e^{j0}) = \sum_{n=0}^{4} 1 = \mathbf{5}$ (caráter **passa-baixas!**) e toda DTFT é periódica em **$2\pi$**.
+> - **Zeros em $[-\pi, +\pi]$ ($\Omega \ne 0$):** $\sin(5\Omega/2) = 0 \iff \frac{5\Omega}{2} = m\pi \iff \Omega = \frac{2\pi m}{5} \implies \mathbf{\pm\dfrac{2\pi}{5},\; \pm\dfrac{4\pi}{5}}$.
+> - **Fase:** a exponencial $e^{-j2\Omega}$ dá a reta de inclinação **$-\frac{N-1}{2} = -2$** (atraso constante de $2$ amostras) no lóbulo central; a cada zero, a fração $\frac{\sin(5\Omega/2)}{\sin(\Omega/2)}$ troca de sinal e gera **saltos verticais de $\pm\pi$**!
+> - **Magnitude:** como é módulo $\lvert H\rvert$, é **sempre $\ge 0$**!
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Correta:** todos os 4 pontos de magnitude, zeros, fase e periodicidade estão perfeitos!
+> - **B) Incorreta:** esqueceu os saltos de $\pm\pi$ nos cruzamentos por zero!
+> - **C) Incorreta:** é passa-baixas (não passa-altas), e aumentar $N$ **estreita** o lóbulo principal ($\frac{2\pi}{N}$ diminui!).
+> - **D) Incorreta:** magnitude nunca é negativa, e o atraso é $\frac{5 - 1}{2} = 2$ amostras (não $2{,}5$).
+> - **E) Incorreta:** DTFT é sempre periódica em $2\pi$, pico é $5$ e zeros são $\pm\frac{2\pi}{5}, \pm\frac{4\pi}{5}$.
+
+---
+
+## PARTE III — Variações Adaptadas da 3ª Lista (Criadas com Números Novos para Treino!)
+
+### Bloco A (Adaptadas da Lista 3 Q5) — Série de Fourier por Euler (SEM Integral!)
 
 > [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
 > **Você reconhece este bloco quando:** o enunciado trabalha com um sinal periódico contínuo formado por **poucos senos/cossenos** (ou poucos coeficientes $a_k$ não nulos) e **NÃO** tem sinal definido por chaves/trechos. Aqui você **NUNCA faz integral** — resolve tudo só com **Euler** e **Rosa dos Ventos**!
@@ -2381,7 +2686,7 @@ Considere um SLIT discreto com resposta ao impulso $h[n] = \left(\dfrac{1}{3}\ri
 >   4. **Cada $k > 0$ não nulo:** passe $a_k$ para forma polar (Rosa dos Ventos: $+A \to 0$, $+Aj \to +\frac{\pi}{2}$, $-A \to \pi$, $-Aj \to -\frac{\pi}{2}$) e jogue direto em:
 >      $$2\lvert a_k\rvert\cos(k\omega_0 t + \phi_k)$$
 
-- [ ] **S11 — Questão 1 ([3ª LISTA] Bloco A — Ida: MDC + Euler | Lista 3 Q5 — Ex. 3.3)**  
+- [ ] **S11 — Questão 8 ([ADAPTADA — LISTA 3 Q5 / EX. 3.3] Ida: MDC + Euler (Números Novos))**  
 Para o sinal contínuo periódico $x(t) = 3 + 4\cos\!\left(\dfrac{4\pi}{5}t\right) + 2\sin\!\left(\dfrac{6\pi}{5}t\right)$, determine a frequência fundamental $\omega_0$ e todos os coeficientes não nulos $a_k$ da Série Exponencial de Fourier:
 - **A)** $\omega_0 = \dfrac{\pi}{5}\text{ rad/s}$; $\;a_0 = 3$, $a_{\pm 4} = 2$, $a_6 = -j$, $a_{-6} = +j$
 - **B)** $\omega_0 = \dfrac{2\pi}{5}\text{ rad/s}$; $\;a_0 = 3$, $a_{\pm 2} = 2$, $a_3 = +j$, $a_{-3} = -j$
@@ -2389,10 +2694,10 @@ Para o sinal contínuo periódico $x(t) = 3 + 4\cos\!\left(\dfrac{4\pi}{5}t\righ
 - **D)** $\omega_0 = \dfrac{2\pi}{5}\text{ rad/s}$; $\;a_0 = 3$, $a_{\pm 2} = 4$, $a_3 = -2j$, $a_{-3} = +2j$
 - **E)** $\omega_0 = \dfrac{12\pi}{5}\text{ rad/s}$; $\;a_0 = 3$, $a_{\pm 2} = 2$, $a_3 = -j$, $a_{-3} = +j$
 
-> [!success]- Conferir Apenas o Gabarito (S11-Q1)
+> [!success]- Conferir Apenas o Gabarito (S11-Q8)
 > **Alternativa C**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q1)
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q8)
 > **Passo 1 — Achar $\omega_0$ pelo MDC (atenção: $\text{MDC}(4, 6) = 2$, NÃO $1$!):**
 > - A constante $3$ é DC ($k = 0$) e **não** entra no MDC.
 > - As frequências oscilatórias são $\dfrac{4\pi}{5}$ e $\dfrac{6\pi}{5}$ (já estão no mesmo denominador $5$).
@@ -2426,7 +2731,7 @@ Para o sinal contínuo periódico $x(t) = 3 + 4\cos\!\left(\dfrac{4\pi}{5}t\righ
 
 ---
 
-- [x] **S11 — Questão 2 ([3ª LISTA] Bloco A — Volta: Coeficientes $\to$ Cossenos | Lista 3 Q5 — Ex. 3.1 / 3.21)**  
+- [ ] **S11 — Questão 9 ([ADAPTADA — LISTA 3 Q5 / EX. 3.1 e 3.21] Volta: Coeficientes $	o$ Cossenos (Números Novos))**  
 Um sinal contínuo periódico real $x(t)$ possui período fundamental $T = 10\text{ s}$ e seus únicos coeficientes não nulos da Série Exponencial de Fourier são:
 $$a_0 = 1, \qquad a_1 = a_{-1}^{\ast} = -3j, \qquad a_4 = a_{-4} = 5$$
 Expresse $x(t)$ na forma $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omega_k t + \phi_k)$:
@@ -2436,10 +2741,10 @@ Expresse $x(t)$ na forma $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omeg
 - **D)** $x(t) = 1 + 6\cos\!\left(\dfrac{\pi}{5}t - \dfrac{\pi}{2}\right) + 10\cos\!\left(\dfrac{4\pi}{5}t\right)$
 - **E)** $x(t) = 1 + 6\cos\!\left(\dfrac{\pi}{10}t - \dfrac{\pi}{2}\right) + 10\cos\!\left(\dfrac{2\pi}{5}t\right)$
 
-> [!success]- Conferir Apenas o Gabarito (S11-Q2)
+> [!success]- Conferir Apenas o Gabarito (S11-Q9)
 > **Alternativa D**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q2)
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q9)
 > **Passo 1 — Frequência fundamental:**
 > $$\omega_0 = \frac{2\pi}{T} = \frac{2\pi}{10} = \mathbf{\frac{\pi}{5}\text{ rad/s}}$$
 >
@@ -2474,7 +2779,7 @@ Expresse $x(t)$ na forma $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omeg
 
 ---
 
-## Bloco B — Integral Direta da Série de Fourier (Onda Quadrada por Trechos) *(Lista 3 Q5: Ex. 3.4)*
+### Bloco B (Adaptada da Lista 3 Q5) — Integral Direta da Série de Fourier (Onda Quadrada)
 
 > [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
 > **Você reconhece este bloco quando:** o sinal periódico $x(t)$ é dado por **chaves / trechos constantes** dentro de um período $T_0$ (ex.: vale $+V$ na 1ª metade e $-V$ na 2ª metade). Aqui você **precisa fazer a integral de análise**!
@@ -2488,7 +2793,7 @@ Expresse $x(t)$ na forma $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omeg
 >    $$e^{-j2k\pi} = +1 \qquad\text{e}\qquad e^{-jk\pi} = (-1)^k$$
 >    Depois separar **$k$ par** ($(-1)^k = +1 \implies a_k = 0$) e **$k$ ímpar** ($(-1)^k = -1$) e lembrar de **$\dfrac{1}{j} = -j$**!
 
-- [ ] **S11 — Questão 3 ([3ª LISTA] Bloco B — Integral da CTFS de Onda Quadrada | Lista 3 Q5 — Ex. 3.4)**  
+- [ ] **S11 — Questão 10 ([ADAPTADA — LISTA 3 Q5 / EX. 3.4] Integral da CTFS de Onda Quadrada (Números Novos))**  
 Use a equação de análise da Série de Fourier $a_k = \dfrac{1}{T_0}\displaystyle\int_{T_0} x(t)\,e^{-jk\omega_0 t}\,dt$ para o sinal contínuo periódico com frequência fundamental $\omega_0 = \pi\text{ rad/s}$ ($T_0 = 2\text{ s}$) definido por:
 $$x(t) = \begin{cases} +2, & 0 \le t < 1 \\ -2, & 1 \le t < 2 \end{cases}$$
 Determine os coeficientes $a_k$ de $x(t)$:
@@ -2498,10 +2803,10 @@ Determine os coeficientes $a_k$ de $x(t)$:
 - **D)** $a_0 = 0$; para $k \ne 0$: $a_k = -\dfrac{4j}{k\pi}$ se $k$ for **par**, e $a_k = 0$ se $k$ for **ímpar**.
 - **E)** $a_0 = 2$; para $k \ne 0$: $a_k = -\dfrac{4j}{k\pi}$ se $k$ for **ímpar**, e $a_k = 0$ se $k$ for **par**.
 
-> [!success]- Conferir Apenas o Gabarito (S11-Q3)
+> [!success]- Conferir Apenas o Gabarito (S11-Q10)
 > **Alternativa A**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q3)
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q10)
 > **Passo 1 — Caso $k = 0$ ($a_0$):**
 > $$a_0 = \frac{1}{2}\left(\int_{0}^{1} 2\,dt + \int_{1}^{2} (-2)\,dt\right) = \frac{2 - 2}{2} = \mathbf{0}$$
 >
@@ -2534,191 +2839,9 @@ Determine os coeficientes $a_k$ de $x(t)$:
 
 ---
 
-## Bloco C — Pulso Retangular $\Pi(t/T)$: Ponte CTFT $\leftrightarrow$ CTFS, Zeros e Fase *(Lista 3 Q3 + Prova 3 Q2)*
+### Bloco E1 (Adaptada da Lista 3 Q6) — DTFT de Poucas Amostras (SEM PG!)
 
-> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
-> **Você reconhece este bloco quando:** aparece um **pulso retangular centrado na origem** ($x(t) = 1$ em $-T/2 \le t \le +T/2$) e a questão compara a **Transformada $X(j\omega)$** com a **Série de Fourier $a_k$** do pulso repetido com período $T_0 > T$.
->
-> **As 5 fórmulas/regras que matam 100% das questões deste bloco:**
-> 1. **CTFT (1 pulso isolado):** $X(j0) = T$, e para $\omega \ne 0$: $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, com zeros em **$\omega = \dfrac{2\pi m}{T}$** ($m \in \mathbb{Z}^{\ast}$).
-> 2. **Ponte CTFT $\leftrightarrow$ CTFS:**
->    $$a_0 = \frac{T}{T_0} \qquad\text{e}\qquad a_k = \frac{1}{T_0}\,X(jk\omega_0) = \frac{\sin(k\pi T/T_0)}{k\pi} \qquad \left(\omega_0 = \frac{2\pi}{T_0}\right)$$
->    A curva contínua **$\dfrac{1}{T_0}\lvert X(j\omega)\rvert$** é a **envoltória** que passa exatamente sobre as hastes $\lvert a_k\rvert$ em $\omega = k\omega_0$!
-> 3. **Como achar o 1º nulo espectral:** pergunte *"qual o menor inteiro $k > 0$ que faz o que está dentro do seno virar um múltiplo inteiro de $\pi$?"* (atalho quando $T_0/T$ é inteiro: **$k = \pm\dfrac{T_0}{T}$**!).
-> 4. **Fase de real puro:** como $X(j\omega)$ e $a_k$ são reais que **trocam de sinal** nos cruzamentos por zero, a fase é **$0$** onde o valor é positivo e **$\pm\pi\text{ rad}$** onde o valor é negativo!
-> 5. **Efeito de mexer em $T$ ou $T_0$:**
->    - **Diminuir $T$** (pulso mais fino no tempo) $\implies$ **AUMENTA** a frequência do 1º zero $\frac{2\pi}{T}$ (**alarga** o espectro para frequências mais altas!).
->    - **Aumentar $T_0$** (afastar os pulsos) $\implies$ **DIMINUI** o espaçamento $\omega_0 = \frac{2\pi}{T_0}$ entre hastes (**não** muda os zeros em $\omega$!).
-
-- [ ] **S11 — Questão 4 ([3ª PROVA + 3ª LISTA] Bloco C — Cálculo Numérico + 1º Nulo + Fase | Prova 3 Q2 + Lista 3 Q3)**  
-O pulso retangular contínuo $x(t) = 1$ para $-T/2 \le t \le T/2$ ($0$ fora), cuja CTFT é $X(j\omega) = \dfrac{2\sin(\omega T/2)}{\omega}$, é tornado periódico com **$T_0 = 1\text{ s}$** ($\omega_0 = 2\pi\text{ rad/s}$) e largura **$T = 0{,}25\text{ s}$**. Sobre os coeficientes $a_k$ da Série de Fourier, assinale a alternativa **correta**:
-- **A)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 2$ e $\angle a_5 = 0\text{ rad}$.
-- **B)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = 0\text{ rad}$.
-- **C)** $a_0 = 0{,}25$, $a_k = X(j2\pi k) = \dfrac{\sin(k\pi/4)}{k\pi}$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = \pm\pi\text{ rad}$.
-- **D)** $a_0 = 0{,}5$, $a_k = \dfrac{1}{4}X(j2\pi k)$, o 1º nulo ocorre em $k = \pm 4$ e $\angle a_5 = \pm\pi\text{ rad}$.
-- **E)** $a_0 = 0{,}25$, $a_k = \dfrac{\sin(k\pi/2)}{k\pi}$, o 1º nulo ocorre em $k = \pm 2$ e $\angle a_5 = \pm\pi\text{ rad}$.
-
-> [!success]- Conferir Apenas o Gabarito (S11-Q4)
-> **Alternativa C**.
-
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q4)
-> **Passo 1 — Componente DC ($k = 0$):**
-> $$a_0 = \frac{T}{T_0} = \frac{0{,}25}{1} = \mathbf{0{,}25}$$
->
-> ---
->
-> **Passo 2 — Relação com a CTFT ($T_0 = 1$, $\omega_0 = 2\pi$, $T = 0{,}25 = \frac{1}{4}$):**
-> $$a_k = \frac{1}{T_0}\,X(jk\omega_0) = \frac{1}{1}\,X(j2\pi k) = \frac{2\sin\!\left(2\pi k\cdot\frac{1/4}{2}\right)}{2\pi k} = \mathbf{\frac{\sin(k\pi/4)}{k\pi}}$$
->
-> ---
->
-> **Passo 3 — Achar o 1º nulo espectral:**
-> - Qual o menor inteiro $k > 0$ que faz $\dfrac{k\pi}{4}$ virar um múltiplo inteiro de $\pi$?
-> - Testando: $k = 1, 2, 3$ dão frações quebradas; em **$k = 4$**, $\dfrac{4\pi}{4} = \pi \implies \sin(\pi) = 0 \implies \mathbf{k = \pm 4}$! *(Atalho: $T_0 / T = 1 / 0{,}25 = 4$!)*
->
-> ---
->
-> **Passo 4 — Fase de $a_5$ (logo após cruzar o 1º nulo $k = 4$!):**
-> - Para $k = 5$: o ângulo dentro do seno é $\dfrac{5\pi}{4} = 225^\circ$ (3º quadrante $\implies \sin(5\pi/4) < 0$).
-> - Como o denominador $5\pi > 0$, temos **$a_5 < 0$** (real negativo!) $\implies \mathbf{\angle a_5 = \pm\pi\text{ rad}}$!
->
-> ---
->
-> **Análise das alternativas:**
-> - **A) Incorreta:** errou o 1º nulo ($k = \pm 2$ em vez de $\pm 4$) e a fase de $a_5$.
-> - **B) Incorreta:** esqueceu que depois do 1º nulo ($k = 4$), $a_5$ fica negativo e a fase salta para $\pm\pi$!
-> - **C) Correta:** todos os 4 itens 100% exatos!
-> - **D) Incorreta:** errou $a_0$ e dividiu por $4$ em vez de $T_0 = 1$.
-> - **E) Incorreta:** esqueceu de dividir $T$ por $2$ dentro do seno ($\omega T/2$, não $\omega T$!).
-
----
-
-- [ ] **S11 — Questão 5 ([3ª PROVA] Bloco C — Conceitual: Envoltória, Efeito de $T$ e $T_0$ | Prova 3 Q2)**  
-Sobre a comparação espectral entre o pulso retangular isolado $x(t) = \Pi(t/T)$ (transformada $X(j\omega)$) e sua repetição periódica $\tilde{x}(t)$ com período $T_0 > T$ (coeficientes $a_k$, $\omega_0 = 2\pi/T_0$), assinale a única alternativa **correta**:
-- **A)** Como $x(t)$ é par e real, $X(j\omega)$ nunca assume valores negativos e sua fase é nula ($\angle X(j\omega) = 0$) para todo $\omega \in \mathbb{R}$.
-- **B)** Diminuir a largura $T$ do pulso pela metade (mantendo $T_0$ fixo) faz o 1º cruzamento por zero em $\omega$ cair pela metade, tornando o espectro mais estreito.
-- **C)** Aumentar o período de repetição $T_0$ (mantendo a largura $T$ fixa) **diminui** o espaçamento $\omega_0 = 2\pi/T_0$ entre as hastes discretas $\lvert a_k\rvert$, mantendo inalteradas as posições em $\omega = 2\pi m/T$ dos zeros da envoltória $\frac{1}{T_0}\lvert X(j\omega)\rvert$.
-- **D)** Aumentar $T_0$ afasta as hastes do espectro discreto e desloca os zeros da envoltória $\frac{1}{T_0}\lvert X(j\omega)\rvert$ para frequências mais altas.
-- **E)** A relação entre os coeficientes da série e a transformada é $a_k = T_0\,X(jk\omega_0)$, fazendo o pico $a_0$ crescer proporcionalmente a $T_0$.
-
-> [!success]- Conferir Apenas o Gabarito (S11-Q5)
-> **Alternativa C**.
-
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q5)
-> **Análise item por item (usando as 5 regras do Bloco C):**
-> - **A) Incorreta:** embora $X(j\omega)$ seja real puro, a função $\frac{2\sin(\omega T/2)}{\omega}$ **alterna entre valores positivos e negativos** — onde é negativa, a fase vale **$\pm\pi\text{ rad}$**!
-> - **B) Incorreta:** o 1º zero é $\omega_1 = \frac{2\pi}{T}$; reduzir $T$ pela metade **DOBRA** $\omega_1$ para $\frac{4\pi}{T}$ (espectro fica mais **largo**, nunca mais estreito!).
-> - **C) Correta:** aumentar $T_0$ reduz $\omega_0 = \frac{2\pi}{T_0}$ (hastes ficam mais próximas/densas!), e os zeros da envoltória $\omega = \frac{2\pi m}{T}$ dependem **apenas de $T$**, não mudam com $T_0$!
-> - **D) Incorreta:** inverte o efeito de $T_0$ sobre $\omega_0$ e diz falsamente que $T_0$ move os zeros em $\omega$.
-> - **E) Incorreta:** o fator é $\frac{1}{T_0}$ (não $T_0$), logo $a_0 = \frac{T}{T_0}$ **diminui** quando $T_0$ aumenta!
-
----
-
-## Bloco D — Série Compacta de Sinal Real: Demonstração e Deslocamento/Reversão *(Lista 3 Q4 + Prova 3 Q3)*
-
-> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
-> **Você reconhece este bloco quando:** a questão fala de um **sinal contínuo, periódico e REAL** $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$, usa a **forma compacta em cossenos** $\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k)$, e pergunta sobre os passos da demonstração **ou** sobre o que acontece quando deslocamos ($\tilde{x}(t \pm \tau)$) ou revertemos ($\tilde{x}(-t)$) o sinal!
->
-> **Os 4 pilares que resolvem 100% deste bloco:**
-> 1. **Simetria conjugada $a_{-k} = a_k^{\ast}$:** depende **EXCLUSIVAMENTE** de o sinal ser **REAL** — **NUNCA** exige que seja par! (Logo, se deslocarmos ou revertermos um sinal real, ele continua real e $b_{-k} = b_k^{\ast}$ **continua valendo**!)
-> 2. **Fórmulas da forma compacta:** $A_0 = a_0 \in \mathbb{R}$, $\;A_k = 2\lvert a_k\rvert \ge 0$ (fator $2$ vem da fusão de $+k$ com $-k$ via Euler!), e $\theta_k = \measuredangle a_k$.
-> 3. **Módulo unitário:** $\lvert e^{\pm jk\omega_0\tau}\rvert = \mathbf{1}$ sempre! Portanto, deslocar ou reverter um sinal **NUNCA altera $A_0$ nem as amplitudes $A_k$** ($B_0 = A_0$ e $B_k = A_k$ sempre!).
-> 4. **Conferência de fase em 1 linha direto no cosseno:**
->    - **Atraso $\tilde{x}(t - \tau)$:** $b_k = a_k e^{-jk\omega_0\tau} \implies \mathbf{\phi_k = \theta_k - k\omega_0\tau}$
->    - **Adiantamento $\tilde{x}(t + \tau)$:** $b_k = a_k e^{+jk\omega_0\tau} \implies \mathbf{\phi_k = \theta_k + k\omega_0\tau}$
->    - **Reversão $\tilde{x}(-t)$:** $b_k = a_{-k} = a_k^{\ast} \implies \mathbf{\phi_k = -\theta_k}$
-
-- [ ] **S11 — Questão 6 ([3ª PROVA] Bloco D — Deslocamento $\tilde{x}(t - \tau)$ na Série Compacta | Exata da Prova 3 Q3)**  
-Um sinal contínuo, periódico e real $\tilde{x}(t)$ possui Série Exponencial $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$ (com $a_{-k} = a_k^{\ast}$ e $a_k = \lvert a_k\rvert e^{j\theta_k}$) e forma compacta $\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k)$. Considere o sinal deslocado no tempo $\tilde{y}(t) = \tilde{x}(t - \tau)$ (com $\tau \in \mathbb{R}$), com coeficientes $b_k$ e forma compacta $\tilde{y}(t) = B_0 + \sum_{k=1}^{\infty} B_k\cos(k\omega_0 t + \phi_k)$. Assinale a alternativa **correta**:
-- **A)** Como $b_k = a_k e^{-jk\omega_0\tau}$, o fator exponencial complexo altera o módulo de $b_k$, de modo que $B_k = A_k\cos(k\omega_0\tau)$ e $\phi_k = \theta_k - k\omega_0\tau$ para todo $k \ge 1$.
-- **B)** A simetria conjugada $b_{-k} = b_k^{\ast}$ deixa de ser válida para $\tau \ne 0$ caso $\tilde{x}(t)$ não seja uma função par, exigindo uma série adicional de senos.
-- **C)** Como $b_k = a_k e^{-jk\omega_0\tau}$, a condição de sinal real $b_{-k} = b_k^{\ast}$ permanece válida, resultando em $B_0 = A_0$, $B_k = A_k$ e $\phi_k = \theta_k - k\omega_0\tau$ para todo $k \ge 1$.
-- **D)** Para manter $B_k = A_k$, a nova fase deve ser independente de $k$, dada por $\phi_k = \theta_k - \omega_0\tau$.
-- **E)** O deslocamento preserva $B_0 = A_0$ e $B_k = A_k$, mas a fase resultante passa a ser $\phi_k = \theta_k + k\omega_0\tau$.
-
-> [!success]- Conferir Apenas o Gabarito (S11-Q6)
-> **Alternativa C**.
-
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q6)
-> **Passo 1 — Pela Série Exponencial (substituindo $t \to t - \tau$):**
-> $$\tilde{y}(t) = \tilde{x}(t - \tau) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0(t - \tau)} = \sum_{k=-\infty}^{\infty} \underbrace{\left(a_k\,e^{-jk\omega_0\tau}\right)}_{=\,b_k}\,e^{jk\omega_0 t} \implies \mathbf{b_k = a_k\,e^{-jk\omega_0\tau}}$$
->
-> ---
->
-> **Passo 2 — Simetria conjugada, módulo e fase:**
-> - Como $\tilde{y}(t) = \tilde{x}(t - \tau)$ continua sendo **real**, $b_{-k} = b_k^{\ast}$ **permanece válida** (não exige paridade!).
-> - Para $k = 0$: $B_0 = b_0 = a_0 e^0 = A_0$.
-> - Para $k \ge 1$: $b_k = \lvert a_k\rvert e^{j\theta_k}\cdot e^{-jk\omega_0\tau} = \lvert a_k\rvert e^{j(\theta_k - k\omega_0\tau)}$. Como $\lvert e^{-jk\omega_0\tau}\rvert = 1$:
->   $$B_k = 2\lvert b_k\rvert = 2\lvert a_k\rvert = \mathbf{A_k} \qquad\text{e}\qquad \mathbf{\phi_k = \theta_k - k\omega_0\tau}$$
->
-> ---
->
-> **Passo 3 — Conferência em 1 linha direto no cosseno:**
-> $$\cos\!\big(k\omega_0(t - \tau) + \theta_k\big) = \cos\!\big(k\omega_0 t + (\theta_k - k\omega_0\tau)\big)$$
->
-> ---
->
-> **Análise das alternativas:**
-> - **A) Incorreta:** $\lvert e^{-jk\omega_0\tau}\rvert = 1$ nunca altera $B_k$!
-> - **B) Incorreta:** simetria conjugada exige apenas que o sinal seja **real**, nunca exige paridade!
-> - **C) Correta:** exatamente igual à 3ª Prova Q3!
-> - **D) Incorreta:** esqueceu o fator $k$ em $-k\omega_0\tau$.
-> - **E) Incorreta:** errou o sinal da fase ($+k\omega_0\tau$ seria adiantamento $\tilde{x}(t + \tau)$, não atraso $\tilde{x}(t - \tau)$!).
-
----
-
-- [ ] **S11 — Questão 7 ([3ª LISTA] Bloco D — Demonstração da Forma Compacta Real | Lista 3 Q4 / Prova Antiga Q1)**  
-Na demonstração de que qualquer sinal contínuo periódico real $x(t) = \sum_{k=-\infty}^{+\infty} a_k e^{jk\omega_0 t}$ pode ser escrito como $x(t) = a_0 + \sum_{k=1}^{+\infty} A_k\cos(k\omega_0 t + \theta_k)$, qual passo algébrico justifica **simultaneamente** o desaparecimento da parte imaginária e o aparecimento do fator $2$ em $A_k = 2\lvert a_k\rvert$?
-- **A)** Como $x(t)$ é real, $a_k = 0$ para todo $k < 0$, restando apenas o somatório de $k = 1$ até $+\infty$.
-- **B)** A partir de $x(t) = x^{\ast}(t)$ obtém-se $a_{-k} = a_k^{\ast}$; escrevendo $a_k = \lvert a_k\rvert e^{j\theta_k}$ e $a_{-k} = \lvert a_k\rvert e^{-j\theta_k}$, cada par simétrico $(+k, -k)$ combina-se como $\lvert a_k\rvert\big(e^{j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\big) = 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$ pela fórmula de Euler.
-- **C)** Assume-se obrigatoriamente que $x(t)$ é par, tornando $a_k$ real positivo ($\theta_k = 0$) e duplicando cada termo para $2a_k\cos(k\omega_0 t)$.
-- **D)** O fator $2$ vem de multiplicar toda a série por $2$ e dividir o período $T_0$ por $2$, de modo que $A_0 = 2a_0$ e $A_k = 2\lvert a_k\rvert$.
-- **E)** Substitui-se $e^{jk\omega_0 t} = \cos(k\omega_0 t)$ diretamente, desprezando o termo $j\sin(k\omega_0 t)$ sem usar os índices negativos $k < 0$.
-
-> [!success]- Conferir Apenas o Gabarito (S11-Q7)
-> **Alternativa B**.
-
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q7)
-> **Os 6 passos da demonstração (Lista 3 Q4):**
-> 1. $x(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$
-> 2. Como $x(t)$ é real: $x^{\ast}(t) = x(t) \implies \sum_k a_k^{\ast} e^{-jk\omega_0 t} = \sum_k a_k e^{jk\omega_0 t}$.
-> 3. Trocando $m = -k$ no lado esquerdo e comparando coeficientes: **$a_{-k} = a_k^{\ast}$** (e $a_0 \in \mathbb{R}$).
-> 4. Quebrando em $k = 0$ + pares $(+k, -k)$ para $k \ge 1$: $a_0 + \sum_{k=1}^{\infty}(a_k e^{jk\omega_0 t} + a_k^{\ast} e^{-jk\omega_0 t})$.
-> 5. Passando para forma polar ($a_k = \lvert a_k\rvert e^{j\theta_k}$ e $a_k^{\ast} = \lvert a_k\rvert e^{-j\theta_k}$):
->    $$\lvert a_k\rvert\Big(e^{+j(k\omega_0 t + \theta_k)} + e^{-j(k\omega_0 t + \theta_k)}\Big)$$
-> 6. Fechando por Euler ($e^{+j\alpha} + e^{-j\alpha} = 2\cos\alpha$): **$= 2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$** (real puro e com o fator $2$!).
->
-> ---
->
-> **Análise das alternativas:**
-> - **A) Incorreta:** os coeficientes para $k < 0$ **não** são zero — são justamente os conjugados $a_k^{\ast}$ necessários para cancelar a parte imaginária!
-> - **B) Correta:** descreve exatamente a fusão do par $(+k, -k)$ em $2\lvert a_k\rvert\cos(k\omega_0 t + \theta_k)$!
-> - **C) Incorreta:** não exige que $x(t)$ seja par nem que $\theta_k = 0$.
-> - **D) Incorreta:** $A_0 = a_0$ (o termo $k = 0$ não tem par negativo, logo **não** ganha fator $2$!).
-> - **E) Incorreta:** descartar $j\sin$ sem somar $+k$ e $-k$ está matematicamente errado!
-
----
-
-## Bloco E — Resposta em Frequência Discreta $H(e^{j\Omega})$: Poucas Amostras vs. PG Finita + Gráficos *(Lista 3 Q2 & Q6 + Prova 3 Q1)*
-
-> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
-> **Você reconhece este bloco quando:** é dado um sistema SLIT **discreto** pela sua resposta ao impulso **$h[n]$** e pede-se a resposta em frequência **$H(e^{j\Omega})$** (ou seus gráficos de magnitude e fase!).
->
-> **Decisão imediata em 2 segundos — qual dos 2 caminhos usar?**
-> - **Caminho E1 — POUCAS amostras (3 a 5 amostras, estilo Lista 3 Q6 / Ex. 3.38):**
->   - **NÃO use PG!** Liste os valores de $h[n]$ e abra $H(e^{j\Omega}) = \sum h[n]\,e^{-j\Omega n}$ termo a termo!
->   - Cuidado com $n < 0$: menos com menos dá **mais** ($e^{-j\Omega(-2)} = e^{+j2\Omega}$)!
->   - Agrupe os pares simétricos e feche com:
->     $$e^{+j\theta} + e^{-j\theta} = 2\cos\theta \qquad\text{ou}\qquad e^{-j\theta} - e^{+j\theta} = -2j\sin\theta$$
-> - **Caminho E2 — PULSO DE $N$ AMOSTRAS IGUAIS (ou $N$ genérico, estilo Lista 3 Q2 e Prova 3 Q1):**
->   - **Em $\Omega = 2\pi m$:** volte ao somatório original ($e^0 = 1$) e some todas as amostras!
->   - **Em $\Omega \ne 2\pi m$:** aplique **PG finita** $\sum_{n=0}^{N-1} r^n = \dfrac{1 - r^N}{1 - r}$ + **Macete da Metade do Expoente** ($1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\sin(\theta/2)$):
->     $$\sum_{n=0}^{N-1} e^{-j\Omega n} = e^{-j\frac{N - 1}{2}\Omega}\,\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}$$
->   - **Leitura dos gráficos em $[-\pi, +\pi]$ (sempre periódico em $2\pi$!):**
->     - **Magnitude:** $\lvert H\rvert \ge 0$ sempre; pico $N$ em $\Omega = 0$ (**passa-baixas!**); zeros em **$\Omega = \pm\frac{2\pi m}{N}$** ($m$ não múltiplo de $N$).
->     - **Fase:** reta de inclinação **$-\dfrac{N - 1}{2}$** no lóbulo central, com **saltos verticais de $\pm\pi$** em cada zero!
-
-- [ ] **S11 — Questão 8 ([3ª LISTA] Bloco E1 — Poucas Amostras Sem PG | Lista 3 Q6 — Ex. 3.38)**  
+- [ ] **S11 — Questão 11 ([ADAPTADA — LISTA 3 Q6 / EX. 3.38] DTFT de 5 Amostras Sem PG (Números Novos))**  
 Considere o SLIT discreto com resposta ao impulso:
 $$h[n] = \begin{cases} +2, & 0 \le n \le 2 \\ -2, & -2 \le n \le -1 \\ 0, & \text{caso contrário} \end{cases}$$
 Determine a expressão simplificada de sua resposta em frequência $H(e^{j\Omega})$:
@@ -2728,10 +2851,10 @@ Determine a expressão simplificada de sua resposta em frequência $H(e^{j\Omega
 - **D)** $H(e^{j\Omega}) = 2 - 2j\big[\sin(\Omega) + \sin(2\Omega)\big]$
 - **E)** $H(e^{j\Omega}) = -4j\big[\sin(\Omega) + \sin(2\Omega)\big]$
 
-> [!success]- Conferir Apenas o Gabarito (S11-Q8)
+> [!success]- Conferir Apenas o Gabarito (S11-Q11)
 > **Alternativa B**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q8)
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q11)
 > **Passo 1 — Listar as 5 amostras não nulas:**
 > - $h[-2] = -2$, $\;h[-1] = -2$, $\;h[0] = +2$, $\;h[1] = +2$, $\;h[2] = +2$.
 >
@@ -2761,88 +2884,9 @@ Determine a expressão simplificada de sua resposta em frequência $H(e^{j\Omega
 
 ---
 
-- [ ] **S11 — Questão 9 ([3ª PROVA + 3ª LISTA] Bloco E2 — PG Finita + Metade do Expoente | Exata da Prova 3 Q1 + Lista 3 Q2)**  
-Um SLIT de tempo discreto possui resposta ao impulso:
-$$h[n] = \begin{cases} 1, & \text{para } 0 \le n \le N - 1 \\ 0, & \text{caso contrário} \end{cases}$$
-Determine o valor de $H(e^{j0})$ e a expressão simplificada de $H(e^{j\Omega})$ na forma de magnitude e fase para $\Omega \ne 2\pi k$ ($k \in \mathbb{Z}$):
-- **A)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\Omega/2}\,e^{-j\Omega(N-1)/2}$
-- **B)** $H(e^{j0}) = N + 1$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega(N+1)/2)}{\sin(\Omega/2)}\,e^{-j\Omega N/2}$
-- **C)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{+j\Omega(N-1)/2}$
-- **D)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}$
-- **E)** $H(e^{j0}) = 1$ e $H(e^{j\Omega}) = \dfrac{1}{N}\dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}$
+### Bloco F1 (Adaptada da Lista 3 Q7) — Cosseno em SLIT Real (Ganho $A$ e Atraso $t_0$)
 
-> [!success]- Conferir Apenas o Gabarito (S11-Q9)
-> **Alternativa D**.
-
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q9)
-> **Passo 1 — Caso especial $\Omega = 0$ (voltar ao somatório original!):**
-> $$H(e^{j0}) = \sum_{n=0}^{N-1} 1\cdot e^{0} = \mathbf{N}$$
->
-> ---
->
-> **Passo 2 — Caso geral $\Omega \ne 2\pi k$ (PG finita + metade do expoente):**
-> $$H(e^{j\Omega}) = \sum_{n=0}^{N-1} \left(e^{-j\Omega}\right)^n = \frac{1 - e^{-j\Omega N}}{1 - e^{-j\Omega}}$$
-> Aplicando $1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\sin(\theta/2)$ em cima e embaixo e cortando $2j$:
-> $$H(e^{j\Omega}) = \frac{e^{-j\Omega N/2}\cdot 2j\sin(\Omega N/2)}{e^{-j\Omega/2}\cdot 2j\sin(\Omega/2)} = \mathbf{\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}}$$
->
-> ---
->
-> **Análise das alternativas:**
-> - **A) Incorreta:** trocou $\sin(\Omega/2)$ por $\Omega/2$ no denominador!
-> - **B) Incorreta:** contou $N + 1$ amostras em vez de $N$ (de $0$ até $N - 1$ há exatamente $N$ termos!).
-> - **C) Incorreta:** sinal errado na fase exponencial ($+j$ em vez de $-j$).
-> - **D) Correta:** exatamente igual à 3ª Prova Q1 e Lista 3 Q2!
-> - **E) Incorreta:** colocou fator $\frac{1}{N}$ que só existiria se $h[n] = \frac{1}{N}$, mas aqui $h[n] = 1$!
-
----
-
-- [ ] **S11 — Questão 10 ([3ª LISTA] Bloco E2 — Leitura de Gráficos e Conclusões | Lista 3 Q2 com $N = 5$)**  
-Considere o filtro FIR discreto $h[n] = 1$ para $0 \le n \le 4$ ($N = 5$, $0$ fora), cuja resposta em frequência é $H(e^{j\Omega}) = e^{-j2\Omega}\,\dfrac{\sin(5\Omega/2)}{\sin(\Omega/2)}$ para $\Omega \ne 2\pi k$. Analisando os gráficos de magnitude $\lvert H(e^{j\Omega})\rvert$ e fase $\measuredangle H(e^{j\Omega})$ no intervalo fundamental $[-\pi, +\pi]$, assinale a alternativa **correta**:
-- **A)** O filtro é **passa-baixas** (pico $5$ em $\Omega = 0$), periódico de período $2\pi$, zera em $\Omega = \pm\dfrac{2\pi}{5}$ e $\pm\dfrac{4\pi}{5}$, e sua fase tem inclinação constante $-2$ no lóbulo principal $\left(-\dfrac{2\pi}{5}, +\dfrac{2\pi}{5}\right)$ com saltos de $\pm\pi$ nos cruzamentos por zero.
-- **B)** O filtro tem pico $5$ em $\Omega = 0$, zera em $\Omega = \pm\dfrac{2\pi}{5}$ e $\pm\dfrac{4\pi}{5}$, mas sua fase é a reta contínua $-2\Omega$ em todo $[-\pi, +\pi]$, sem nenhum salto.
-- **C)** O filtro é **passa-altas** com pico em $\Omega = \pm\pi$, e aumentar $N$ torna o lóbulo principal mais **largo**.
-- **D)** A magnitude $\lvert H(e^{j\Omega})\rvert$ assume valores negativos entre $\dfrac{2\pi}{5}$ e $\dfrac{4\pi}{5}$, e o atraso de grupo é de $2{,}5$ amostras.
-- **E)** O espectro não é periódico em $\Omega$, possui pico $4$ em $\Omega = 0$ e zeros apenas em $\Omega = \pm\dfrac{\pi}{2}$.
-
-> [!success]- Conferir Apenas o Gabarito (S11-Q10)
-> **Alternativa A**.
-
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q10)
-> **Conferência dos 4 pontos dos gráficos (Lista 3 Q2 com $N = 5$):**
-> - **Pico em $\Omega = 0$ e periodicidade:** $H(e^{j0}) = \sum_{n=0}^{4} 1 = \mathbf{5}$ (caráter **passa-baixas!**) e toda DTFT é periódica em **$2\pi$**.
-> - **Zeros em $[-\pi, +\pi]$ ($\Omega \ne 0$):** $\sin(5\Omega/2) = 0 \iff \frac{5\Omega}{2} = m\pi \iff \Omega = \frac{2\pi m}{5} \implies \mathbf{\pm\dfrac{2\pi}{5},\; \pm\dfrac{4\pi}{5}}$.
-> - **Fase:** a exponencial $e^{-j2\Omega}$ dá a reta de inclinação **$-\frac{N-1}{2} = -2$** (atraso constante de $2$ amostras) no lóbulo central; a cada zero, a fração $\frac{\sin(5\Omega/2)}{\sin(\Omega/2)}$ troca de sinal e gera **saltos verticais de $\pm\pi$**!
-> - **Magnitude:** como é módulo $\lvert H\rvert$, é **sempre $\ge 0$**!
->
-> ---
->
-> **Análise das alternativas:**
-> - **A) Correta:** todos os 4 pontos de magnitude, zeros, fase e periodicidade estão perfeitos!
-> - **B) Incorreta:** esqueceu os saltos de $\pm\pi$ nos cruzamentos por zero!
-> - **C) Incorreta:** é passa-baixas (não passa-altas), e aumentar $N$ **estreita** o lóbulo principal ($\frac{2\pi}{N}$ diminui!).
-> - **D) Incorreta:** magnitude nunca é negativa, e o atraso é $\frac{5 - 1}{2} = 2$ amostras (não $2{,}5$).
-> - **E) Incorreta:** DTFT é sempre periódica em $2\pi$, pico é $5$ e zeros são $\pm\frac{2\pi}{5}, \pm\frac{4\pi}{5}$.
-
----
-
-## Bloco F — Cosseno em SLIT Real (Ex. 6.1) & Demonstração da Convolução na DTFT *(Lista 3 Q7 & Q8 + Prova 3 Q4)*
-
-> [!tip] Quando reconhecer este Bloco + Qual método e fórmulas usar
-> **Aqui moram as duas últimas peças oficiais da 3ª Lista e da 3ª Prova:**
-> - **Tipo F1 — Entrada cosseno em SLIT real (Lista 3 Q7 / Ex. 6.1):**
->   - Quando entrar $x(t) = \cos(\omega_0 t + \phi_0)$ num SLIT real com resposta em frequência $H(j\omega) = \lvert H(j\omega)\rvert e^{j\measuredangle H(j\omega)}$, a saída é $y(t) = A\,x(t - t_0)$ onde:
->     $$A = \lvert H(j\omega_0)\rvert \qquad\text{e}\qquad t_0 = -\frac{\measuredangle H(j\omega_0)}{\omega_0}$$
->   - **Nunca esqueça os 2 cuidados em $t_0$:** o sinal de **MENOS** na frente e a **DIVISÃO por $\omega_0$**!
-> - **Tipo F2 — Demonstração da Convolução na DTFT (Lista 3 Q8 + Prova 3 Q4):**
->   - Os **5 passos fixos** de $y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})H(e^{j\Omega})$:
->     1. $Y(e^{j\Omega}) = \sum_{n=-\infty}^{\infty} y[n]e^{-j\Omega n}$
->     2. Substituir $y[n] = \sum_{k=-\infty}^{\infty} x[k]h[n - k]$
->     3. Inverter a ordem dos somatórios e puxar $x[k]$ para fora do $\sum_n$
->     4. **Mudança de variável $m = n - k$** $\implies$ **$n = m + k$** (sinal de **MAIS**!) e limites continuam **$-\infty$ até $+\infty$** (nunca $-k$!):
->        $$\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
->     5. Quebrar $e^{-j\Omega(m+k)} = e^{-j\Omega m}\cdot e^{-j\Omega k}$ e puxar $e^{-j\Omega k}$ para fora do $\sum_m \implies X(e^{j\Omega})\cdot H(e^{j\Omega})$!
-
-- [ ] **S11 — Questão 11 ([3ª LISTA] Bloco F1 — Ganho $A$ e Atraso $t_0$ em SLIT Real | Lista 3 Q7 — Ex. 6.1)**  
+- [ ] **S11 — Questão 12 ([ADAPTADA — LISTA 3 Q7 / EX. 6.1] Ganho $A$ e Atraso $t_0$ em SLIT Real (Fórmulas Exatas + Aplicação))**  
 Um SLIT contínuo com resposta ao impulso **real** $h(t)$ e resposta em frequência $H(j\omega) = \lvert H(j\omega)\rvert e^{j\measuredangle H(j\omega)}$ recebe a entrada $x(t) = \cos(4t + \phi_0)$, produzindo a saída $y(t) = A\,x(t - t_0)$. Sabendo que em $\omega_0 = 4\text{ rad/s}$ o sistema apresenta $H(j4) = 3\,e^{-j\pi/3}$, assinale a alternativa que traz as expressões gerais de $A$ e $t_0$ e seus respectivos valores numéricos:
 - **A)** $A = \lvert H(j\omega_0)\rvert = 3$ e $t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0} = +\dfrac{\pi}{3}\text{ s}$
 - **B)** $A = \lvert H(j\omega_0)\rvert = 3$ e $t_0 = +\dfrac{\measuredangle H(j\omega_0)}{\omega_0} = -\dfrac{\pi}{12}\text{ s}$
@@ -2850,10 +2894,10 @@ Um SLIT contínuo com resposta ao impulso **real** $h(t)$ e resposta em frequên
 - **D)** $A = \lvert H(j\omega_0)\rvert = 3$ e $t_0 = -\dfrac{\measuredangle H(j\omega_0)}{\omega_0} = +\dfrac{\pi}{12}\text{ s}$
 - **E)** $A = \lvert H(j\omega_0)\rvert = 3$ e $t_0 = -\omega_0\,\measuredangle H(j\omega_0) = +\dfrac{4\pi}{3}\text{ s}$
 
-> [!success]- Conferir Apenas o Gabarito (S11-Q11)
+> [!success]- Conferir Apenas o Gabarito (S11-Q12)
 > **Alternativa D**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q11)
+> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q12)
 > **Passo 1 — Fórmulas gerais da Lista 3 Q7 (Ex. 6.1):**
 > Como $h(t)$ é real ($H(-j\omega_0) = H^{\ast}(j\omega_0)$), a saída para $x(t) = \cos(\omega_0 t + \phi_0)$ é:
 > $$y(t) = \lvert H(j\omega_0)\rvert\cos\big(\omega_0 t + \phi_0 + \measuredangle H(j\omega_0)\big)$$
@@ -2875,36 +2919,3 @@ Um SLIT contínuo com resposta ao impulso **real** $h(t)$ e resposta em frequên
 > - **C) Incorreta:** esqueceu que o $\frac{1}{2}$ do cosseno de Euler corta com o $2$ ao fechar o cosseno ($A = \lvert H\rvert$, não $2\lvert H\rvert$!).
 > - **D) Correta.**
 > - **E) Incorreta:** multiplicou por $\omega_0$ em vez de dividir!
-
----
-
-- [ ] **S11 — Questão 12 ([3ª PROVA + 3ª LISTA] Bloco F2 — Demonstração da Convolução na DTFT | Prova 3 Q4 + Lista 3 Q8)**  
-Na demonstração da propriedade da convolução para a DTFT ($y[n] = x[n] \ast h[n] \implies Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$), após inverter a ordem dos somatórios chega-se a:
-$$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{n=-\infty}^{+\infty} h[n - k]\,e^{-j\Omega n}\right)$$
-Assinale a alternativa que executa **corretamente** a mudança de variável $m = n - k$ e a fatoração final que conclui a demonstração:
-- **A)** Com $m = n - k$, temos $n = m - k$, obtendo $\displaystyle\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m - k)}\right) = X(e^{j\Omega})\,H(e^{j\Omega})$.
-- **B)** Com $m = n - k$, o limite inferior muda para $m = -k$, obtendo $\displaystyle\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-k}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$.
-- **C)** Com $m = n - k$, temos $n = m + k$ e os limites permanecem de $-\infty$ até $+\infty$, obtendo $\displaystyle\sum_{k=-\infty}^{\infty} x[k]\left(\sum_{m=-\infty}^{\infty} h[m]\,e^{-j\Omega(m + k)}\right)$; quebrando $e^{-j\Omega(m+k)} = e^{-j\Omega m}e^{-j\Omega k}$ e puxando $e^{-j\Omega k}$ para fora do somatório em $m$, conclui-se $Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega})$.
-- **D)** Com $m = n - k$, mantém-se $h[m - k]\,e^{-j\Omega m}$ dentro do somatório interno, fatorando $e^{-j\Omega m}$ para fora do somatório em $k$.
-- **E)** Com $m = n - k$, obtém-se $Y(e^{j\Omega}) = X(e^{j\Omega}) + H(e^{j\Omega})$, pois os dois somatórios se somam após a separação das exponenciais.
-
-> [!success]- Conferir Apenas o Gabarito (S11-Q12)
-> **Alternativa C**.
-
-> [!example]- Ver Resolução Passo a Passo e Análise (S11-Q12)
-> **Passo 4 e Passo 5 em câmera lenta (Lista 3 Q8 + Prova 3 Q4):**
-> - **Mudança de variável $m = n - k$:**
->   - Isolando $n$: **$n = m + k$** *(atenção: passa o $-k$ para o outro lado virando **$+k$**!)*.
->   - Limites: com $k$ fixo, quando $n$ vai de $-\infty$ até $+\infty$, $m = n - k$ continua indo de **$-\infty$ até $+\infty$**!
->   $$Y(e^{j\Omega}) = \sum_{k=-\infty}^{+\infty} x[k]\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega(m + k)}\right)$$
-> - **Quebrar a exponencial e puxar $e^{-j\Omega k}$ para fora do $\sum_m$** (pois $e^{-j\Omega k}$ não depende de $m$!):
->   $$Y(e^{j\Omega}) = \underbrace{\left(\sum_{k=-\infty}^{+\infty} x[k]\,e^{-j\Omega k}\right)}_{=\,X(e^{j\Omega})} \cdot \underbrace{\left(\sum_{m=-\infty}^{+\infty} h[m]\,e^{-j\Omega m}\right)}_{=\,H(e^{j\Omega})} = X(e^{j\Omega})\cdot H(e^{j\Omega}) \qquad \text{(C.Q.D.)}$$
->
-> ---
->
-> **Análise das alternativas:**
-> - **A) Incorreta:** errou o sinal ao isolar $n$ ($m - k$ em vez de $m + k$).
-> - **B) Incorreta:** alterou erroneamente o limite inferior para $m = -k$ (em vez de $-\infty$).
-> - **C) Correta:** todos os detalhes de $n = m + k$, limites $(-\infty, +\infty)$, quebra da exponencial e fatoração estão 100% exatos!
-> - **D) Incorreta:** não substituiu $n - k = m$ dentro de $h[\cdot]$.
-> - **E) Incorreta:** os dois somatórios se **multiplicam** ($X\cdot H$), não se somam!
