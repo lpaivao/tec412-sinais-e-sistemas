@@ -1769,7 +1769,7 @@ Um SLIT discreto recebe a entrada $x[n] = 2^n\,u[-n]$ e possui resposta ao impul
 
 ---
 
-- [ ] **S6 — Questão 3 (2,5 pts | Unidade 3 — Integral da Série de Fourier de Onda Quadrada)**  
+- [x] **S6 — Questão 3 (2,5 pts | Unidade 3 — Integral da Série de Fourier de Onda Quadrada)**  
 Considere o sinal contínuo periódico $x(t)$ de período fundamental $T_0 = 4\text{ s}$ ($\omega_0 = \frac{\pi}{2}\text{ rad/s}$) definido num período por:
 $$x(t) = \begin{cases} +1, & 0 \le t < 2 \\ -1, & 2 \le t < 4 \end{cases}$$
 Determine os coeficientes $a_k$ da Série Exponencial de Fourier de $x(t)$:
@@ -1866,7 +1866,7 @@ Comparando as realizações em diagrama de blocos na **Forma Direta I** e na **F
 
 # Simulado 7 — Transformações, Exponenciais, Cossenos e Passa-Altas
 
-- [ ] **S7 — Questão 1 (2,5 pts | Unidade 1 — Peneiragem do Impulso + Transformação $x(2t - 4)$)**  
+- [x] **S7 — Questão 1 (2,5 pts | Unidade 1 — Peneiragem do Impulso + Transformação $x(2t - 4)$)**  
 Resolva os dois itens abaixo:
 - **(I)** Calcule o valor da integral $I = \displaystyle\int_{-\infty}^{+\infty} (t^2 + 3t + 1)\,\delta(t - 2)\,dt$.
 - **(II)** Se um sinal contínuo $x(t)$ é não nulo exatamente no intervalo $0 \le t \le 4$, em qual intervalo de $t$ o sinal transformado $y(t) = x(2t - 4)$ é não nulo?
@@ -1895,7 +1895,7 @@ Assinale a alternativa **correta**:
 
 ---
 
-- [ ] **S7 — Questão 2 (2,5 pts | Unidade 2 — Convolução Contínua de Duas Exponenciais Causais)**  
+- [x] **S7 — Questão 2 (2,5 pts | Unidade 2 — Convolução Contínua de Duas Exponenciais Causais)**  
 Um SLIT contínuo possui resposta ao impulso $h(t) = e^{-3t}u(t)$ e recebe a entrada $x(t) = e^{-t}u(t)$. Determine a expressão analítica de $y(t) = x(t) \ast h(t)$:
 - **A)** $y(t) = \dfrac{1}{2}\big(e^{-3t} - e^{-t}\big)u(t)$
 - **B)** $y(t) = \dfrac{1}{4}\big(e^{-t} - e^{-3t}\big)u(t)$
@@ -1918,7 +1918,7 @@ Um SLIT contínuo possui resposta ao impulso $h(t) = e^{-3t}u(t)$ e recebe a ent
 
 ---
 
-- [ ] **S7 — Questão 3 (2,5 pts | Unidade 3 — Converter Coeficientes $a_k$ em Soma de Cossenos)**  
+- [x] **S7 — Questão 3 (2,5 pts | Unidade 3 — Converter Coeficientes $a_k$ em Soma de Cossenos)**  
 Um sinal contínuo periódico real $x(t)$ tem período fundamental $T_0 = 6\text{ s}$ e seus únicos coeficientes não nulos da Série Exponencial de Fourier são:
 $$a_0 = 3, \qquad a_1 = a_{-1}^{\ast} = 2j, \qquad a_2 = a_{-2} = -2$$
 Expresse $x(t)$ na forma trigonométrica compacta $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omega_k t + \phi_k)$ (com $A_k > 0$):
@@ -2188,7 +2188,7 @@ Um SLIT discreto real possui resposta ao impulso $h[n] = \dfrac{1}{2}\delta[n] +
 
 # Simulado 10 — Maratona Final Oficial (Mix dos 4 Grandes Clássicos)
 
-- [ ] **S10 — Questão 1 (2,5 pts | Unidade 1 — Soma de Senoides: Período $T_0$, Potência Média e RMS)**  
+- [x] **S10 — Questão 1 (2,5 pts | Unidade 1 — Soma de Senoides: Período $T_0$, Potência Média e RMS)**  
 Considere o sinal contínuo $x(t) = 2\cos(4\pi t) + 2\sqrt{3}\sin(6\pi t)$. Determine se $x(t)$ é periódico e, em caso afirmativo, calcule seu período fundamental $T_0$, sua potência média $P_\infty$ e seu valor RMS $x_{\text{RMS}}$:
 - **A)** Periódico com $T_0 = \dfrac{1}{2}\text{ s}$, $P_\infty = 8$ e $x_{\text{RMS}} = 2\sqrt{2}$.
 - **B)** Periódico com $T_0 = 1\text{ s}$, $P_\infty = 16$ e $x_{\text{RMS}} = 4$.
@@ -2213,7 +2213,7 @@ Considere o sinal contínuo $x(t) = 2\cos(4\pi t) + 2\sqrt{3}\sin(6\pi t)$. Dete
 
 ---
 
-- [ ] **S10 — Questão 2 (2,5 pts | Unidade 2 — Convolução Contínua Exponencial $\times$ Degrau Deslocado)**  
+- [x] **S10 — Questão 2 (2,5 pts | Unidade 2 — Convolução Contínua Exponencial $\times$ Degrau Deslocado)**  
 Um SLIT contínuo possui resposta ao impulso $h(t) = u(t + 2)$ e recebe a entrada $x(t) = e^{-2t}u(t - 1)$. Determine a expressão analítica completa de $y(t) = x(t) \ast h(t)$:
 - **A)** $y(t) = \dfrac{1}{2}\big(e^{-2} - e^{-2(t + 2)}\big)u(t + 1)$
 - **B)** $y(t) = \dfrac{1}{2}\big(e^{-2} - e^{-2(t + 2)}\big)u(t - 1)$
@@ -2276,15 +2276,56 @@ Considere um SLIT discreto com resposta ao impulso $h[n] = \left(\dfrac{1}{3}\ri
 > [!success]- Conferir Apenas o Gabarito (S10-Q4)
 > **Alternativa B**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S10-Q4)
-> 1. **DTFT de cada exponencial causal** ($\sum_{n=0}^{\infty} (r e^{-j\Omega})^n = \dfrac{1}{1 - r e^{-j\Omega}}$ para $\lvert r\rvert < 1$):
->    $$X(e^{j\Omega}) = \frac{1}{1 - \frac{1}{2}e^{-j\Omega}} \qquad\text{e}\qquad H(e^{j\Omega}) = \frac{1}{1 - \frac{1}{3}e^{-j\Omega}}$$
-> 2. **Propriedade da convolução (produto na frequência!):**
->    $$Y(e^{j\Omega}) = X(e^{j\Omega})\cdot H(e^{j\Omega}) = \mathbf{\frac{1}{\left(1 - \frac{1}{2}e^{-j\Omega}\right)\left(1 - \frac{1}{3}e^{-j\Omega}\right)}}$$
-> 3. **Avaliar em $\Omega = 0$** ($e^{j0} = 1$):
->    $$Y(e^{j0}) = \frac{1}{\left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)} = \frac{1}{\frac{1}{2}\cdot\frac{2}{3}} = \frac{1}{\frac{1}{3}} = \mathbf{3}$$
+> [!example]- Ver Resolução Passo a Passo e Análise (S10-Q4 — Sem Pular Nada!)
+> **A ideia central (por que NÃO fazemos convolução no tempo!):**
+> - Como $y[n] = x[n] \ast h[n]$, a **Propriedade da Convolução na DTFT** garante que, na frequência, convolução vira **multiplicação**:
+>   $$Y(e^{j\Omega}) = X(e^{j\Omega}) \cdot H(e^{j\Omega})$$
+> - Então o roteiro tem 4 passos simples: (1) achar $X(e^{j\Omega})$ por PG infinita; (2) achar $H(e^{j\Omega})$ do mesmo jeito; (3) multiplicar os dois; (4) jogar $\Omega = 0$ no resultado!
+>
+> ---
+>
+> **Passo 1 — Calcular $X(e^{j\Omega})$ do zero (usando definição da DTFT + PG infinita):**
+> - **1A. Definição da DTFT:**
+>   $$X(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty} x[n]\,e^{-j\Omega n} = \sum_{n=-\infty}^{+\infty} \left(\frac{1}{2}\right)^n u[n]\,e^{-j\Omega n}$$
+> - **1B. Aplicar o degrau $u[n]$** *(zera todo $n < 0$, então o somatório começa em $n = 0$)*:
+>   $$X(e^{j\Omega}) = \sum_{n=0}^{+\infty} \left(\frac{1}{2}\right)^n e^{-j\Omega n}$$
+> - **1C. Juntar as duas potências de $n$ num único parêntese** *(regra $A^n B^n = (AB)^n$, pois $e^{-j\Omega n} = (e^{-j\Omega})^n$)*:
+>   $$X(e^{j\Omega}) = \sum_{n=0}^{+\infty} \left(\frac{1}{2}\,e^{-j\Omega}\right)^n$$
+> - **1D. Aplicar a PG infinita à direita** ($\sum_{n=0}^{+\infty} q^n = \dfrac{1}{1 - q}$, válida para $\lvert q\rvert < 1$):
+>   - Aqui $q = \frac{1}{2}e^{-j\Omega}$. Como $\lvert q\rvert = \frac{1}{2}\cdot\underbrace{\lvert e^{-j\Omega}\rvert}_{=\,1} = \frac{1}{2} < 1$, a soma converge!
+>   - Primeiro termo ($n = 0$): $q^0 = 1$.
+>   $$X(e^{j\Omega}) = \frac{1}{1 - \frac{1}{2}e^{-j\Omega}}$$
+>
+> ---
+>
+> **Passo 2 — Calcular $H(e^{j\Omega})$ (exatamente igual, trocando $\frac{1}{2}$ por $\frac{1}{3}$):**
+> $$H(e^{j\Omega}) = \sum_{n=0}^{+\infty} \left(\frac{1}{3}\,e^{-j\Omega}\right)^n = \frac{1}{1 - \frac{1}{3}e^{-j\Omega}}$$
+> *(Converge pois $\lvert \frac{1}{3}e^{-j\Omega}\rvert = \frac{1}{3} < 1$.)*
+>
+> ---
+>
+> **Passo 3 — Multiplicar $X(e^{j\Omega}) \cdot H(e^{j\Omega})$ (Propriedade da Convolução):**
+> Numerador com numerador ($1\cdot 1 = 1$) e denominador com denominador:
+> $$Y(e^{j\Omega}) = \frac{1}{1 - \frac{1}{2}e^{-j\Omega}} \cdot \frac{1}{1 - \frac{1}{3}e^{-j\Omega}} = \mathbf{\frac{1}{\left(1 - \frac{1}{2}e^{-j\Omega}\right)\left(1 - \frac{1}{3}e^{-j\Omega}\right)}}$$
+>
+> ---
+>
+> **Passo 4 — Calcular $Y(e^{j0})$ (trocar $\Omega$ por $0$ passo a passo!):**
+> - Em $\Omega = 0$, temos $e^{-j\cdot 0} = e^{0} = \mathbf{1}$.
+> - Substituindo $e^{-j\Omega} = 1$:
+>   $$Y(e^{j0}) = \frac{1}{\left(1 - \frac{1}{2}\cdot 1\right)\left(1 - \frac{1}{3}\cdot 1\right)}$$
+> - Resolvendo cada parêntese:
+>   - $1 - \dfrac{1}{2} = \dfrac{1}{2}$
+>   - $1 - \dfrac{1}{3} = \dfrac{2}{3}$
+> - Multiplicando no denominador: $\dfrac{1}{2}\cdot\dfrac{2}{3} = \dfrac{2}{6} = \dfrac{1}{3}$.
+> - Dividindo $1$ por $\frac{1}{3}$ *(inverte a fração!)*:
+>   $$Y(e^{j0}) = \frac{1}{\frac{1}{3}} = \mathbf{3}$$
+>
+> ---
+>
+> **Análise das alternativas:**
 > - **A) Incorreta:** somou $X + H$ em vez de multiplicar $X\cdot H$!
-> - **B) Correta.**
+> - **B) Correta:** expressão de $Y(e^{j\Omega})$ e valor $Y(e^{j0}) = 3$ 100% exatos!
 > - **C) Incorreta:** errou o sinal do expoente da DTFT ($+j\Omega$ em vez de $-j\Omega$).
-> - **D) Incorreta:** inverteu a fração e trocou $\frac{1}{2}\cdot\frac{2}{3} = \frac{1}{3}$ por $6$.
+> - **D) Incorreta:** acertou a fórmula de $Y(e^{j\Omega})$, mas errou a aritmética de $\frac{1}{\frac{1}{2}\cdot\frac{2}{3}}$ (deu $\frac{1}{6}$ em vez de $3$).
 > - **E) Incorreta:** confundiu convolução no tempo com multiplicação no tempo ($x[n]h[n] = (1/6)^n u[n]$)!
