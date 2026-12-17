@@ -41,7 +41,7 @@ status: em-pratica
 | [[#Simulado 8 — Conceitos A/D, BIBO Contínuo, CTFT e Parseval\|Simulado 8]] | Conceitual + Teoremas | **U1:** Contínuo/Discreto, A/D, Energia/Potência | **U2:** Causalidade e BIBO em 3 SLITs contínuos | **U3:** CTFT de exponencial deslocada | **U3:** Teorema de Parseval ($P_\infty$ e RMS) |
 | [[#Simulado 9 — Sistema Afim, Teste LIT, Demonstração Real e Cosseno Discreto\|Simulado 9]] | Pegadinhas + Provas | **U1:** Propriedades de $y(t) = x(t - 2) + 3$ | **U2:** Teste LIT + superposição de impulsos | **U3:** Passos da demonstração da série real | **U3:** SLIT discreto com entrada cosseno |
 | [[#Simulado 10 — Maratona Final Oficial (Mix dos 4 Grandes Clássicos)\|Simulado 10]] | Prova Final completa | **U1:** Soma de senoides ($T_0$, $P_\infty$ e RMS) | **U2:** Convolução contínua $e^{-2t}u(t-1) \ast u(t+2)$ | **U3:** DTFT de pulso simétrico (fase zero) | **U3:** Convolução via produto na DTFT |
-| [[#Simulado 11 — Revisão Final Especial da Unidade 3 (Somente 3ª Lista + 3ª Prova, por Blocos!)\|Simulado 11 ★]] | **Especial U3 (12 questões / 6 blocos)** | **Blocos A–B:** Euler (ida/volta) + Integral onda quadrada | **Bloco C:** Pulso $\Pi(t/T)$ (CTFT $\leftrightarrow$ CTFS, nulos, fase) | **Bloco D:** Série compacta real + adiantamento | **Blocos E–F:** DTFT (poucas/PG/gráficos) + Ex. 6.1 + Demo DTFT |
+| [[#Simulado 11 — Revisão Final Especial da Unidade 3 (Somente 3ª Lista + 3ª Prova, por Blocos!)\|Simulado 11 ★]] | **Especial U3 (12 questões / 6 blocos)** | **Blocos A–B:** Euler (ida/volta) + Integral onda quadrada | **Bloco C:** Pulso $\Pi(t/T)$ (CTFT $\leftrightarrow$ CTFS, nulos, fase) | **Bloco D:** Série compacta real + atraso $\tilde{x}(t - \tau)$ | **Blocos E–F:** DTFT (poucas/PG/gráficos) + Ex. 6.1 + Demo DTFT |
 
 ---
 
@@ -2628,42 +2628,42 @@ Sobre a comparação espectral entre o pulso retangular isolado $x(t) = \Pi(t/T)
 >    - **Adiantamento $\tilde{x}(t + \tau)$:** $b_k = a_k e^{+jk\omega_0\tau} \implies \mathbf{\phi_k = \theta_k + k\omega_0\tau}$
 >    - **Reversão $\tilde{x}(-t)$:** $b_k = a_{-k} = a_k^{\ast} \implies \mathbf{\phi_k = -\theta_k}$
 
-- [ ] **S11 — Questão 6 ([3ª PROVA] Bloco D — Adiantamento na Série Compacta | Prova 3 Q3)**  
-Um sinal contínuo, periódico e real $\tilde{x}(t)$ possui Série Exponencial $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$ (com $a_{-k} = a_k^{\ast}$ e $a_k = \lvert a_k\rvert e^{j\theta_k}$) e forma compacta $\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k)$. Definindo o sinal **adiantado** no tempo $\tilde{y}(t) = \tilde{x}(t + \tau)$ (com $\tau > 0$), com coeficientes $b_k$ e forma compacta $\tilde{y}(t) = B_0 + \sum_{k=1}^{\infty} B_k\cos(k\omega_0 t + \phi_k)$, assinale a alternativa **correta**:
-- **A)** $b_k = a_k e^{-jk\omega_0\tau}$, mantendo $b_{-k} = b_k^{\ast}$, com $B_0 = A_0$, $B_k = A_k$ e $\phi_k = \theta_k - k\omega_0\tau$.
-- **B)** $b_k = a_k e^{+jk\omega_0\tau}$, mantendo $b_{-k} = b_k^{\ast}$, com $B_0 = A_0$, $B_k = A_k$ e $\phi_k = \theta_k + k\omega_0\tau$ para todo $k \ge 1$.
-- **C)** $b_k = a_k e^{+jk\omega_0\tau}$, mas o fator complexo altera as amplitudes para $B_k = A_k\cos(k\omega_0\tau)$.
-- **D)** $b_k = a_k e^{+jk\omega_0\tau}$, com $B_0 = A_0$, $B_k = A_k$ e fase independente de $k$ dada por $\phi_k = \theta_k + \omega_0\tau$.
-- **E)** A simetria conjugada $b_{-k} = b_k^{\ast}$ só permanece válida se $\tilde{x}(t)$ for uma função par.
+- [ ] **S11 — Questão 6 ([3ª PROVA] Bloco D — Deslocamento $\tilde{x}(t - \tau)$ na Série Compacta | Exata da Prova 3 Q3)**  
+Um sinal contínuo, periódico e real $\tilde{x}(t)$ possui Série Exponencial $\tilde{x}(t) = \sum_{k=-\infty}^{\infty} a_k e^{jk\omega_0 t}$ (com $a_{-k} = a_k^{\ast}$ e $a_k = \lvert a_k\rvert e^{j\theta_k}$) e forma compacta $\tilde{x}(t) = A_0 + \sum_{k=1}^{\infty} A_k\cos(k\omega_0 t + \theta_k)$. Considere o sinal deslocado no tempo $\tilde{y}(t) = \tilde{x}(t - \tau)$ (com $\tau \in \mathbb{R}$), com coeficientes $b_k$ e forma compacta $\tilde{y}(t) = B_0 + \sum_{k=1}^{\infty} B_k\cos(k\omega_0 t + \phi_k)$. Assinale a alternativa **correta**:
+- **A)** Como $b_k = a_k e^{-jk\omega_0\tau}$, o fator exponencial complexo altera o módulo de $b_k$, de modo que $B_k = A_k\cos(k\omega_0\tau)$ e $\phi_k = \theta_k - k\omega_0\tau$ para todo $k \ge 1$.
+- **B)** A simetria conjugada $b_{-k} = b_k^{\ast}$ deixa de ser válida para $\tau \ne 0$ caso $\tilde{x}(t)$ não seja uma função par, exigindo uma série adicional de senos.
+- **C)** Como $b_k = a_k e^{-jk\omega_0\tau}$, a condição de sinal real $b_{-k} = b_k^{\ast}$ permanece válida, resultando em $B_0 = A_0$, $B_k = A_k$ e $\phi_k = \theta_k - k\omega_0\tau$ para todo $k \ge 1$.
+- **D)** Para manter $B_k = A_k$, a nova fase deve ser independente de $k$, dada por $\phi_k = \theta_k - \omega_0\tau$.
+- **E)** O deslocamento preserva $B_0 = A_0$ e $B_k = A_k$, mas a fase resultante passa a ser $\phi_k = \theta_k + k\omega_0\tau$.
 
 > [!success]- Conferir Apenas o Gabarito (S11-Q6)
-> **Alternativa B**.
+> **Alternativa C**.
 
 > [!example]- Ver Resolução Passo a Passo e Análise (S11-Q6)
-> **Passo 1 — Pela Série Exponencial (substituindo $t \to t + \tau$):**
-> $$\tilde{y}(t) = \tilde{x}(t + \tau) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0(t + \tau)} = \sum_{k=-\infty}^{\infty} \underbrace{\left(a_k\,e^{+jk\omega_0\tau}\right)}_{=\,b_k}\,e^{jk\omega_0 t} \implies \mathbf{b_k = a_k\,e^{+jk\omega_0\tau}}$$
+> **Passo 1 — Pela Série Exponencial (substituindo $t \to t - \tau$):**
+> $$\tilde{y}(t) = \tilde{x}(t - \tau) = \sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0(t - \tau)} = \sum_{k=-\infty}^{\infty} \underbrace{\left(a_k\,e^{-jk\omega_0\tau}\right)}_{=\,b_k}\,e^{jk\omega_0 t} \implies \mathbf{b_k = a_k\,e^{-jk\omega_0\tau}}$$
 >
 > ---
 >
 > **Passo 2 — Simetria conjugada, módulo e fase:**
-> - Como $\tilde{y}(t) = \tilde{x}(t + \tau)$ continua sendo **real**, $b_{-k} = b_k^{\ast}$ **permanece válida**!
+> - Como $\tilde{y}(t) = \tilde{x}(t - \tau)$ continua sendo **real**, $b_{-k} = b_k^{\ast}$ **permanece válida** (não exige paridade!).
 > - Para $k = 0$: $B_0 = b_0 = a_0 e^0 = A_0$.
-> - Para $k \ge 1$: $b_k = \lvert a_k\rvert e^{j\theta_k}\cdot e^{+jk\omega_0\tau} = \lvert a_k\rvert e^{j(\theta_k + k\omega_0\tau)}$. Como $\lvert e^{+jk\omega_0\tau}\rvert = 1$:
->   $$B_k = 2\lvert b_k\rvert = 2\lvert a_k\rvert = \mathbf{A_k} \qquad\text{e}\qquad \mathbf{\phi_k = \theta_k + k\omega_0\tau}$$
+> - Para $k \ge 1$: $b_k = \lvert a_k\rvert e^{j\theta_k}\cdot e^{-jk\omega_0\tau} = \lvert a_k\rvert e^{j(\theta_k - k\omega_0\tau)}$. Como $\lvert e^{-jk\omega_0\tau}\rvert = 1$:
+>   $$B_k = 2\lvert b_k\rvert = 2\lvert a_k\rvert = \mathbf{A_k} \qquad\text{e}\qquad \mathbf{\phi_k = \theta_k - k\omega_0\tau}$$
 >
 > ---
 >
 > **Passo 3 — Conferência em 1 linha direto no cosseno:**
-> $$\cos\!\big(k\omega_0(t + \tau) + \theta_k\big) = \cos\!\big(k\omega_0 t + (\theta_k + k\omega_0\tau)\big)$$
+> $$\cos\!\big(k\omega_0(t - \tau) + \theta_k\big) = \cos\!\big(k\omega_0 t + (\theta_k - k\omega_0\tau)\big)$$
 >
 > ---
 >
 > **Análise das alternativas:**
-> - **A) Incorreta:** sinal de atraso ($-k\omega_0\tau$), mas o enunciado pediu **adiantamento** $\tilde{x}(t + \tau)$!
-> - **B) Correta.**
-> - **C) Incorreta:** $\lvert e^{+jk\omega_0\tau}\rvert = 1$ nunca altera $B_k$!
-> - **D) Incorreta:** esqueceu o fator $k$ em $+k\omega_0\tau$.
-> - **E) Incorreta:** simetria conjugada exige apenas que o sinal seja **real**, nunca exige paridade!
+> - **A) Incorreta:** $\lvert e^{-jk\omega_0\tau}\rvert = 1$ nunca altera $B_k$!
+> - **B) Incorreta:** simetria conjugada exige apenas que o sinal seja **real**, nunca exige paridade!
+> - **C) Correta:** exatamente igual à 3ª Prova Q3!
+> - **D) Incorreta:** esqueceu o fator $k$ em $-k\omega_0\tau$.
+> - **E) Incorreta:** errou o sinal da fase ($+k\omega_0\tau$ seria adiantamento $\tilde{x}(t + \tau)$, não atraso $\tilde{x}(t - \tau)$!).
 
 ---
 
@@ -2761,39 +2761,38 @@ Determine a expressão simplificada de sua resposta em frequência $H(e^{j\Omega
 
 ---
 
-- [ ] **S11 — Questão 9 ([3ª PROVA + 3ª LISTA] Bloco E2 — PG Finita + Metade do Expoente | Prova 3 Q1 + Lista 3 Q2)**  
-Um filtro de média móvel **normalizado** (SLIT discreto) possui resposta ao impulso:
-$$h[n] = \begin{cases} \dfrac{1}{N}, & \text{para } 0 \le n \le N - 1 \\ 0, & \text{caso contrário} \end{cases}$$
-Determine o valor de $H(e^{j0})$ e a expressão simplificada de $H(e^{j\Omega})$ para $\Omega \ne 2\pi k$ ($k \in \mathbb{Z}$):
-- **A)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = e^{-j\Omega(N-1)/2}\,\dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}$
-- **B)** $H(e^{j0}) = 1$ e $H(e^{j\Omega}) = \dfrac{1}{N}\,e^{-j\Omega(N-1)/2}\,\dfrac{\sin(\Omega N/2)}{\Omega/2}$
-- **C)** $H(e^{j0}) = 1$ e $H(e^{j\Omega}) = \dfrac{1}{N}\,e^{+j\Omega(N-1)/2}\,\dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}$
-- **D)** $H(e^{j0}) = 1$ e $H(e^{j\Omega}) = \dfrac{1}{N}\,e^{-j\Omega N/2}\,\dfrac{\sin(\Omega(N+1)/2)}{\sin(\Omega/2)}$
-- **E)** $H(e^{j0}) = 1$ e $H(e^{j\Omega}) = \dfrac{1}{N}\,e^{-j\Omega(N-1)/2}\,\dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}$
+- [ ] **S11 — Questão 9 ([3ª PROVA + 3ª LISTA] Bloco E2 — PG Finita + Metade do Expoente | Exata da Prova 3 Q1 + Lista 3 Q2)**  
+Um SLIT de tempo discreto possui resposta ao impulso:
+$$h[n] = \begin{cases} 1, & \text{para } 0 \le n \le N - 1 \\ 0, & \text{caso contrário} \end{cases}$$
+Determine o valor de $H(e^{j0})$ e a expressão simplificada de $H(e^{j\Omega})$ na forma de magnitude e fase para $\Omega \ne 2\pi k$ ($k \in \mathbb{Z}$):
+- **A)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\Omega/2}\,e^{-j\Omega(N-1)/2}$
+- **B)** $H(e^{j0}) = N + 1$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega(N+1)/2)}{\sin(\Omega/2)}\,e^{-j\Omega N/2}$
+- **C)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{+j\Omega(N-1)/2}$
+- **D)** $H(e^{j0}) = N$ e $H(e^{j\Omega}) = \dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}$
+- **E)** $H(e^{j0}) = 1$ e $H(e^{j\Omega}) = \dfrac{1}{N}\dfrac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}$
 
 > [!success]- Conferir Apenas o Gabarito (S11-Q9)
-> **Alternativa E**.
+> **Alternativa D**.
 
 > [!example]- Ver Resolução Passo a Passo e Análise (S11-Q9)
 > **Passo 1 — Caso especial $\Omega = 0$ (voltar ao somatório original!):**
-> $$H(e^{j0}) = \sum_{n=0}^{N-1} \frac{1}{N}\cdot 1 = N\cdot\frac{1}{N} = \mathbf{1}$$
-> *(Por isso o filtro normalizado tem ganho unitário em DC!)*
+> $$H(e^{j0}) = \sum_{n=0}^{N-1} 1\cdot e^{0} = \mathbf{N}$$
 >
 > ---
 >
-> **Passo 2 — Caso geral $\Omega \ne 2\pi k$ (puxar $\frac{1}{N}$ + PG finita + metade do expoente):**
-> $$H(e^{j\Omega}) = \frac{1}{N}\sum_{n=0}^{N-1} \left(e^{-j\Omega}\right)^n = \frac{1}{N}\cdot\frac{1 - e^{-j\Omega N}}{1 - e^{-j\Omega}}$$
+> **Passo 2 — Caso geral $\Omega \ne 2\pi k$ (PG finita + metade do expoente):**
+> $$H(e^{j\Omega}) = \sum_{n=0}^{N-1} \left(e^{-j\Omega}\right)^n = \frac{1 - e^{-j\Omega N}}{1 - e^{-j\Omega}}$$
 > Aplicando $1 - e^{-j\theta} = e^{-j\theta/2}\cdot 2j\sin(\theta/2)$ em cima e embaixo e cortando $2j$:
-> $$H(e^{j\Omega}) = \frac{1}{N}\cdot\frac{e^{-j\Omega N/2}\cdot 2j\sin(\Omega N/2)}{e^{-j\Omega/2}\cdot 2j\sin(\Omega/2)} = \mathbf{\frac{1}{N}\,e^{-j\Omega(N-1)/2}\,\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}}$$
+> $$H(e^{j\Omega}) = \frac{e^{-j\Omega N/2}\cdot 2j\sin(\Omega N/2)}{e^{-j\Omega/2}\cdot 2j\sin(\Omega/2)} = \mathbf{\frac{\sin(\Omega N/2)}{\sin(\Omega/2)}\,e^{-j\Omega(N-1)/2}}$$
 >
 > ---
 >
 > **Análise das alternativas:**
-> - **A) Incorreta:** esqueceu a constante $\frac{1}{N}$ de $h[n]$ (essa seria a resposta da Prova 3 Q1 onde $h[n] = 1$!).
-> - **B) Incorreta:** trocou $\sin(\Omega/2)$ por $\Omega/2$ no denominador!
+> - **A) Incorreta:** trocou $\sin(\Omega/2)$ por $\Omega/2$ no denominador!
+> - **B) Incorreta:** contou $N + 1$ amostras em vez de $N$ (de $0$ até $N - 1$ há exatamente $N$ termos!).
 > - **C) Incorreta:** sinal errado na fase exponencial ($+j$ em vez de $-j$).
-> - **D) Incorreta:** contou $N + 1$ amostras em vez de $N$.
-> - **E) Correta.**
+> - **D) Correta:** exatamente igual à 3ª Prova Q1 e Lista 3 Q2!
+> - **E) Incorreta:** colocou fator $\frac{1}{N}$ que só existiria se $h[n] = \frac{1}{N}$, mas aqui $h[n] = 1$!
 
 ---
 
