@@ -2426,7 +2426,7 @@ Para o sinal contínuo periódico $x(t) = 3 + 4\cos\!\left(\dfrac{4\pi}{5}t\righ
 
 ---
 
-- [ ] **S11 — Questão 2 ([3ª LISTA] Bloco A — Volta: Coeficientes $\to$ Cossenos | Lista 3 Q5 — Ex. 3.1 / 3.21)**  
+- [x] **S11 — Questão 2 ([3ª LISTA] Bloco A — Volta: Coeficientes $\to$ Cossenos | Lista 3 Q5 — Ex. 3.1 / 3.21)**  
 Um sinal contínuo periódico real $x(t)$ possui período fundamental $T = 10\text{ s}$ e seus únicos coeficientes não nulos da Série Exponencial de Fourier são:
 $$a_0 = 1, \qquad a_1 = a_{-1}^{\ast} = -3j, \qquad a_4 = a_{-4} = 5$$
 Expresse $x(t)$ na forma $x(t) = A_0 + \displaystyle\sum_{k \ge 1} A_k\cos(\omega_k t + \phi_k)$:
