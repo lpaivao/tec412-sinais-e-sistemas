@@ -1721,7 +1721,7 @@ Considere o pulso contínuo causal definido por $x(t) = 4$ para $0 < t < 2$ ($0$
 
 ---
 
-- [ ] **S6 — Questão 2 (2,5 pts | Unidade 2 — Convolução Discreta Exponencial à Esquerda $\times$ Degrau)**  
+- [x] **S6 — Questão 2 (2,5 pts | Unidade 2 — Convolução Discreta Exponencial à Esquerda $\times$ Degrau)**  
 Um SLIT discreto recebe a entrada $x[n] = 2^n\,u[-n]$ e possui resposta ao impulso $h[n] = u[n - 1]$. Determine a expressão analítica completa de $y[n] = x[n] \ast h[n]$ para todos os valores de $n$:
 - **A)** $y[n] = \begin{cases} 2^{n-1}, & n \le 1 \\ 2, & n > 1 \end{cases}$
 - **B)** $y[n] = \begin{cases} 2^{n}, & n \le 0 \\ 1, & n > 0 \end{cases}$
@@ -1782,20 +1782,57 @@ Determine os coeficientes $a_k$ da Série Exponencial de Fourier de $x(t)$:
 > [!success]- Conferir Apenas o Gabarito (S6-Q3)
 > **Alternativa A**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S6-Q3)
-> 1. **Valor médio ($k = 0$):** $a_0 = \dfrac{1}{4}\left(\int_0^2 1\,dt + \int_2^4 (-1)\,dt\right) = \dfrac{2 - 2}{4} = \mathbf{0}$.
-> 2. **Para $k \ne 0$:** $\omega_0 = \frac{2\pi}{4} = \frac{\pi}{2}$, logo:
->    $$a_k = \frac{1}{4}\left[\int_{0}^{2} e^{-jk\frac{\pi}{2}t}\,dt - \int_{2}^{4} e^{-jk\frac{\pi}{2}t}\,dt\right] = \frac{1}{4\left(-jk\frac{\pi}{2}\right)}\Big[\big(e^{-jk\pi} - 1\big) - \big(e^{-j2k\pi} - e^{-jk\pi}\big)\Big]$$
->    Usando $e^{-j2k\pi} = 1$ e $e^{-jk\pi} = (-1)^k$:
->    $$a_k = \frac{1}{-2jk\pi}\Big[2\big((-1)^k - 1\big)\Big] = \frac{1 - (-1)^k}{jk\pi}$$
-> 3. **Avaliando $k$ par vs. $k$ ímpar:**
->    - **$k$ par:** $(-1)^k = +1 \implies a_k = 0$.
->    - **$k$ ímpar:** $(-1)^k = -1 \implies a_k = \dfrac{2}{jk\pi} = \mathbf{-\dfrac{2j}{k\pi}}$ (pois $\frac{1}{j} = -j$!).
-> - **A) Correta:** todos os valores e sinais exatos (note: como $x(t)$ é ímpar e real, seus coeficientes têm que ser imaginários puros, e para $k = 1$, $a_1 e^{j\omega_0 t} + a_{-1}e^{-j\omega_0 t} = \frac{4}{\pi}\sin(\frac{\pi}{2}t)$, positivo em $(0, 2)$!).
-> - **B) Incorreta:** inverteu par com ímpar.
-> - **C) Incorreta:** $a_0 = 0$, não $\frac{1}{2}$.
-> - **D) Incorreta:** errou o sinal de $\frac{1}{j} = -j$ (geraria $-\sin(\frac{\pi}{2}t)$, negativo em $(0,2)$!).
-> - **E) Incorreta:** esqueceu de simplificar o fator $2$ no denominador ($-2jk\pi$).
+> [!example]- Ver Resolução Passo a Passo e Análise (S6-Q3 — Sinais em Câmera Lenta!)
+> **Passo 1 — Valor médio ($k = 0$):**
+> $$a_0 = \frac{1}{4}\left(\int_{0}^{2} (+1)\,dt + \int_{2}^{4} (-1)\,dt\right) = \frac{2 - 2}{4} = \mathbf{0}$$
+>
+> ---
+>
+> **Passo 2 — Integral de $a_k$ para $k \ne 0$ (sem pular nenhum sinal!):**
+> Como $T_0 = 4$, temos $\omega_0 = \dfrac{2\pi}{4} = \dfrac{\pi}{2}$.
+>
+> - **2A. Separar nos 2 trechos e puxar o sinal de menos de $(-1)$ para fora da 2ª integral:**
+>   $$a_k = \frac{1}{4}\left[\int_{0}^{2} (+1)\,e^{-jk\frac{\pi}{2}t}\,dt + \int_{2}^{4} (-1)\,e^{-jk\frac{\pi}{2}t}\,dt\right]$$
+>   $$a_k = \frac{1}{4}\left[\int_{0}^{2} e^{-jk\frac{\pi}{2}t}\,dt \;-\; \int_{2}^{4} e^{-jk\frac{\pi}{2}t}\,dt\right]$$
+>
+> - **2B. Integrar cada exponencial** *(regra $\int e^{c\,t}\,dt = \frac{e^{c\,t}}{c}$ com $c = -jk\frac{\pi}{2}$)*:
+>   $$a_k = \frac{1}{4}\left(\left[\frac{e^{-jk\frac{\pi}{2}t}}{-jk\frac{\pi}{2}}\right]_{0}^{2} \;-\; \left[\frac{e^{-jk\frac{\pi}{2}t}}{-jk\frac{\pi}{2}}\right]_{2}^{4}\right)$$
+>
+> - **2C. Puxar o denominador comum $-jk\frac{\pi}{2}$ para fora e multiplicar pelo $4$:**
+>   - Conta do denominador: $4 \cdot \left(-jk\dfrac{\pi}{2}\right) = \dfrac{-4jk\pi}{2} = \mathbf{-2jk\pi}$.
+>   $$a_k = \frac{1}{-2jk\pi}\left(\Big[e^{-jk\frac{\pi}{2}t}\Big]_{0}^{2} \;-\; \Big[e^{-jk\frac{\pi}{2}t}\Big]_{2}^{4}\right)$$
+>
+> - **2D. Substituir os limites (use parênteses no 2º bloco por causa do sinal de menos!):**
+>   - **1º bloco ($t = 2$ menos $t = 0$):** $\;e^{-jk\frac{\pi}{2}\cdot 2} - e^{0} = \big(e^{-jk\pi} - 1\big)$
+>   - **2º bloco ($t = 4$ menos $t = 2$):** $\;e^{-jk\frac{\pi}{2}\cdot 4} - e^{-jk\frac{\pi}{2}\cdot 2} = \big(e^{-j2k\pi} - e^{-jk\pi}\big)$
+>   $$a_k = \frac{1}{-2jk\pi}\Big[\big(e^{-jk\pi} - 1\big) \;-\; \big(e^{-j2k\pi} - e^{-jk\pi}\big)\Big]$$
+>
+> - **2E. Trocar as exponenciais de $\pi$ e distribuir o sinal de menos com cuidado:**
+>   - Lembrando de Euler: **$e^{-j2k\pi} = +1$** *(volta inteira)* e **$e^{-jk\pi} = (-1)^k$**.
+>   - Substituindo dentro do colchete:
+>     $$\big((-1)^k - 1\big) \;-\; \big(1 - (-1)^k\big)$$
+>   - Distribuindo o sinal de menos no 2º parêntese *(atenção: $-(+1) = -1$ e $-(-(-1)^k) = +(-1)^k$!)*:
+>     $$= (-1)^k - 1 - 1 + (-1)^k = 2(-1)^k - 2 = 2\big((-1)^k - 1\big)$$
+>
+> - **2F. Cortar o $2$ e subir o sinal de menos do denominador para o numerador:**
+>   $$a_k = \frac{2\big((-1)^k - 1\big)}{-2jk\pi} = \frac{(-1)^k - 1}{-jk\pi}$$
+>   Jogando o sinal de menos para cima *(inverte a subtração: $-\big((-1)^k - 1\big) = 1 - (-1)^k$!)*:
+>   $$a_k = \mathbf{\frac{1 - (-1)^k}{jk\pi}}$$
+>
+> ---
+>
+> **Passo 3 — Separar $k$ par vs. $k$ ímpar (lembrando $\frac{1}{j} = -j$):**
+> - **$k$ par** ($k = \pm 2, \pm 4, \dots$): $(-1)^k = +1 \implies a_k = \dfrac{1 - 1}{jk\pi} = \mathbf{0}$.
+> - **$k$ ímpar** ($k = \pm 1, \pm 3, \dots$): $(-1)^k = -1 \implies a_k = \dfrac{1 - (-1)}{jk\pi} = \dfrac{2}{jk\pi} = \mathbf{-\dfrac{2j}{k\pi}}$.
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Correta:** todos os valores e sinais exatos (conferência física: como $x(t)$ é ímpar e real, os $a_k$ são imaginários puros, e para $k = \pm 1$ dá $\frac{4}{\pi}\sin(\frac{\pi}{2}t)$, que é **positivo** em $(0, 2)$!).
+> - **B) Incorreta:** inverteu $k$ par com $k$ ímpar.
+> - **C) Incorreta:** errou $a_0$ ($0$, não $\frac{1}{2}$).
+> - **D) Incorreta:** errou o sinal de $\frac{1}{j} = -j$ (daria $-\frac{4}{\pi}\sin(\frac{\pi}{2}t)$, negativo em $(0, 2)$!).
+> - **E) Incorreta:** esqueceu de cortar o fator $2$ do numerador com o $2$ de $-2jk\pi$.
 
 ---
 
