@@ -1492,7 +1492,7 @@ Um SLIT contínuo causal é descrito pela equação diferencial $\dfrac{dy(t)}{d
 
 # Simulado 5 — Simulado Final Boss (Mix Completo)
 
-- [ ] **S5 — Questão 1 (2,5 pts | Unidade 1 — Propriedades do Acumulador Discreto)**  
+- [x] **S5 — Questão 1 (2,5 pts | Unidade 1 — Propriedades do Acumulador Discreto)**  
 Considere o sistema acumulador discreto definido por $y[n] = \displaystyle\sum_{k=-\infty}^{n} x[k]$. Assinale a alternativa **correta** sobre suas propriedades:
 - **A)** Sem memória, causal, linear, invariante no tempo e instável BIBO.
 - **B)** Com memória, causal, linear, invariante no tempo e instável BIBO.
@@ -1570,7 +1570,7 @@ Considere o sistema acumulador discreto definido por $y[n] = \displaystyle\sum_{
 
 ---
 
-- [ ] **S5 — Questão 2 (2,5 pts | Unidade 2 — Convolução Contínua de Dois Pulsos)**  
+- [x] **S5 — Questão 2 (2,5 pts | Unidade 2 — Convolução Contínua de Dois Pulsos)**  
 Um SLIT contínuo possui entrada $x(t) = 2$ para $0 < t < T$ ($0$ fora) e resposta ao impulso $h(t) = 1$ para $0 < t < 3T$ ($0$ fora), com $T > 0$. Determine $y(t) = x(t) \ast h(t)$ em todos os intervalos:
 - **A)** $y(t) = \begin{cases} 0, & t \le 0 \text{ ou } t \ge 4T \\ t, & 0 < t \le T \\ T, & T < t \le 3T \\ 4T - t, & 3T < t < 4T \end{cases}$
 - **B)** $y(t) = \begin{cases} 0, & t \le 0 \text{ ou } t \ge 3T \\ 2t, & 0 < t \le T \\ 2T, & T < t \le 2T \\ 6T - 2t, & 2T < t < 3T \end{cases}$
@@ -1602,15 +1602,70 @@ Um SLIT discreto possui resposta ao impulso $h[-1] = 1$, $h[0] = 2$, $h[1] = 1$ 
 > [!success]- Conferir Apenas o Gabarito (S5-Q3)
 > **Alternativa A**.
 
-> [!example]- Ver Resolução Passo a Passo e Análise (S5-Q3)
-> 1. **DTFT (3 amostras, sem PG!):** $H(e^{j\Omega}) = e^{+j\Omega} + 2 + e^{-j\Omega} = \mathbf{2 + 2\cos(\Omega)}$.
-> 2. **Frequência fundamental da entrada:** $\Omega_0 = \dfrac{2\pi}{4} = \dfrac{\pi}{2}$.
-> 3. **Saída ($b_k = a_k\cdot H(e^{jk\pi/2})$):**
->    - $k = 0$ ($\Omega = 0$): $H = 2 + 2(1) = 4 \implies b_0 = 1\cdot 4 = \mathbf{4}$.
->    - $k = 1$ ($\Omega = \frac{\pi}{2}$): $H = 2 + 2(0) = 2 \implies b_1 = \frac{1}{2}\cdot 2 = \mathbf{1}$.
->    - $k = 2$ ($\Omega = \pi$): $H = 2 + 2(-1) = 0 \implies b_2 = 1\cdot 0 = \mathbf{0}$ (o filtro apaga $\Omega = \pi$!).
->    - $k = 3$ ($\Omega = \frac{3\pi}{2}$): $H = 2 + 2(0) = 2 \implies b_3 = \frac{1}{2}\cdot 2 = \mathbf{1}$.
-> - **A) Correta.** **B)** esqueceu de multiplicar $b_1, b_3$ por $a_1 = a_3 = \frac{1}{2}$; **C)** usou seno em vez de cosseno; **D)** errou $\cos(\pi) = -1$; **E)** esqueceu o $2$ de Euler.
+> [!example]- Ver Resolução Passo a Passo e Análise (S5-Q3 — Explicação Completa!)
+> **A visão geral (por que um passo precisa do outro — e de onde sai $b_k = a_k\cdot H(e^{jk\pi/2})$!):**
+> - Pense em $H(e^{j\Omega})$ como um **equalizador de som**: para cada frequência $\Omega$, ele te diz **por quanto multiplicar o volume** daquela frequência!
+> - Como a entrada $x[n]$ é periódica de período $N = 4$, ela é escrita pela Série de Fourier Discreta como uma soma de $4$ exponenciais puras (uma para cada $k = 0, 1, 2, 3$), com frequências $\Omega = k\Omega_0$:
+>   $$x[n] = \sum_{k=0}^{3} a_k\,e^{j(k\Omega_0)n}$$
+> - **A mágica das autofunções de um SLIT:** sempre que uma exponencial pura $e^{j\Omega n}$ entra num SLIT discreto, sai **a mesma exponencial** multiplicada pelo ganho do equalizador $H(e^{j\Omega})$:
+>   $$e^{j\Omega n} \;\longrightarrow\; \boxed{\text{SLIT}} \;\longrightarrow\; H(e^{j\Omega})\cdot e^{j\Omega n}$$
+> - Aplicando isso em cada um dos $4$ termos de $x[n]$ (onde a frequência do $k$-ésimo termo é $\Omega = k\Omega_0$):
+>   $$y[n] = \sum_{k=0}^{3} \underbrace{\Big(a_k\cdot H(e^{jk\Omega_0})\Big)}_{=\,b_k}\,e^{j(k\Omega_0)n} \implies \mathbf{b_k = a_k\cdot H(e^{jk\Omega_0})}$$
+> - **Por isso precisamos dos 3 passos em cadeia:**
+>   - **Passo 1** acha a fórmula do equalizador **$H(e^{j\Omega})$**.
+>   - **Passo 2** acha **$\Omega_0$** da entrada (para saber em quais frequências $k\Omega_0$ medir o equalizador!).
+>   - **Passo 3** junta os dois na fórmula **$b_k = a_k\cdot H(e^{jk\Omega_0})$**!
+>
+> ---
+>
+> **Passo 1 — Achar a fórmula do equalizador $H(e^{j\Omega})$ (3 amostras, sem PG!):**
+> Pela definição da DTFT / Resposta em Frequência:
+> $$H(e^{j\Omega}) = \sum_{n=-\infty}^{+\infty} h[n]\,e^{-j\Omega n}$$
+> Como só existem $3$ amostras não nulas ($h[-1] = 1$, $h[0] = 2$, $h[1] = 1$), abrimos termo a termo:
+> - **$n = -1$:** $h[-1]\,e^{-j\Omega(-1)} = 1\cdot e^{+j\Omega}$ *(atenção: menos com menos vira **mais**!)*
+> - **$n = 0$:** $h[0]\,e^{-j\Omega(0)} = 2\cdot e^0 = 2$
+> - **$n = +1$:** $h[1]\,e^{-j\Omega(1)} = 1\cdot e^{-j\Omega}$
+>
+> Somando os $3$ termos e fechando por Euler ($e^{+j\Omega} + e^{-j\Omega} = 2\cos(\Omega)$):
+> $$H(e^{j\Omega}) = 2 + \underbrace{\big(e^{+j\Omega} + e^{-j\Omega}\big)}_{=\,2\cos(\Omega)} = \mathbf{2 + 2\cos(\Omega)}$$
+>
+> ---
+>
+> **Passo 2 — Achar a frequência fundamental $\Omega_0$ da entrada (de onde saiu o $\frac{\pi}{2}$!):**
+> Como a entrada $x[n]$ tem período $N = 4$, sua frequência fundamental é:
+> $$\Omega_0 = \frac{2\pi}{N} = \frac{2\pi}{4} = \mathbf{\frac{\pi}{2}}\text{ rad/amostra}$$
+> Logo, os $4$ termos da entrada ($k = 0, 1, 2, 3$) vivem nas frequências $\Omega = k\Omega_0 = \mathbf{k\dfrac{\pi}{2}}$ — por isso a fórmula da saída fica:
+> $$b_k = a_k\cdot H\!\left(e^{jk\pi/2}\right)$$
+>
+> ---
+>
+> **Passo 3 — Calcular $b_0, b_1, b_2, b_3$ (substituindo $\Omega = k\frac{\pi}{2}$ em $H(e^{j\Omega}) = 2 + 2\cos(\Omega)$):**
+> *(Lembrando os valores dados no enunciado: $a_0 = 1$, $a_1 = \frac{1}{2}$, $a_2 = 1$ e $a_3 = \frac{1}{2}$.)*
+>
+> - **Para $k = 0$ ($\Omega = 0\cdot\frac{\pi}{2} = 0$):**
+>   - Ganho do filtro: $H(e^{j0}) = 2 + 2\cos(0) = 2 + 2(1) = 4$
+>   - Saída: $b_0 = a_0\cdot H(e^{j0}) = 1\cdot 4 = \mathbf{4}$
+>
+> - **Para $k = 1$ ($\Omega = 1\cdot\frac{\pi}{2} = \frac{\pi}{2}$):**
+>   - Ganho do filtro: $H(e^{j\pi/2}) = 2 + 2\cos(\frac{\pi}{2}) = 2 + 2(0) = 2$
+>   - Saída: $b_1 = a_1\cdot H(e^{j\pi/2}) = \frac{1}{2}\cdot 2 = \mathbf{1}$
+>
+> - **Para $k = 2$ ($\Omega = 2\cdot\frac{\pi}{2} = \pi$):**
+>   - Ganho do filtro: $H(e^{j\pi}) = 2 + 2\cos(\pi) = 2 + 2(-1) = 0$ *(o filtro **zera** a alta frequência $\Omega = \pi$!)*
+>   - Saída: $b_2 = a_2\cdot H(e^{j\pi}) = 1\cdot 0 = \mathbf{0}$
+>
+> - **Para $k = 3$ ($\Omega = 3\cdot\frac{\pi}{2} = \frac{3\pi}{2}$):**
+>   - Ganho do filtro: $H(e^{j3\pi/2}) = 2 + 2\cos(\frac{3\pi}{2}) = 2 + 2(0) = 2$
+>   - Saída: $b_3 = a_3\cdot H(e^{j3\pi/2}) = \frac{1}{2}\cdot 2 = \mathbf{1}$
+>
+> ---
+>
+> **Análise das alternativas:**
+> - **A) Correta:** $H(e^{j\Omega}) = 2 + 2\cos(\Omega)$ e $b_0 = 4, b_1 = 1, b_2 = 0, b_3 = 1$.
+> - **B) Incorreta:** colocou os próprios ganhos $H$ em $b_1 = 2$ e $b_3 = 2$, esquecendo de multiplicar por $a_1 = a_3 = \frac{1}{2}$!
+> - **C) Incorreta:** fechou $e^{j\Omega} + e^{-j\Omega}$ em seno em vez de cosseno.
+> - **D) Incorreta:** errou $\cos(\pi) = -1$ (usou $+1$ e achou $b_2 = 4$).
+> - **E) Incorreta:** esqueceu o fator $2$ da fórmula de Euler ($e^{j\Omega} + e^{-j\Omega} = 2\cos\Omega$, não $\cos\Omega$).
 
 ---
 
